@@ -1,3 +1,5 @@
 {
+  "buildCommand": "cd ../.. && pnpm --filter @adorzia/discovery-frontend... build",
+  "outputDirectory": "dist",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

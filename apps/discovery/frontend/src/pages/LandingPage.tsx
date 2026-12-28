@@ -6,7 +6,7 @@ const heroSlides = [
   { eyebrow: 'A new point of view', title: <>Fashion begins<br/>with a vision.</>, description: 'Discover the designers, collections and creative collaborations shaping the future of fashion.', primary: 'Discover designers', primaryHref: '/designers', secondary: 'Explore collections', secondaryHref: '/collections', note: 'Independent vision · Worldwide talent' },
   { eyebrow: 'Made by many hands', title: <>Every creation<br/>has a story.</>, description: 'Meet the people, ideas and craft behind the pieces that move culture forward.', primary: 'Read designer stories', primaryHref: '/editorial', secondary: 'Meet the community', secondaryHref: '/designers', note: 'People · Process · Provenance' },
   { eyebrow: 'Ideas find each other', title: <>The next chapter<br/>starts together.</>, description: 'Find thoughtful creative partners and discover what becomes possible when visions align.', primary: 'Explore collaborations', primaryHref: '/collaborations', secondary: 'View opportunities', secondaryHref: '/opportunities', note: 'Creative partnership · Shared ambition' },
-];
+] as const;
 
 const featured = [
   { name: 'Amara Okafor', place: 'Lagos, Nigeria', discipline: 'Contemporary craft', tone: 'from-[#987367] via-[#d6b7a2] to-[#e6d6c7]', mark: 'AO' },
@@ -22,7 +22,7 @@ function SectionHeading({ kicker, title, href, link = 'Explore all' }: { kicker:
 
 export function LandingPage() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const slide = heroSlides[activeSlide];
+  const slide = heroSlides[activeSlide] ?? heroSlides[0];
   const moveSlide = (direction: number) => setActiveSlide((current) => (current + direction + heroSlides.length) % heroSlides.length);
   return <AppShell><div className="-mt-5">
     <section className={`hero-panel hero-panel-${activeSlide + 1} relative isolate flex min-h-[590px] items-end overflow-hidden rounded-b-[2rem] sm:min-h-[680px]`} aria-roledescription="carousel" aria-label="Adorzia highlights">
