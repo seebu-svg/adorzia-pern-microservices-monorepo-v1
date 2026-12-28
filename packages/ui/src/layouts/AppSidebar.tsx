@@ -59,9 +59,16 @@ export function AppSidebar({
           <div className="flex shrink-0 flex-col items-center gap-2 pb-2 pt-4">
             <span
               aria-hidden="true"
-              className="inline-flex size-9 items-center justify-center rounded-button bg-primary font-logo text-base font-semibold tracking-tight text-primary-foreground ring-1 ring-accent/50"
+              className="inline-flex size-9 items-center justify-center rounded-button bg-white p-1 ring-1 ring-accent/50"
             >
-              {identity.brand.slice(0, 1)}
+              <img
+                src="/adorzia-icon.svg"
+                alt=""
+                width={28}
+                height={28}
+                draggable={false}
+                className="size-full object-contain"
+              />
             </span>
             <button
               type="button"

@@ -7,7 +7,7 @@ export interface BrandLogoProps {
   className?: string;
 }
 
-/** Adorzia wordmark with monogram, used in the website header and footer. */
+/** Adorzia wordmark with icon, used in the website header and footer. */
 export function BrandLogo({
   href = '/',
   tone = 'default',
@@ -27,13 +27,19 @@ export function BrandLogo({
       <span
         aria-hidden="true"
         className={cn(
-          'inline-flex size-8 items-center justify-center rounded-[6px] font-logo text-[15px] font-bold leading-none transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none',
-          tone === 'light'
-            ? 'bg-brand-white text-brand-burgundy'
-            : 'bg-primary text-primary-foreground',
+          'inline-flex size-8 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none',
+          tone === 'light' &&
+            'rounded-[6px] bg-brand-white p-0.5 ring-1 ring-[#C6A76D]/40',
         )}
       >
-        A
+        <img
+          src="/adorzia-icon.svg"
+          alt=""
+          width={32}
+          height={32}
+          draggable={false}
+          className="size-full object-contain"
+        />
       </span>
       <span
         className={cn(

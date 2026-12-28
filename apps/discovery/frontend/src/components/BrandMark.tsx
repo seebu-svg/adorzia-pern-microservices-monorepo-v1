@@ -1,16 +1,23 @@
 import { cn } from '@adorzia/ui';
 
-/** Adorzia monogram used in the layout header. */
+/** Adorzia brand icon used in the layout header. */
 export function BrandMark({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        'inline-flex size-9 items-center justify-center rounded-xl bg-stone-900 text-sm font-semibold tracking-tight text-stone-50',
+        'inline-flex size-9 items-center justify-center',
         className,
       )}
     >
-      A
+      <img
+        src="/adorzia-icon.svg"
+        alt=""
+        width={36}
+        height={36}
+        draggable={false}
+        className="size-full object-contain"
+      />
     </span>
   );
 }
