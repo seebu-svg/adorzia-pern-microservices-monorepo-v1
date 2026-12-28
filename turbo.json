@@ -1,5 +1,14 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalEnv": [
+    "VITE_DISCOVERY_URL",
+    "VITE_STUDIO_URL",
+    "VITE_BRANDS_URL",
+    "VITE_ADMIN_URL",
+    "VITE_SPOTLIGHT_URL",
+    "VITE_STYLEATHON_URL"
+  ],
+  "globalPassThroughEnv": ["CORS_ORIGINS"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

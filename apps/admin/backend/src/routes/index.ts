@@ -153,10 +153,14 @@ export function createRoutes(): Router {
     })().catch(next);
   };
 
-  const infoHandler: RequestHandler = (_req, res) => {
+  const infoHandler: RequestHandler = (req, res) => {
+    const forwardedHost = req.headers['x-forwarded-host'];
+    const requestHost = Array.isArray(forwardedHost)
+      ? forwardedHost[0]
+      : (forwardedHost ?? req.headers.host);
     const payload: ServiceInfoPayload = {
       service: SERVICE.name,
-      domain: SERVICE.domain,
+      domain: requestHost?.split(',')[0]?.trim() || SERVICE.domain,
       version: SERVICE.version,
       environment: env.NODE_ENV,
       apiVersion: 'v1',

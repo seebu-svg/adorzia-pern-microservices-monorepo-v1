@@ -4,7 +4,7 @@ export const SERVICE = {
   name: 'studio' satisfies ServiceName,
   title: 'Adorzia Studio API',
   description: 'Creative studio workspace API for designers and brands.',
-  domain: 'studio.adorzia.com',
+  domain: 'localhost',
   version: '0.1.0',
   apiPrefix: '/api/v1',
   defaultPort: 4001,

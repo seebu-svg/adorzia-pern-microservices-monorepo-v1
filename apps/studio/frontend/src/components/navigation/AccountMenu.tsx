@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { hostFromPublicUrl } from '@adorzia/types';
 import { cn } from '@adorzia/ui';
 
 import { ThemeToggle } from '../ThemeToggle';
@@ -17,6 +18,9 @@ import { DesignerAvatar } from './DesignerAvatar';
 import { NavigationDropdown } from './NavigationDropdown';
 import { DESIGNER } from './data';
 import { PANEL_DIVIDER } from './styles';
+import { appUrls } from '../../utils/env';
+
+const DISCOVERY_HOST = hostFromPublicUrl(appUrls.discovery);
 
 interface MenuLinkProps {
   href: string;
@@ -163,7 +167,7 @@ export function AccountMenu() {
               href="#/me/portfolio"
               icon={Globe}
               label="Public portfolio"
-              description={`adorzia.com/@${DESIGNER.handle}`}
+              description={`${DISCOVERY_HOST}/@${DESIGNER.handle}`}
               onSelect={close}
             />
             <MenuLink

@@ -4,7 +4,7 @@ export const SERVICE = {
   name: 'brands' satisfies ServiceName,
   title: 'Adorzia Brands API',
   description: 'Brand profile, collaboration and campaign API for brands.',
-  domain: 'brands.adorzia.com',
+  domain: 'localhost',
   version: '0.1.0',
   apiPrefix: '/api/v1',
   defaultPort: 4002,

@@ -1,3 +1,4 @@
+import { LOCAL_DEV_APP_URLS, resolvePublicAppUrls } from '@adorzia/types';
 import { z } from 'zod';
 
 /**
@@ -12,6 +13,12 @@ export const envSchema = z.object({
   VITE_KEYCLOAK_URL: z.url().default('http://auth.adorzia.localhost'),
   VITE_KEYCLOAK_REALM: z.string().min(1).default('adorzia'),
   VITE_KEYCLOAK_CLIENT_ID: z.string().min(1).default('admin-frontend'),
+  VITE_DISCOVERY_URL: z.url().default(LOCAL_DEV_APP_URLS.discovery),
+  VITE_STUDIO_URL: z.url().default(LOCAL_DEV_APP_URLS.studio),
+  VITE_BRANDS_URL: z.url().default(LOCAL_DEV_APP_URLS.brands),
+  VITE_ADMIN_URL: z.url().default(LOCAL_DEV_APP_URLS.admin),
+  VITE_SPOTLIGHT_URL: z.url().default(LOCAL_DEV_APP_URLS.spotlight),
+  VITE_STYLEATHON_URL: z.union([z.url(), z.literal('')]).default(''),
 });
 
 export type FrontendEnv = z.infer<typeof envSchema>;
@@ -31,3 +38,12 @@ export function parseFrontendEnv(source: Record<string, string | undefined>): Fr
 const rawEnv = import.meta.env as unknown as Record<string, string | undefined>;
 
 export const env: FrontendEnv = parseFrontendEnv(rawEnv);
+
+/** Public base URLs for every Adorzia application, resolved from the current environment. */
+export const appUrls = resolvePublicAppUrls({
+  VITE_DISCOVERY_URL: env.VITE_DISCOVERY_URL,
+  VITE_STUDIO_URL: env.VITE_STUDIO_URL,
+  VITE_BRANDS_URL: env.VITE_BRANDS_URL,
+  VITE_ADMIN_URL: env.VITE_ADMIN_URL,
+  VITE_SPOTLIGHT_URL: env.VITE_SPOTLIGHT_URL,
+});

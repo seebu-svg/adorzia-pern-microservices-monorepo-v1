@@ -1,4 +1,7 @@
 import type { ServiceName } from '@adorzia/types';
+import { hostFromPublicUrl } from '@adorzia/types';
+
+import { appUrls } from '../utils/env';
 
 export interface DomainMeta {
   service: ServiceName;
@@ -21,7 +24,7 @@ export const DOMAIN: DomainMeta = {
   tagline: 'Where brands meet standout design.',
   description:
     'Brand profiles, collaboration and campaign management for brands working with Adorzia designers.',
-  domain: 'brands.adorzia.com',
+  domain: hostFromPublicUrl(appUrls.brands),
   apiPort: 4002,
   frontendPort: 3002,
 };

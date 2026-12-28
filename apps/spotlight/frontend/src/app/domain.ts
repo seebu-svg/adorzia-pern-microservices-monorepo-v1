@@ -1,4 +1,7 @@
 import type { ServiceName } from '@adorzia/types';
+import { hostFromPublicUrl } from '@adorzia/types';
+
+import { appUrls } from '../utils/env';
 
 export interface DomainMeta {
   service: ServiceName;
@@ -21,7 +24,7 @@ export const DOMAIN: DomainMeta = {
   tagline: 'Celebrating the work that stands out.',
   description:
     'Featured showcases, awards and editorial spotlight for standout design work.',
-  domain: 'spotlight.adorzia.com',
+  domain: hostFromPublicUrl(appUrls.spotlight),
   apiPort: 4004,
   frontendPort: 3004,
 };

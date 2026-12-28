@@ -24,8 +24,12 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
-      "redirectUris": ["http://adorzia.localhost/*", "http://localhost:3000/*"],
-      "webOrigins": ["http://adorzia.localhost", "http://localhost:3000"],
+      "redirectUris": [
+        "http://adorzia.localhost/*",
+        "http://localhost:3000/*",
+        "https://adorzia.vercel.app/*"
+      ],
+      "webOrigins": ["http://adorzia.localhost", "http://localhost:3000", "https://adorzia.vercel.app"],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
@@ -52,8 +56,16 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
-      "redirectUris": ["http://studio.adorzia.localhost/*", "http://localhost:3001/*"],
-      "webOrigins": ["http://studio.adorzia.localhost", "http://localhost:3001"],
+      "redirectUris": [
+        "http://studio.adorzia.localhost/*",
+        "http://localhost:3001/*",
+        "https://adorzia-studio.vercel.app/*"
+      ],
+      "webOrigins": [
+        "http://studio.adorzia.localhost",
+        "http://localhost:3001",
+        "https://adorzia-studio.vercel.app"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
@@ -80,8 +92,16 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
-      "redirectUris": ["http://brands.adorzia.localhost/*", "http://localhost:3002/*"],
-      "webOrigins": ["http://brands.adorzia.localhost", "http://localhost:3002"],
+      "redirectUris": [
+        "http://brands.adorzia.localhost/*",
+        "http://localhost:3002/*",
+        "https://adorzia-brands.vercel.app/*"
+      ],
+      "webOrigins": [
+        "http://brands.adorzia.localhost",
+        "http://localhost:3002",
+        "https://adorzia-brands.vercel.app"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
@@ -108,8 +128,16 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
-      "redirectUris": ["http://admin.adorzia.localhost/*", "http://localhost:3003/*"],
-      "webOrigins": ["http://admin.adorzia.localhost", "http://localhost:3003"],
+      "redirectUris": [
+        "http://admin.adorzia.localhost/*",
+        "http://localhost:3003/*",
+        "https://adorzia-admin.vercel.app/*"
+      ],
+      "webOrigins": [
+        "http://admin.adorzia.localhost",
+        "http://localhost:3003",
+        "https://adorzia-admin.vercel.app"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
@@ -136,8 +164,16 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
-      "redirectUris": ["http://spotlight.adorzia.localhost/*", "http://localhost:3004/*"],
-      "webOrigins": ["http://spotlight.adorzia.localhost", "http://localhost:3004"],
+      "redirectUris": [
+        "http://spotlight.adorzia.localhost/*",
+        "http://localhost:3004/*",
+        "https://adorzia-spotlight.vercel.app/*"
+      ],
+      "webOrigins": [
+        "http://spotlight.adorzia.localhost",
+        "http://localhost:3004",
+        "https://adorzia-spotlight.vercel.app"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"

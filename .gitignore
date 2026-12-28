@@ -27,3 +27,6 @@ generated/
 
 # IDE / agent-generated knowledge cache
 .qoder/
+
+# Vercel project metadata
+.vercel

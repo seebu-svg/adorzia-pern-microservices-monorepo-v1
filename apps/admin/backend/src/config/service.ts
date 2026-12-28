@@ -4,7 +4,7 @@ export const SERVICE = {
   name: 'admin' satisfies ServiceName,
   title: 'Adorzia Admin API',
   description: 'Platform administration, moderation and governance API.',
-  domain: 'admin.adorzia.com',
+  domain: 'localhost',
   version: '0.1.0',
   apiPrefix: '/api/v1',
   defaultPort: 4003,

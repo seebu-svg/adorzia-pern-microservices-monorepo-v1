@@ -3,8 +3,8 @@ import type { ServiceName } from '@adorzia/types';
 export const SERVICE = {
   name: 'discovery' satisfies ServiceName,
   title: 'Adorzia Discovery API',
-  description: 'Public discovery and recognition API for adorzia.com.',
-  domain: 'adorzia.com',
+  description: 'Public discovery and recognition API for the Adorzia platform.',
+  domain: 'localhost',
   version: '0.1.0',
   apiPrefix: '/api/v1',
   defaultPort: 4000,

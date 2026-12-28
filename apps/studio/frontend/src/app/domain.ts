@@ -1,4 +1,7 @@
 import type { ServiceName } from '@adorzia/types';
+import { hostFromPublicUrl } from '@adorzia/types';
+
+import { appUrls } from '../utils/env';
 
 export interface DomainMeta {
   service: ServiceName;
@@ -21,7 +24,7 @@ export const DOMAIN: DomainMeta = {
   tagline: 'The creative workspace for designers and brands.',
   description:
     'Creative studio workspace where designers and brands collaborate on projects, assets and reviews.',
-  domain: 'studio.adorzia.com',
+  domain: hostFromPublicUrl(appUrls.studio),
   apiPort: 4001,
   frontendPort: 3001,
 };

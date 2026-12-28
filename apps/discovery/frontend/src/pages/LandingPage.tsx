@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, MoveUpRight, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { AppShell } from '../layouts/AppShell';
+import { appUrls } from '../utils/env';
 
 const heroSlides = [
   { eyebrow: 'A new point of view', title: <>Fashion begins<br/>with a vision.</>, description: 'Discover the designers, collections and creative collaborations shaping the future of fashion.', primary: 'Discover designers', primaryHref: '/designers', secondary: 'Explore collections', secondaryHref: '/collections', note: 'Independent vision · Worldwide talent' },
@@ -57,6 +58,6 @@ export function LandingPage() {
 
     <section className="section-space border-t border-stone-200"><SectionHeading kicker="Notes from the industry" title="The journal" href="/editorial" link="Read all stories"/><div className="grid gap-7 md:grid-cols-3">{[{type:'Designer stories',title:'A softer kind of statement',desc:'Amara Okafor on memory, making and the meaning held in material.'},{type:'Industry perspectives',title:'Who gets named in the story?',desc:'Why clear creative attribution matters to the future of fashion.'},{type:'Craft & heritage',title:'The hands behind the weave',desc:'A living tradition finds new expression with Oja Collective.'}].map((story,i)=><a href={`/editorial/${story.title.toLowerCase().replaceAll(' ','-').replace('?','')}`} key={story.title} className="story-card group"><div className={`story-art story-art-${i+1}`}><span>{story.type}</span></div><p className="eyebrow mt-4">{story.type}</p><h3 className="editorial-heading mt-2 text-3xl leading-tight group-hover:text-[#800020]">{story.title}</h3><p className="mt-2 text-sm leading-6 text-stone-500">{story.desc}</p><span className="section-link mt-4">Read story <ArrowRight className="size-4"/></span></a>)}</div></section>
 
-    <section className="join-strip"><div><p className="eyebrow text-[#c6a76d]">A place for your point of view</p><h2 className="editorial-heading mt-2 text-4xl text-white sm:text-5xl">Your work belongs in the conversation.</h2></div><div className="flex flex-wrap gap-3"><a className="cta-light" href="https://studio.adorzia.com/join">Join as a designer <ArrowUpRight className="size-4"/></a><a className="cta-outline" href="https://brands.adorzia.com/join">Join as a brand <ArrowUpRight className="size-4"/></a></div></section>
+    <section className="join-strip"><div><p className="eyebrow text-[#c6a76d]">A place for your point of view</p><h2 className="editorial-heading mt-2 text-4xl text-white sm:text-5xl">Your work belongs in the conversation.</h2></div><div className="flex flex-wrap gap-3"><a className="cta-light" href={`${appUrls.studio}/join`}>Join as a designer <ArrowUpRight className="size-4"/></a><a className="cta-outline" href={`${appUrls.brands}/join`}>Join as a brand <ArrowUpRight className="size-4"/></a></div></section>
   </div></AppShell>;
 }

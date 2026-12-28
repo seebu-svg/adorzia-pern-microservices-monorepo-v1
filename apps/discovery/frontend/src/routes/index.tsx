@@ -1,9 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import { AppShell } from '../layouts/AppShell';
 import { LandingPage } from '../pages/LandingPage';
+import { appUrls, env } from '../utils/env';
 
-const studio = 'https://studio.adorzia.com';
-const brand = 'https://brands.adorzia.com';
+const studio = appUrls.studio;
+const brand = appUrls.brands;
+const styleathon = env.VITE_STYLEATHON_URL;
 
 const sections: Record<string, { eyebrow: string; title: string; intro: string; links: string[] }> = {
   designers: { eyebrow: 'The people behind the work', title: 'Meet the designers shaping what comes next.', intro: 'Explore independent visionaries, emerging voices and verified creative portfolios from across the fashion world.', links: ['Featured designers', 'Emerging designers', 'Browse all designers'] },
@@ -50,7 +52,7 @@ export function AppRoutes() {
   if (path === '/emerging-talent') return <SectionPage path="/designers/emerging" />;
   if (path === '/studio' || path === '/join/designer') { window.location.replace(`${studio}${path === '/studio' ? '/login' : '/join'}`); return null; }
   if (path === '/brand-portal' || path === '/join/brand') { window.location.replace(`${brand}${path === '/brand-portal' ? '/login' : '/join'}`); return null; }
-  if (path === '/styleathon') { window.location.replace('https://styleathon.adorzia.com'); return null; }
+  if (path === '/styleathon') { if (styleathon) { window.location.replace(styleathon); return null; } return <SectionPage path="/styleathon" />; }
   if (path === '/opportunities/apply') { window.location.replace(`${studio}/opportunities`); return null; }
   const firstSegment = path.slice(1).split('/')[0] ?? '';
   if (sections[firstSegment]) return <SectionPage path={path} />;

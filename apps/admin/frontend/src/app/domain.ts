@@ -1,4 +1,7 @@
 import type { ServiceName } from '@adorzia/types';
+import { hostFromPublicUrl } from '@adorzia/types';
+
+import { appUrls } from '../utils/env';
 
 export interface DomainMeta {
   service: ServiceName;
@@ -21,7 +24,7 @@ export const DOMAIN: DomainMeta = {
   tagline: 'Operate and govern the Adorzia platform.',
   description:
     'Internal platform administration, moderation and governance console.',
-  domain: 'admin.adorzia.com',
+  domain: hostFromPublicUrl(appUrls.admin),
   apiPort: 4003,
   frontendPort: 3003,
 };

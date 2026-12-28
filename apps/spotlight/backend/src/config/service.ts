@@ -4,7 +4,7 @@ export const SERVICE = {
   name: 'spotlight' satisfies ServiceName,
   title: 'Adorzia Spotlight API',
   description: 'Featured showcases, awards and editorial spotlight API.',
-  domain: 'spotlight.adorzia.com',
+  domain: 'localhost',
   version: '0.1.0',
   apiPrefix: '/api/v1',
   defaultPort: 4004,

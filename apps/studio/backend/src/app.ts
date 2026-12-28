@@ -1,6 +1,7 @@
 import express, { type Express } from 'express';
 
 import { env } from './config/env.js';
+import { SERVICE } from './config/service.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { metricsMiddleware } from './middleware/metrics.js';
 import { attachRequestId, requestLogger } from './middleware/requestContext.js';
@@ -13,6 +14,16 @@ export function createApp(): Express {
 
   app.disable('x-powered-by');
   app.set('trust proxy', env.TRUST_PROXY);
+
+  // Accept the gateway prefix (`/api/v1/<service>/...`) even when the edge
+  // request-path transform is not applied, keeping routes host-agnostic.
+  const gatewayPrefix = `${SERVICE.apiPrefix}/${SERVICE.name}`;
+  app.use((req, _res, next) => {
+    if (req.url === gatewayPrefix || req.url.startsWith(`${gatewayPrefix}/`)) {
+      req.url = `${SERVICE.apiPrefix}${req.url.slice(gatewayPrefix.length) || '/'}`;
+    }
+    next();
+  });
 
   app.use(attachRequestId);
   app.use(requestLogger);

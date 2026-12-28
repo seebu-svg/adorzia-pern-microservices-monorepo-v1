@@ -1,4 +1,4 @@
-import { PrismaClient } from '../../../generated/prisma-client/index.js';
+import { PrismaClient } from '#prisma-client';
 
 import { env } from '../../config/env.js';
 import { logger } from '../logger.js';

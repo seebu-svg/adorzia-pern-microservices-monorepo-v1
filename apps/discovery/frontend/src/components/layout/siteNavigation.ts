@@ -6,6 +6,12 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
+import { appUrls, env } from '../../utils/env';
+
+const studioUrl = appUrls.studio;
+const brandsUrl = appUrls.brands;
+const styleathonUrl = env.VITE_STYLEATHON_URL || '/styleathon';
+
 export interface SiteNavLink {
   label: string;
   href: string;
@@ -31,13 +37,13 @@ export const PRIMARY_NAV: readonly SiteNavLink[] = [
 export const SIGN_IN_LINKS: readonly AuthMenuLink[] = [
   {
     label: 'Designer Studio',
-    href: 'https://studio.adorzia.com/login',
+    href: `${studioUrl}/login`,
     description: 'Enter your creative workspace',
     icon: LayoutGrid,
   },
   {
     label: 'Brand Portal',
-    href: 'https://brands.adorzia.com/login',
+    href: `${brandsUrl}/login`,
     description: 'Manage collaborations and campaigns',
     icon: Building2,
   },
@@ -46,13 +52,13 @@ export const SIGN_IN_LINKS: readonly AuthMenuLink[] = [
 export const JOIN_LINKS: readonly AuthMenuLink[] = [
   {
     label: 'Join as Designer',
-    href: 'https://studio.adorzia.com/join',
+    href: `${studioUrl}/join`,
     description: 'Showcase your work and get discovered',
     icon: Palette,
   },
   {
     label: 'Join as Brand',
-    href: 'https://brands.adorzia.com/join',
+    href: `${brandsUrl}/join`,
     description: 'Find standout design partners',
     icon: Store,
   },
@@ -80,15 +86,15 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: 'Collaborations', href: '/collaborations' },
       { label: 'Open Opportunities', href: '/opportunities' },
       { label: 'Spotlight', href: '/spotlight' },
-      { label: 'Styleathon', href: 'https://styleathon.adorzia.com' },
+      { label: 'Styleathon', href: styleathonUrl },
       { label: 'Awards & Recognition', href: '/spotlight/awards' },
     ],
   },
   {
     title: 'Ecosystem',
     links: [
-      { label: 'Designer Studio', href: 'https://studio.adorzia.com' },
-      { label: 'Brand Portal', href: 'https://brands.adorzia.com' },
+      { label: 'Designer Studio', href: studioUrl },
+      { label: 'Brand Portal', href: brandsUrl },
       { label: 'Digital Design Passport', href: '/design-passport' },
       { label: 'Verify a Design', href: '/verify' },
       { label: 'StyleBox Standard', href: '/stylebox' },

@@ -93,3 +93,5 @@ export interface AuthenticatedUser {
 }
 
 export type SortOrder = 'asc' | 'desc';
+
+export * from './domains.js';
