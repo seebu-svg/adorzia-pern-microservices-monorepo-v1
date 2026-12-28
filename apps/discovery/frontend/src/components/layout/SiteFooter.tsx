@@ -1,4 +1,3 @@
-
 import { ArrowUp } from 'lucide-react';
 import { useId } from 'react';
 import { cn } from '@adorzia/ui';
@@ -6,11 +5,7 @@ import { cn } from '@adorzia/ui';
 import { BrandLogo } from './BrandLogo';
 import { SocialIcon } from './SocialIcons';
 
-import {
-  FOOTER_COLUMNS,
-  LEGAL_LINKS,
-  SOCIAL_LINKS,
-} from './siteNavigation';
+import { FOOTER_COLUMNS, SOCIAL_LINKS } from './siteNavigation';
 
 const FOOTER_CONTAINER_CLASS = cn(
   'mx-auto w-full max-w-[90rem]',
@@ -29,18 +24,6 @@ const FOOTER_LINK_CLASS = cn(
   'focus-visible:ring-[#C6A76D]',
   'focus-visible:ring-offset-4',
   'focus-visible:ring-offset-brand-charcoal',
-);
-
-const LEGAL_LINK_CLASS = cn(
-  'inline-flex min-h-8 items-center',
-  'rounded-sm py-1',
-  'text-xs font-normal leading-relaxed',
-  'text-white/65',
-  'transition-colors duration-200',
-  'hover:text-[#C6A76D]',
-  'focus-visible:outline-none',
-  'focus-visible:ring-2',
-  'focus-visible:ring-[#C6A76D]',
 );
 
 const SOCIAL_LINK_CLASS = cn(
@@ -68,9 +51,7 @@ interface SiteFooterProps {
  * - Reduced-motion-aware back-to-top action
  * - Optional decorative brand signature
  */
-export function SiteFooter({
-  showBrandSignature = true,
-}: SiteFooterProps) {
+export function SiteFooter({ showBrandSignature = true }: SiteFooterProps) {
   const footerId = useId();
   const currentYear = new Date().getUTCFullYear();
 
@@ -119,10 +100,7 @@ export function SiteFooter({
           aria-label="About Adorzia"
           className="flex min-w-0 flex-col items-start"
         >
-          <BrandLogo
-            tone="light"
-            className="origin-left"
-          />
+          <BrandLogo tone="light" className="origin-left" />
 
           <p
             className={cn(
@@ -137,14 +115,14 @@ export function SiteFooter({
 
           <p
             className={cn(
-              'mt-4 max-w-[280px]',
+              'mt-4 max-w-[320px]',
               'text-sm font-normal leading-7',
               'text-white/70',
             )}
           >
-            Discover the creative minds behind fashion.
-            Connecting designers, brands and the world
-            through creativity and recognition.
+            Building a future where every fashion creation is recognised not
+            only by the brand it represents, but also by the creative minds
+            behind it.
           </p>
 
           {/* Social media */}
@@ -204,22 +182,13 @@ export function SiteFooter({
                   {column.title}
                 </h2>
 
-                <nav
-                  aria-labelledby={headingId}
-                  className="mt-4"
-                >
+                <nav aria-labelledby={headingId} className="mt-4">
                   <ul className="flex flex-col gap-1">
                     {column.links.map((link) => (
-                      <li
-                        key={link.href}
-                        className="min-w-0"
-                      >
+                      <li key={link.href} className="min-w-0">
                         <a
                           href={link.href}
-                          className={cn(
-                            FOOTER_LINK_CLASS,
-                            'break-words',
-                          )}
+                          className={cn(FOOTER_LINK_CLASS, 'break-words')}
                         >
                           {link.label}
                         </a>
@@ -233,15 +202,15 @@ export function SiteFooter({
         </div>
       </div>
 
-      {/* Legal and copyright bar */}
+      {/* Copyright bar */}
       <div className={cn(FOOTER_CONTAINER_CLASS, 'relative z-10')}>
         <div
           className={cn(
             'flex flex-col gap-5',
             'border-t border-white/15',
             'py-6',
-            'lg:flex-row lg:items-center',
-            'lg:justify-between lg:gap-8',
+            'sm:flex-row sm:items-center',
+            'sm:justify-between sm:gap-8',
           )}
         >
           {/* Copyright */}
@@ -254,28 +223,6 @@ export function SiteFooter({
           >
             © {currentYear} Adorzia. All rights reserved.
           </p>
-
-          {/* Legal navigation */}
-          <nav aria-label="Legal navigation">
-            <ul
-              className={cn(
-                'flex flex-wrap items-center',
-                'gap-x-5 gap-y-1',
-                'lg:justify-center',
-              )}
-            >
-              {LEGAL_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className={LEGAL_LINK_CLASS}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
 
           {/* Back to top */}
           <button
@@ -295,7 +242,6 @@ export function SiteFooter({
             )}
           >
             Back to Top
-
             <ArrowUp
               aria-hidden="true"
               strokeWidth={1.5}

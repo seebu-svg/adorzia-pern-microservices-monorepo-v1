@@ -1,63 +1,53 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, MoveUpRight, Sparkles } from 'lucide-react';
-import { useState } from 'react';
 import { AppShell } from '../layouts/AppShell';
-import { appUrls } from '../utils/env';
+import {
+  CollectionsSection,
+  FeaturedBrandsSection,
+  FeaturedDesignersSection,
+} from '../features/landing/components/DiscoverySections';
+import {
+  CollaborationsSection,
+  EmergingTalentSection,
+  OpportunitiesSection,
+  StyleathonSection,
+} from '../features/landing/components/CollaborationSections';
+import {
+  DesignPassportSection,
+  SpotlightSection,
+} from '../features/landing/components/IdentitySections';
+import {
+  DesignerStoriesSection,
+  EditorialSection,
+  FashionFilmsSection,
+} from '../features/landing/components/StorySections';
+import {
+  CommunitySection,
+  EcosystemSection,
+  NewsletterSection,
+} from '../features/landing/components/EcosystemSections';
+import { HeroCarousel } from '../features/landing/components/HeroCarousel';
 
-const heroSlides = [
-  { eyebrow: 'A new point of view', title: <>Fashion begins<br/>with a vision.</>, description: 'Discover the designers, collections and creative collaborations shaping the future of fashion.', primary: 'Discover designers', primaryHref: '/designers', secondary: 'Explore collections', secondaryHref: '/collections', note: 'Independent vision · Worldwide talent' },
-  { eyebrow: 'Made by many hands', title: <>Every creation<br/>has a story.</>, description: 'Meet the people, ideas and craft behind the pieces that move culture forward.', primary: 'Read designer stories', primaryHref: '/editorial', secondary: 'Meet the community', secondaryHref: '/designers', note: 'People · Process · Provenance' },
-  { eyebrow: 'Ideas find each other', title: <>The next chapter<br/>starts together.</>, description: 'Find thoughtful creative partners and discover what becomes possible when visions align.', primary: 'Explore collaborations', primaryHref: '/collaborations', secondary: 'View opportunities', secondaryHref: '/opportunities', note: 'Creative partnership · Shared ambition' },
-] as const;
-
-const featured = [
-  { name: 'Amara Okafor', place: 'Lagos, Nigeria', discipline: 'Contemporary craft', tone: 'from-[#987367] via-[#d6b7a2] to-[#e6d6c7]', mark: 'AO' },
-  { name: 'Kofi Mensah', place: 'Accra, Ghana', discipline: 'Modern menswear', tone: 'from-[#3b514c] via-[#769187] to-[#d2d3bd]', mark: 'KM' },
-  { name: 'Maison Lumière', place: 'Paris, France', discipline: 'Couture & textile', tone: 'from-[#6e5d69] via-[#ad98a1] to-[#e5d9d0]', mark: 'ML' },
-];
-const collections = [
-  { name: 'The Quiet Form', label: 'Vela Studio', season: 'Spring / Summer 2026', tone: 'from-[#b8a18a] to-[#e6d9ca]' },
-  { name: 'Heritage, Rewoven', label: 'Oja Collective', season: 'Resort 2026', tone: 'from-[#68746a] to-[#c5b790]' },
-  { name: 'After Hours', label: 'Nord Atelier', season: 'Autumn / Winter 2025', tone: 'from-[#4b4548] to-[#a48a78]' },
-];
-function SectionHeading({ kicker, title, href, link = 'Explore all' }: { kicker: string; title: string; href: string; link?: string }) { return <div className="mb-8 flex items-end justify-between gap-4"><div><p className="eyebrow">{kicker}</p><h2 className="editorial-heading mt-2 text-4xl sm:text-5xl">{title}</h2></div><a className="section-link" href={href}>{link}<ArrowRight className="size-4" /></a></div>; }
-
+/** Adorzia.com homepage — 17 editorial sections between header and footer. */
 export function LandingPage() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const slide = heroSlides[activeSlide] ?? heroSlides[0];
-  const moveSlide = (direction: number) => setActiveSlide((current) => (current + direction + heroSlides.length) % heroSlides.length);
-  return <AppShell><div className="-mt-5">
-    <section className={`hero-panel hero-panel-${activeSlide + 1} relative isolate flex min-h-[590px] items-end overflow-hidden rounded-b-[2rem] sm:min-h-[680px]`} aria-roledescription="carousel" aria-label="Adorzia highlights">
-      <div className="hero-art" aria-hidden="true"><div className="hero-sun" /><div className="hero-figure"><div className="hero-head"/><div className="hero-body"/><div className="hero-skirt"/></div><div className="hero-arch"/></div>
-      <div className="relative z-10 max-w-3xl px-6 pb-12 pt-32 text-white sm:px-14 sm:pb-16">
-        <p className="eyebrow text-[#e2c992]"><Sparkles className="mr-2 inline size-3.5"/>{slide.eyebrow}</p>
-        <h1 className="editorial-heading mt-5 text-6xl leading-[.96] sm:text-8xl">{slide.title}</h1>
-        <p className="mt-6 max-w-xl text-base leading-7 text-white/75 sm:text-lg">{slide.description}</p>
-        <div className="mt-8 flex flex-wrap gap-3"><a className="cta-light" href={slide.primaryHref}>{slide.primary} <ArrowRight className="size-4"/></a><a className="cta-outline" href={slide.secondaryHref}>{slide.secondary}</a></div>
+  return (
+    <AppShell>
+      <div className="-mt-5">
+        <HeroCarousel />
+        <FeaturedDesignersSection />
+        <CollectionsSection />
+        <CollaborationsSection />
+        <EmergingTalentSection />
+        <FeaturedBrandsSection />
+        <DesignPassportSection />
+        <DesignerStoriesSection />
+        <OpportunitiesSection />
+        <SpotlightSection />
+        <StyleathonSection />
+        <FashionFilmsSection />
+        <EditorialSection />
+        <EcosystemSection />
+        <CommunitySection />
+        <NewsletterSection />
       </div>
-      <div className="absolute bottom-6 right-8 z-10 hidden items-center gap-4 md:flex">
-        <span className="mr-2 text-right text-xs uppercase tracking-[.2em] text-white/60">{slide.note}</span>
-        <button type="button" className="hero-control" aria-label="Previous highlight" onClick={() => moveSlide(-1)}><ArrowLeft className="size-4"/></button>
-        <button type="button" className="hero-control" aria-label="Next highlight" onClick={() => moveSlide(1)}><ArrowRight className="size-4"/></button>
-      </div>
-      <div className="absolute bottom-6 left-6 z-10 flex gap-2 sm:left-14" aria-label="Choose a highlight">
-        {heroSlides.map((item, index) => <button key={item.eyebrow} type="button" className={`hero-dot ${index === activeSlide ? 'hero-dot-active' : ''}`} aria-label={`Show highlight ${index + 1}`} aria-current={index === activeSlide ? 'true' : undefined} onClick={() => setActiveSlide(index)} />)}
-      </div>
-    </section>
-
-    <section className="section-space"><SectionHeading kicker="A community of visionaries" title="People to know" href="/designers"/><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{featured.map((person, i) => <a href={`/designers/${person.name.toLowerCase().replaceAll(' ', '-')}`} key={person.name} className="person-card group"><div className={`portrait-art bg-gradient-to-br ${person.tone}`}><span className="portrait-initials">{person.mark}</span><span className="portrait-index">0{i + 1} / 03</span></div><div className="flex items-start justify-between px-1 pt-4"><div><p className="font-display text-2xl">{person.name}<BadgeCheck className="ml-2 inline size-4 fill-[#800020] text-white"/></p><p className="mt-1 text-sm text-stone-500">{person.discipline} · {person.place}</p></div><ArrowUpRight className="mt-1 size-4 text-stone-400 transition group-hover:text-[#800020]"/></div></a>)}</div></section>
-
-    <section className="section-space border-y border-stone-200 bg-[#f7f4ef]"><div className="mx-auto max-w-6xl"><SectionHeading kicker="New perspectives" title="Collections in focus" href="/collections" link="View collections"/><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{collections.map((item, i) => <a href={`/collections/${item.name.toLowerCase().replaceAll(' ', '-')}`} key={item.name} className="collection-card group"><div className={`collection-art bg-gradient-to-br ${item.tone}`}><span className="collection-shape"/><span className="collection-number">COLLECTION 0{i + 1}</span><MoveUpRight className="absolute right-5 top-5 size-5 text-white/80"/></div><div className="pt-4"><p className="font-display text-2xl">{item.name}</p><p className="mt-1 text-sm text-stone-500">{item.label} <span className="px-1">·</span> {item.season}</p></div></a>)}</div></div></section>
-
-    <section className="section-space"><div className="grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]"><div><p className="eyebrow">Independent ideas, shared ambition</p><h2 className="editorial-heading mt-3 text-5xl leading-[1.03] sm:text-6xl">The best work<br/>happens together.</h2><p className="mt-5 max-w-lg leading-7 text-stone-600">From first conversations to finished collections, meet the brands and designers finding new ways to make an impact.</p><a href="/collaborations" className="section-link mt-7">Explore collaborations <ArrowRight className="size-4"/></a></div><a href="/collaborations/featured" className="collab-panel group"><div className="collab-orb collab-orb-one"/><div className="collab-orb collab-orb-two"/><div className="relative z-10 flex h-full flex-col justify-between p-8 text-white sm:p-10"><span className="eyebrow text-[#e2c992]">Featured collaboration · 2026</span><div><p className="font-display text-4xl sm:text-5xl">Vela Studio <span className="text-[#c6a76d]">×</span> Amara Okafor</p><p className="mt-3 max-w-md text-sm leading-6 text-white/70">A study in material, memory and the beauty of making by hand.</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-medium">Discover the story <ArrowRight className="size-4 transition group-hover:translate-x-1"/></span></div></div></a></div></section>
-
-    <section className="dark-feature" aria-labelledby="emerging-heading"><div className="mx-auto max-w-6xl py-16 sm:py-20"><div className="flex flex-wrap items-end justify-between gap-6"><div><p className="eyebrow text-[#c6a76d]">The next generation, in focus</p><h2 id="emerging-heading" className="editorial-heading mt-3 max-w-3xl text-5xl leading-tight text-white sm:text-6xl">Good ideas deserve<br/>to be seen.</h2><p className="mt-4 max-w-xl leading-7 text-white/60">Meet emerging designers bringing fresh energy, perspective and possibility to fashion.</p></div><a href="/designers/emerging" className="cta-light w-fit">Meet emerging talent <ArrowRight className="size-4"/></a></div><div className="mt-10 grid gap-4 sm:grid-cols-3">{[{name:'Nia Adeyemi',place:'Lagos, Nigeria',focus:'Responsible textiles',initials:'NA'},{name:'Elias Laurent',place:'Brussels, Belgium',focus:'Experimental tailoring',initials:'EL'},{name:'Mina Park',place:'Seoul, South Korea',focus:'Modern craft',initials:'MP'}].map((person,index)=><a key={person.name} href="/designers/emerging" className="emerging-card group"><span className={`emerging-avatar emerging-avatar-${index+1}`}>{person.initials}</span><span><span className="block font-display text-2xl text-white">{person.name}</span><span className="mt-1 block text-xs text-white/55">{person.focus} · {person.place}</span></span><ArrowUpRight className="ml-auto size-4 text-white/55 transition group-hover:text-[#c6a76d]"/></a>)}</div></div></section>
-
-    <section className="section-space grid gap-6 lg:grid-cols-2"><a href="/design-passport" className="passport-card group"><div className="flex items-start justify-between"><div><p className="eyebrow text-[#800020]">Confidence in every creation</p><h2 className="editorial-heading mt-3 text-4xl">The story behind<br/>every design.</h2></div><BadgeCheck className="size-8 text-[#800020]"/></div><p className="mt-4 max-w-md text-sm leading-6 text-stone-600">A Digital Design Passport connects a creation to its verified creative contributors and origin.</p><span className="section-link mt-5">Explore the passport <ArrowRight className="size-4"/></span><div className="passport-stamp">AD<br/><span>VERIFIED</span></div></a><a href="/opportunities" className="opportunity-card group"><p className="eyebrow text-[#c6a76d]">Make your next move</p><h2 className="editorial-heading mt-3 max-w-sm text-4xl text-white">Open doors.<br/>New possibilities.</h2><p className="mt-4 max-w-sm text-sm leading-6 text-white/65">Explore opportunities from brands looking for thoughtful creative partners.</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white">Browse opportunities <ArrowRight className="size-4"/></span></a></section>
-
-    <section className="section-space border-t border-stone-200"><SectionHeading kicker="Recognition for the ones to watch" title="Adorzia Spotlight" href="/spotlight" link="Explore Spotlight"/><div className="spotlight-banner"><div className="spotlight-letter">S</div><div className="relative z-10 max-w-lg"><p className="eyebrow text-[#c6a76d]">Edition 2026 · Open call</p><h3 className="editorial-heading mt-3 text-4xl text-white sm:text-5xl">Make room for what’s next.</h3><p className="mt-3 text-sm leading-6 text-white/65">A celebration of outstanding emerging fashion talent and original creative work.</p><a href="/spotlight/current" className="cta-light mt-6">Meet this year’s talent <ArrowRight className="size-4"/></a></div></div></section>
-
-    <section className="section-space border-t border-stone-200"><SectionHeading kicker="Notes from the industry" title="The journal" href="/editorial" link="Read all stories"/><div className="grid gap-7 md:grid-cols-3">{[{type:'Designer stories',title:'A softer kind of statement',desc:'Amara Okafor on memory, making and the meaning held in material.'},{type:'Industry perspectives',title:'Who gets named in the story?',desc:'Why clear creative attribution matters to the future of fashion.'},{type:'Craft & heritage',title:'The hands behind the weave',desc:'A living tradition finds new expression with Oja Collective.'}].map((story,i)=><a href={`/editorial/${story.title.toLowerCase().replaceAll(' ','-').replace('?','')}`} key={story.title} className="story-card group"><div className={`story-art story-art-${i+1}`}><span>{story.type}</span></div><p className="eyebrow mt-4">{story.type}</p><h3 className="editorial-heading mt-2 text-3xl leading-tight group-hover:text-[#800020]">{story.title}</h3><p className="mt-2 text-sm leading-6 text-stone-500">{story.desc}</p><span className="section-link mt-4">Read story <ArrowRight className="size-4"/></span></a>)}</div></section>
-
-    <section className="join-strip"><div><p className="eyebrow text-[#c6a76d]">A place for your point of view</p><h2 className="editorial-heading mt-2 text-4xl text-white sm:text-5xl">Your work belongs in the conversation.</h2></div><div className="flex flex-wrap gap-3"><a className="cta-light" href={`${appUrls.studio}/join`}>Join as a designer <ArrowUpRight className="size-4"/></a><a className="cta-outline" href={`${appUrls.brands}/join`}>Join as a brand <ArrowUpRight className="size-4"/></a></div></section>
-  </div></AppShell>;
+    </AppShell>
+  );
 }

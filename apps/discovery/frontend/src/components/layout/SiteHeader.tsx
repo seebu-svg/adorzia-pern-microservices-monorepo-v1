@@ -1,20 +1,12 @@
-
-import { Menu, Search } from 'lucide-react';
+import { BadgeCheck, Menu, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { cn } from '@adorzia/ui';
 
-import { AccountMenuLinks } from './AccountMenuLinks';
 import { BrandLogo } from './BrandLogo';
 import { MobileMenu } from './MobileMenu';
-import { NavDropdown } from './NavDropdown';
 import { SiteSearchDialog } from './SiteSearchDialog';
 
-import {
-  JOIN_LINKS,
-  PRIMARY_NAV,
-  SIGN_IN_LINKS,
-  isNavLinkActive,
-} from './siteNavigation';
+import { JOIN_LINKS, PRIMARY_NAV, isNavLinkActive } from './siteNavigation';
 
 const ICON_BUTTON_CLASS = cn(
   'inline-flex size-11 shrink-0 items-center justify-center',
@@ -37,18 +29,49 @@ const NAV_LINK_CLASS = cn(
   'focus-visible:rounded-sm',
 );
 
+const VERIFY_LINK_CLASS = cn(
+  'inline-flex items-center gap-1.5 whitespace-nowrap',
+  'rounded-sm px-0.5 py-2',
+  'text-[13px] font-medium text-muted-foreground',
+  'transition-colors duration-200',
+  'hover:text-foreground',
+  'focus-visible:outline-none',
+  'focus-visible:ring-2 focus-visible:ring-ring',
+  'focus-visible:rounded-sm',
+);
+
+const PRIMARY_CTA_CLASS = cn(
+  'inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap',
+  'rounded-button bg-primary px-4',
+  'text-[13px] font-medium text-primary-foreground shadow-sm',
+  'transition-colors duration-150 hover:bg-primary-hover',
+  'focus-visible:outline-none',
+  'focus-visible:ring-2 focus-visible:ring-ring',
+  'focus-visible:ring-offset-2 focus-visible:ring-offset-topbar',
+);
+
+const SECONDARY_CTA_CLASS = cn(
+  'inline-flex h-9 items-center justify-center whitespace-nowrap',
+  'rounded-button border border-border bg-background px-4',
+  'text-[13px] font-medium text-foreground',
+  'transition-colors duration-150',
+  'hover:border-accent hover:text-primary',
+  'focus-visible:outline-none',
+  'focus-visible:ring-2 focus-visible:ring-ring',
+  'focus-visible:ring-offset-2 focus-visible:ring-offset-topbar',
+);
+
 type ActiveOverlay = 'mobile' | 'search' | null;
 
 /**
  * Adorzia luxury floating website header.
  *
  * Responsive, theme-aware and accessible.
- * Preserves existing navigation and account components.
+ * Home · Designers · Brands · Collections · Collaborations · Spotlight · Editorial
  */
 export function SiteHeader() {
   const [pathname, setPathname] = useState('/');
-  const [activeOverlay, setActiveOverlay] =
-    useState<ActiveOverlay>(null);
+  const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null);
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [searchShortcut, setSearchShortcut] = useState('Ctrl+K');
@@ -65,15 +88,11 @@ export function SiteHeader() {
   }, []);
 
   const closeMobile = useCallback(() => {
-    setActiveOverlay((current) =>
-      current === 'mobile' ? null : current,
-    );
+    setActiveOverlay((current) => (current === 'mobile' ? null : current));
   }, []);
 
   const closeSearch = useCallback(() => {
-    setActiveOverlay((current) =>
-      current === 'search' ? null : current,
-    );
+    setActiveOverlay((current) => (current === 'search' ? null : current));
   }, []);
 
   // Synchronize browser navigation.
@@ -104,9 +123,7 @@ export function SiteHeader() {
     const handleScroll = () => {
       if (frameId !== null) return;
 
-      frameId = window.requestAnimationFrame(
-        updateScrollState,
-      );
+      frameId = window.requestAnimationFrame(updateScrollState);
     };
 
     updateScrollState();
@@ -126,69 +143,44 @@ export function SiteHeader() {
 
   // Platform-aware global search shortcut.
   useEffect(() => {
-    const isApple = /Mac|iPhone|iPad|iPod/i.test(
-      navigator.platform,
-    );
+    const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
 
     setSearchShortcut(isApple ? '⌘K' : 'Ctrl+K');
 
     const handleKeyDown = (event: KeyboardEvent) => {
       const isSearchShortcut =
-        (event.metaKey || event.ctrlKey) &&
-        event.key.toLowerCase() === 'k';
+        (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
 
       if (!isSearchShortcut || event.repeat) return;
 
       event.preventDefault();
 
-      setActiveOverlay((current) =>
-        current === 'search' ? null : 'search',
-      );
+      setActiveOverlay((current) => (current === 'search' ? null : 'search'));
     };
 
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      window.removeEventListener(
-        'keydown',
-        handleKeyDown,
-      );
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
 
   // Close mobile navigation when entering desktop layout.
   useEffect(() => {
-    const desktopQuery = window.matchMedia(
-      '(min-width: 1280px)',
-    );
+    const desktopQuery = window.matchMedia('(min-width: 1280px)');
 
-    const handleBreakpointChange = (
-      event: MediaQueryListEvent,
-    ) => {
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
-        setActiveOverlay((current) =>
-          current === 'mobile' ? null : current,
-        );
+        setActiveOverlay((current) => (current === 'mobile' ? null : current));
       }
     };
 
-    desktopQuery.addEventListener(
-      'change',
-      handleBreakpointChange,
-    );
+    desktopQuery.addEventListener('change', handleBreakpointChange);
 
     return () => {
-      desktopQuery.removeEventListener(
-        'change',
-        handleBreakpointChange,
-      );
+      desktopQuery.removeEventListener('change', handleBreakpointChange);
     };
   }, []);
-
-  // The wordmark provides direct access to the homepage.
-  const navigationLinks = PRIMARY_NAV.filter(
-    (link) => link.href !== '/',
-  );
 
   return (
     <>
@@ -210,9 +202,7 @@ export function SiteHeader() {
             'transition-[transform,box-shadow]',
             'duration-200 ease-out',
             'motion-reduce:transition-none',
-            isScrolled
-              ? 'translate-y-2 shadow-lg'
-              : 'translate-y-4 shadow-sm',
+            isScrolled ? 'translate-y-2 shadow-lg' : 'translate-y-4 shadow-sm',
           )}
         >
           {/* Desktop header */}
@@ -220,7 +210,7 @@ export function SiteHeader() {
             className={cn(
               'hidden xl:flex',
               'h-[76px] items-center justify-between',
-              'gap-5 px-6 2xl:gap-8 2xl:px-8',
+              'gap-4 px-6 2xl:gap-6 2xl:px-8',
             )}
           >
             {/* Brand identity */}
@@ -234,14 +224,11 @@ export function SiteHeader() {
               className={cn(
                 'flex min-w-0 flex-1',
                 'items-center justify-center',
-                'gap-4 2xl:gap-7',
+                'gap-3.5 2xl:gap-6',
               )}
             >
-              {navigationLinks.map((link) => {
-                const active = isNavLinkActive(
-                  link.href,
-                  pathname,
-                );
+              {PRIMARY_NAV.map((link) => {
+                const active = isNavLinkActive(link.href, pathname);
 
                 return (
                   <a
@@ -280,8 +267,10 @@ export function SiteHeader() {
               })}
             </nav>
 
-            {/* Search and account actions */}
-            <div className="flex shrink-0 items-center gap-3">
+            {/* Search, verification and community actions */}
+            <div
+              className={cn('flex shrink-0 items-center', 'gap-2 2xl:gap-3')}
+            >
               <button
                 type="button"
                 onClick={openSearch}
@@ -299,34 +288,30 @@ export function SiteHeader() {
                 />
               </button>
 
-              <span
-                aria-hidden="true"
-                className="h-6 w-px bg-border"
-              />
+              <span aria-hidden="true" className="mx-0.5 h-6 w-px bg-border" />
 
-              <NavDropdown label="Sign In" align="end">
-                {({ close }) => (
-                  <AccountMenuLinks
-                    links={SIGN_IN_LINKS}
-                    onNavigate={close}
-                    itemRole="menuitem"
-                  />
-                )}
-              </NavDropdown>
+              <a href="/verify" className={VERIFY_LINK_CLASS}>
+                <BadgeCheck
+                  aria-hidden="true"
+                  strokeWidth={1.75}
+                  className="size-[15px] shrink-0"
+                />
+                Verify a Design
+              </a>
 
-              <NavDropdown
-                label="Join Adorzia"
-                align="end"
-                triggerVariant="primary"
-              >
-                {({ close }) => (
-                  <AccountMenuLinks
-                    links={JOIN_LINKS}
-                    onNavigate={close}
-                    itemRole="menuitem"
-                  />
-                )}
-              </NavDropdown>
+              <span aria-hidden="true" className="mx-0.5 h-6 w-px bg-border" />
+
+              {JOIN_LINKS.map((link, index) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={
+                    index === 0 ? PRIMARY_CTA_CLASS : SECONDARY_CTA_CLASS
+                  }
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -346,10 +331,7 @@ export function SiteHeader() {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="site-mobile-menu"
-              className={cn(
-                ICON_BUTTON_CLASS,
-                'justify-self-start',
-              )}
+              className={cn(ICON_BUTTON_CLASS, 'justify-self-start')}
             >
               <Menu
                 aria-hidden="true"
@@ -358,9 +340,7 @@ export function SiteHeader() {
               />
             </button>
 
-            <BrandLogo
-              className="min-w-0 justify-self-center"
-            />
+            <BrandLogo className="min-w-0 justify-self-center" />
 
             <button
               type="button"
@@ -369,10 +349,7 @@ export function SiteHeader() {
               aria-haspopup="dialog"
               aria-expanded={searchOpen}
               aria-keyshortcuts="Control+K Meta+K"
-              className={cn(
-                ICON_BUTTON_CLASS,
-                'justify-self-end',
-              )}
+              className={cn(ICON_BUTTON_CLASS, 'justify-self-end')}
             >
               <Search
                 aria-hidden="true"
@@ -384,16 +361,9 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <MobileMenu
-        open={mobileOpen}
-        onClose={closeMobile}
-        pathname={pathname}
-      />
+      <MobileMenu open={mobileOpen} onClose={closeMobile} pathname={pathname} />
 
-      <SiteSearchDialog
-        open={searchOpen}
-        onClose={closeSearch}
-      />
+      <SiteSearchDialog open={searchOpen} onClose={closeSearch} />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { cn } from '@adorzia/ui';
 
@@ -104,7 +104,39 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
 
           <div className="my-5 h-px bg-border" />
 
-          <p className="flex items-center gap-2 px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          <a
+            href="/verify"
+            onClick={onClose}
+            className="flex h-11 items-center gap-2.5 rounded-button px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <BadgeCheck
+              aria-hidden="true"
+              strokeWidth={1.75}
+              className="size-[18px] shrink-0 text-primary"
+            />
+            Verify a Design
+          </a>
+
+          <div className="mt-4 grid gap-2">
+            {JOIN_LINKS.map((link, index) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={onClose}
+                className={cn(
+                  'flex h-11 items-center justify-between rounded-button px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  index === 0
+                    ? 'bg-primary text-primary-foreground hover:bg-primary-hover'
+                    : 'border border-border bg-background text-foreground hover:border-accent hover:text-primary',
+                )}
+              >
+                {link.label}
+                <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+              </a>
+            ))}
+          </div>
+
+          <p className="mt-5 flex items-center gap-2 px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             <span
               aria-hidden="true"
               className="size-1 rounded-full bg-accent/90"
@@ -112,15 +144,6 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
             Sign In
           </p>
           <AccountMenuLinks links={SIGN_IN_LINKS} onNavigate={onClose} />
-
-          <p className="mt-5 flex items-center gap-2 px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            <span
-              aria-hidden="true"
-              className="size-1 rounded-full bg-accent/90"
-            />
-            Join Adorzia
-          </p>
-          <AccountMenuLinks links={JOIN_LINKS} onNavigate={onClose} />
         </div>
       </div>
     </div>

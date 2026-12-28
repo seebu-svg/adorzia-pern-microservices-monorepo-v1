@@ -7,12 +7,29 @@ import { parseFrontendEnv } from '../src/utils/env';
 import { formatDateTime, formatUptime } from '../src/utils/format';
 
 describe(`${DOMAIN.service} frontend scaffold`, () => {
-  it('renders the landing page for the domain', () => {
+  it('renders the Adorzia homepage with every editorial section', () => {
     const html = renderToStaticMarkup(<App />);
-    expect(html).toContain(DOMAIN.name);
-    expect(html).toContain(DOMAIN.tagline);
-    expect(html).toContain('Local development');
-    expect(html).toContain(`${DOMAIN.title} API status`);
+    expect(html).toContain('ADORZIA');
+    for (const heading of [
+      'Behind Every Creation, There Is a Creator.',
+      'Meet the Visionaries.',
+      'Fashion, With a Creative Signature.',
+      'Where Creative Visions Meet.',
+      'Tomorrow&#x27;s Visionaries. Today.',
+      'Beyond the Brand Name.',
+      'Every Design Deserves a Signature.',
+      'Every Creative Journey Has a Story.',
+      'Talent Meets Opportunity.',
+      'Exceptional Talent Deserves the Spotlight.',
+      'Create. Compete. Rise.',
+      'Fashion in Motion.',
+      'Perspectives That Shape Fashion.',
+      'Built Around Creativity.',
+      'Be Part of a New Fashion Narrative.',
+      'The Future of Fashion, Delivered.',
+    ]) {
+      expect(html).toContain(heading);
+    }
   });
 
   it('validates public environment configuration with defaults', () => {

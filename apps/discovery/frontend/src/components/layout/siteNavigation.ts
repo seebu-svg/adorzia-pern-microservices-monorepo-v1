@@ -76,58 +76,53 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: 'Designers', href: '/designers' },
       { label: 'Brands', href: '/brands' },
       { label: 'Collections', href: '/collections' },
-      { label: 'Emerging Talent', href: '/designers/emerging' },
-      { label: 'Editorial', href: '/editorial' },
-    ],
-  },
-  {
-    title: 'Opportunities',
-    links: [
       { label: 'Collaborations', href: '/collaborations' },
-      { label: 'Open Opportunities', href: '/opportunities' },
       { label: 'Spotlight', href: '/spotlight' },
-      { label: 'Styleathon', href: styleathonUrl },
-      { label: 'Awards & Recognition', href: '/spotlight/awards' },
+      { label: 'Editorial', href: '/editorial' },
     ],
   },
   {
     title: 'Ecosystem',
     links: [
-      { label: 'Designer Studio', href: studioUrl },
-      { label: 'Brand Portal', href: brandsUrl },
-      { label: 'Digital Design Passport', href: '/design-passport' },
-      { label: 'Verify a Design', href: '/verify' },
-      { label: 'StyleBox Standard', href: '/stylebox' },
+      { label: 'Adorzia Studio', href: studioUrl },
+      { label: 'Adorzia Brand', href: brandsUrl },
+      { label: 'Adorzia Styleathon', href: styleathonUrl },
+      { label: 'Digital Design Passports', href: '/design-passport' },
+      { label: 'StyleBoxes', href: '/styleboxes' },
     ],
   },
   {
     title: 'Company',
     links: [
       { label: 'About Adorzia', href: '/about' },
+      { label: 'Our Vision', href: '/vision' },
       { label: 'How It Works', href: '/how-it-works' },
       { label: 'Partnerships', href: '/partnerships' },
-      { label: 'Press & Media', href: '/press' },
-      { label: 'Contact Us', href: '/contact' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
   {
     title: 'Support',
     links: [
-      { label: 'Help Center', href: '/help' },
-      { label: 'FAQs', href: '/faq' },
-      { label: 'Contact', href: '/contact' },
-      { label: 'Creative Attribution', href: '/legal/attribution' },
+      { label: 'Help Centre', href: '/help' },
+      { label: 'Verify a Design', href: '/verify' },
+      { label: 'Designer Support', href: '/help#designers' },
+      { label: 'Brand Support', href: '/help#brands' },
+      { label: 'Report an Attribution Issue', href: '/report-attribution' },
     ],
   },
-];
-
-export const LEGAL_LINKS: readonly SiteNavLink[] = [
-  { label: 'Terms of Use', href: '/legal/terms' },
-  { label: 'Privacy Policy', href: '/legal/privacy' },
-  { label: 'Cookies', href: '/legal/cookies' },
-  { label: 'Intellectual Property', href: '/legal/intellectual-property' },
-  { label: 'Attribution', href: '/legal/attribution' },
-  { label: 'Community Guidelines', href: '/legal/community-guidelines' },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', href: '/legal/privacy' },
+      { label: 'Terms of Service', href: '/legal/terms' },
+      { label: 'Creative Attribution Policy', href: '/legal/attribution' },
+      {
+        label: 'Intellectual Property Policy',
+        href: '/legal/intellectual-property',
+      },
+    ],
+  },
 ];
 
 export interface SocialLink {
