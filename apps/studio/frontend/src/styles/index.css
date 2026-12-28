@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@import '@adorzia/ui/tokens.css';
+@source "../../../../../packages/ui/src";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--foreground);
+  }
+}

@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import '@adorzia/ui/tokens.css';
+@source "../../../../../packages/ui/src";
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}

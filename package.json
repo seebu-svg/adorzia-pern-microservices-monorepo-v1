@@ -1,0 +1,59 @@
+{
+  "name": "adorzia",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "infra:up": "docker compose up -d postgres redis rabbitmq minio keycloak nginx",
+    "infra:down": "docker compose down",
+    "infra:up:monitoring": "docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d postgres redis rabbitmq minio keycloak nginx prometheus grafana",
+    "infra:down:monitoring": "docker compose -f docker-compose.yml -f docker-compose.monitoring.yml down",
+    "apps:up": "docker compose -f docker-compose.yml -f docker-compose.apps.yml up -d --build",
+    "apps:down": "docker compose -f docker-compose.yml -f docker-compose.apps.yml down",
+    "dev": "turbo dev --parallel",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "db:generate": "turbo db:generate",
+    "db:migrate": "turbo db:migrate",
+    "db:seed": "turbo db:seed",
+    "db:reset": "node scripts/db-reset.mjs",
+    "health": "node scripts/health.mjs",
+    "dev:discovery": "turbo dev --filter=@adorzia/discovery-*",
+    "dev:studio": "turbo dev --filter=@adorzia/studio-*",
+    "dev:brands": "turbo dev --filter=@adorzia/brands-*",
+    "dev:admin": "turbo dev --filter=@adorzia/admin-*",
+    "dev:spotlight": "turbo dev --filter=@adorzia/spotlight-*",
+    "build:discovery": "turbo build --filter=@adorzia/discovery-*",
+    "build:studio": "turbo build --filter=@adorzia/studio-*",
+    "build:brands": "turbo build --filter=@adorzia/brands-*",
+    "build:admin": "turbo build --filter=@adorzia/admin-*",
+    "build:spotlight": "turbo build --filter=@adorzia/spotlight-*"
+  },
+  "devDependencies": {
+    "@adorzia/eslint-config": "workspace:*",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "prettier": "3.5.3",
+    "turbo": "2.5.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "esbuild",
+      "msgpackr-extract",
+      "prisma"
+    ]
+  },
+  "type": "module"
+}

@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Backends running on the host (`pnpm dev`); containers reach the host via host.containers.internal.
+  - job_name: adorzia-backends
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['host.containers.internal:4000']
+        labels:
+          app: discovery
+      - targets: ['host.containers.internal:4001']
+        labels:
+          app: studio
+      - targets: ['host.containers.internal:4002']
+        labels:
+          app: brands
+      - targets: ['host.containers.internal:4003']
+        labels:
+          app: admin
+      - targets: ['host.containers.internal:4004']
+        labels:
+          app: spotlight

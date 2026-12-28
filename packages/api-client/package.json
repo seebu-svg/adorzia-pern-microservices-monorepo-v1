@@ -1,0 +1,33 @@
+{
+  "name": "@adorzia/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed fetch-based HTTP client for Adorzia APIs.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@adorzia/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@adorzia/eslint-config": "workspace:*",
+    "@adorzia/typescript-config": "workspace:*",
+    "@types/node": "22.19.1",
+    "eslint": "10.17.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}
