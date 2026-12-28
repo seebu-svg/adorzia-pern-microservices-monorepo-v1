@@ -94,4 +94,15 @@ describe('api-client', () => {
     expect(init.body).toBe('{"name":"test"}');
     expect((init.headers as Record<string, string>)['Content-Type']).toBe('application/json');
   });
+
+  it('resolves root-relative base URLs against the browser origin', async () => {
+    vi.stubGlobal('location', { origin: 'https://studio.adorzia.com' });
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse({ data: {}, meta }));
+    const client = createApiClient({ baseUrl: '/api/v1/studio', fetchImpl });
+
+    await client.get('/health');
+
+    expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://studio.adorzia.com/api/v1/studio/health');
+    vi.unstubAllGlobals();
+  });
 });

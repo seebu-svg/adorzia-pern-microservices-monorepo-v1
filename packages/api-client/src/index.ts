@@ -63,12 +63,22 @@ export function generateRequestId(): string {
   return crypto.randomUUID();
 }
 
+/** Resolve a root-relative base URL (e.g. `/api/v1/discovery`) against the browser origin. */
+function resolveBaseUrl(baseUrl: string): string {
+  if (/^[a-z][a-z\d+.-]*:\/\//i.test(baseUrl)) return baseUrl;
+  const origin = (globalThis as { location?: { origin?: string } }).location?.origin;
+  if (!origin) {
+    throw new Error(`Relative API base URL "${baseUrl}" requires a browser origin`);
+  }
+  return `${origin}${baseUrl}`;
+}
+
 function buildUrl(
   baseUrl: string,
   path: string,
   query?: RequestOptions['query'],
 ): string {
-  const normalizedBase = baseUrl.replace(/\/+$/, '');
+  const normalizedBase = resolveBaseUrl(baseUrl).replace(/\/+$/, '');
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const url = new URL(`${normalizedBase}${normalizedPath}`);
 

@@ -1,5 +1,0 @@
-{
-  "buildCommand": "cd ../.. && pnpm --filter @adorzia/spotlight-frontend... build",
-  "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}

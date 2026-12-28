@@ -3,7 +3,7 @@ import { AppShell } from '../layouts/AppShell';
 import { LandingPage } from '../pages/LandingPage';
 
 const studio = 'https://studio.adorzia.com';
-const brand = 'https://brand.adorzia.com';
+const brand = 'https://brands.adorzia.com';
 
 const sections: Record<string, { eyebrow: string; title: string; intro: string; links: string[] }> = {
   designers: { eyebrow: 'The people behind the work', title: 'Meet the designers shaping what comes next.', intro: 'Explore independent visionaries, emerging voices and verified creative portfolios from across the fashion world.', links: ['Featured designers', 'Emerging designers', 'Browse all designers'] },

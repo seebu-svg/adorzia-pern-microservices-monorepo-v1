@@ -20,7 +20,7 @@ export async function fetchServiceStatus(options?: {
     const [health, info] = await Promise.all([
       apiClient.get<HealthPayload>('/health', { signal: options?.signal, timeoutMs: 4000 }),
       apiClient
-        .get<ServiceInfoPayload>('/api/v1/info', { signal: options?.signal, timeoutMs: 4000 })
+        .get<ServiceInfoPayload>('/info', { signal: options?.signal, timeoutMs: 4000 })
         .catch(() => undefined),
     ]);
     return { status: 'online', checkedAt, health, ...(info ? { info } : {}) };

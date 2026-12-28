@@ -37,7 +37,7 @@ export const SIGN_IN_LINKS: readonly AuthMenuLink[] = [
   },
   {
     label: 'Brand Portal',
-    href: 'https://brand.adorzia.com/login',
+    href: 'https://brands.adorzia.com/login',
     description: 'Manage collaborations and campaigns',
     icon: Building2,
   },
@@ -52,7 +52,7 @@ export const JOIN_LINKS: readonly AuthMenuLink[] = [
   },
   {
     label: 'Join as Brand',
-    href: 'https://brand.adorzia.com/join',
+    href: 'https://brands.adorzia.com/join',
     description: 'Find standout design partners',
     icon: Store,
   },
@@ -88,7 +88,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     title: 'Ecosystem',
     links: [
       { label: 'Designer Studio', href: 'https://studio.adorzia.com' },
-      { label: 'Brand Portal', href: 'https://brand.adorzia.com' },
+      { label: 'Brand Portal', href: 'https://brands.adorzia.com' },
       { label: 'Digital Design Passport', href: '/design-passport' },
       { label: 'Verify a Design', href: '/verify' },
       { label: 'StyleBox Standard', href: '/stylebox' },

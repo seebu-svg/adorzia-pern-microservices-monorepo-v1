@@ -5,7 +5,9 @@ import { z } from 'zod';
  * never place backend secrets in frontend environment files.
  */
 export const envSchema = z.object({
-  VITE_API_URL: z.url().default('http://localhost:4000'),
+  VITE_API_URL: z
+    .union([z.url(), z.string().startsWith('/')])
+    .default('http://localhost:4000/api/v1'),
   VITE_API_GATEWAY_URL: z.url().default('http://api.adorzia.localhost'),
   VITE_KEYCLOAK_URL: z.url().default('http://auth.adorzia.localhost'),
   VITE_KEYCLOAK_REALM: z.string().min(1).default('adorzia'),

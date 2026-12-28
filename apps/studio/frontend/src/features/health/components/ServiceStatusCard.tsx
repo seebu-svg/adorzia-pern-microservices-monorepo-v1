@@ -11,7 +11,7 @@ import {
 } from '@adorzia/ui';
 
 import { DOMAIN } from '../../../app/domain';
-import { env } from '../../../utils/env';
+import { apiClient } from '../../../services/api';
 import { formatDateTime, formatUptime } from '../../../utils/format';
 import { useServiceHealth } from '../hooks/useServiceHealth';
 
@@ -31,7 +31,7 @@ export function ServiceStatusCard() {
             {DOMAIN.title} API status
           </CardTitle>
           <CardDescription>
-            Live liveness probe against {env.VITE_API_URL}
+            Live liveness probe against {apiClient.baseUrl}
           </CardDescription>
         </div>
         <Badge variant={badgeVariant}>{badgeLabel}</Badge>

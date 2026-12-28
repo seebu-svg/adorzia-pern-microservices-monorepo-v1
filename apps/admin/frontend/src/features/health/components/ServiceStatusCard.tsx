@@ -9,7 +9,7 @@ import {
 } from '@adorzia/ui';
 
 import { DOMAIN } from '../../../app/domain';
-import { env } from '../../../utils/env';
+import { apiClient } from '../../../services/api';
 import { formatDateTime, formatUptime } from '../../../utils/format';
 import { useServiceHealth } from '../hooks/useServiceHealth';
 
@@ -26,7 +26,7 @@ export function ServiceStatusCard() {
       <CardHeader className="flex-row items-start justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <CardTitle>{DOMAIN.title} API status</CardTitle>
-          <CardDescription>Live liveness probe against {env.VITE_API_URL}</CardDescription>
+          <CardDescription>Live liveness probe against {apiClient.baseUrl}</CardDescription>
         </div>
         <Badge variant={badgeVariant}>{badgeLabel}</Badge>
       </CardHeader>

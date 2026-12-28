@@ -31,5 +31,7 @@ export function createApp(): Express {
   return app;
 }
 
-/** Shared application instance used by the HTTP server and tests. */
+/** Shared application instance used by the HTTP server, tests and the Vercel Express entrypoint. */
 export const app = createApp();
+
+export default app;

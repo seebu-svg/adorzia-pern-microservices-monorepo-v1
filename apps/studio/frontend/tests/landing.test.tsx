@@ -17,7 +17,7 @@ describe(`${DOMAIN.service} frontend scaffold`, () => {
 
   it('validates public environment configuration with defaults', () => {
     const env = parseFrontendEnv({});
-    expect(env.VITE_API_URL).toMatch(/^http:\/\/localhost:\d+$/);
+    expect(env.VITE_API_URL).toMatch(/^http:\/\/localhost:\d+\/api\/v1$/);
     expect(env.VITE_KEYCLOAK_REALM).toBe('adorzia');
     expect(env.VITE_KEYCLOAK_CLIENT_ID).toBe(`${DOMAIN.service}-frontend`);
   });
