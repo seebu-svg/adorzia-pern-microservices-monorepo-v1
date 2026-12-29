@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck, MoveUpRight } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 import { useState } from 'react';
 
 import {
@@ -10,7 +10,7 @@ import {
 } from '../../../data/landing';
 import { SectionHeading, SectionLink } from './SectionHeading';
 
-/** 03 — Featured fashion designers. */
+/** 03: Featured fashion designers. */
 export function FeaturedDesignersSection() {
   return (
     <section
@@ -56,10 +56,6 @@ export function FeaturedDesignersSection() {
                   {person.discipline} · {person.place}
                 </p>
               </div>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="mt-1 size-4 text-stone-400 transition group-hover:text-[#800020]"
-              />
             </div>
           </a>
         ))}
@@ -70,7 +66,7 @@ export function FeaturedDesignersSection() {
 
 type CategoryFilter = 'All' | CollectionCategory;
 
-/** 04 — Latest fashion collections with category filtering. */
+/** 04: Latest fashion collections with category filtering. */
 export function CollectionsSection() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
 
@@ -140,10 +136,6 @@ export function CollectionsSection() {
                 <span className="collection-number">
                   COLLECTION 0{index + 1}
                 </span>
-                <MoveUpRight
-                  aria-hidden="true"
-                  className="absolute right-5 top-5 size-5 text-white/80"
-                />
               </div>
               <div className="pt-4">
                 <p className="font-display text-2xl">{item.name}</p>
@@ -161,7 +153,7 @@ export function CollectionsSection() {
   );
 }
 
-/** 07 — Featured fashion brands. */
+/** 07: Featured fashion brands. */
 export function FeaturedBrandsSection() {
   return (
     <section
@@ -201,10 +193,6 @@ export function FeaturedBrandsSection() {
             <div className="p-6">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-3xl">{brand.name}</h3>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                />
               </div>
               <p className="mt-1 text-sm text-stone-500">{brand.location}</p>
               <p className="mt-3 text-sm leading-6 text-stone-600">

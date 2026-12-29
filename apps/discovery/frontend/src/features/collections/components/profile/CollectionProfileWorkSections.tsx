@@ -1,12 +1,10 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-
 import type { CollectionProfile } from '../../../../data/collectionProfiles';
 import {
   SectionHeading,
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 06 — Collection lookbook. */
+/** 08: Collection lookbook. */
 export function CollectionLookbookSection({
   profile,
 }: {
@@ -21,8 +19,8 @@ export function CollectionLookbookSection({
       <SectionHeading
         headingId="collection-lookbook-heading"
         kicker="The Line-Up"
-        title="Collection Lookbook"
-        description={`Selected looks from the ${profile.lookCount}-look ${profile.season} line-up — ${profile.lookbook.length} shown here with fabric and finish notes.`}
+        title="Lookbook"
+        description={`Selected looks from the ${profile.lookCount}-look ${profile.season} line-up: ${profile.lookbook.length} shown here with fabric and finish notes.`}
         action={
           <SectionLink href="#collection-creations">
             Explore Individual Creations
@@ -67,7 +65,7 @@ export function CollectionLookbookSection({
   );
 }
 
-/** 07 — Individual fashion creations. */
+/** 09: Individual fashion creations. */
 export function CollectionCreationsSection({
   profile,
 }: {
@@ -112,10 +110,6 @@ export function CollectionCreationsSection({
                   <h3 className="font-display text-2xl leading-snug">
                     {creation.name}
                   </h3>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                  />
                 </div>
                 <p className="mt-2 text-sm leading-6 text-stone-600">
                   {creation.description}
@@ -128,10 +122,6 @@ export function CollectionCreationsSection({
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1 border-t border-stone-100 pt-3 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                   View creation
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-3.5 transition group-hover:translate-x-0.5"
-                  />
                 </span>
                 <span className="mt-2 font-mono text-[.6rem] uppercase tracking-[.14em] text-stone-400">
                   Passport {creation.passportId}
@@ -145,7 +135,7 @@ export function CollectionCreationsSection({
   );
 }
 
-/** 08 — Materials and craftsmanship. */
+/** 08: Materials and craftsmanship. */
 export function CollectionMaterialsSection({
   profile,
 }: {
@@ -207,7 +197,7 @@ export function CollectionMaterialsSection({
   );
 }
 
-/** 09 — Creative contributors and design credits. */
+/** 10: Creative contributors and design credits. */
 export function CollectionCreditsSection({
   profile,
 }: {
@@ -216,13 +206,13 @@ export function CollectionCreditsSection({
   return (
     <section
       className="section-space border-y border-stone-200 bg-[#f7f4ef]"
-      aria-labelledby="collection-credits-heading"
+      aria-labelledby="collection-contributors-heading"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          headingId="collection-credits-heading"
+          headingId="collection-contributors-heading"
           kicker="Who Made It"
-          title="Creative Contributors & Design Credits"
+          title="Creative Contributors"
           description={`Every role behind ${profile.name}, credited openly and linked to the people and studios responsible.`}
         />
 
@@ -247,10 +237,6 @@ export function CollectionCreditsSection({
                 <span className="hidden text-xs text-stone-500 sm:block">
                   {credit.note}
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-stone-400"
-                />
               </span>
             </li>
           ))}

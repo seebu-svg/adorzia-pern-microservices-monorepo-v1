@@ -80,37 +80,6 @@
   border-color: #c6a76d;
   color: #e9d9b8;
 }
-.hero-panel {
-  background: #372a29;
-}
-.hero-panel-2 .hero-art {
-  background: linear-gradient(90deg, #202720 0%, #3e4940 42%, #9d927d 100%);
-}
-.hero-panel-2 .hero-sun {
-  background: radial-gradient(
-    circle at 40% 35%,
-    #e6d6b8,
-    #a9a88c 48%,
-    #59685d 70%
-  );
-}
-.hero-panel-2 .hero-skirt {
-  background: linear-gradient(100deg, #d3c8ae, #8f9a86 50%, #ded6c2);
-}
-.hero-panel-3 .hero-art {
-  background: linear-gradient(90deg, #211d20 0%, #47343a 42%, #997b69 100%);
-}
-.hero-panel-3 .hero-sun {
-  background: radial-gradient(
-    circle at 40% 35%,
-    #f0d3b5,
-    #bf9078 48%,
-    #70545a 70%
-  );
-}
-.hero-panel-3 .hero-skirt {
-  background: linear-gradient(100deg, #c7a28d, #80626b 50%, #e1c9b4);
-}
 .hero-control {
   display: grid;
   width: 2.5rem;
@@ -145,85 +114,148 @@
   width: 1.6rem;
   background: #e2c992;
 }
-.hero-art {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: linear-gradient(90deg, #201b1b 0%, #382a28 42%, #887569 100%);
+/* Full-bleed band inside the constrained page column, cancelling main's gutters. */
+.hero-bleed {
+  margin-inline: calc((100vw - min(100vw, 88rem)) / -2 - 1.25rem);
 }
-.hero-art:after {
-  position: absolute;
-  inset: 0;
+@media (min-width: 640px) {
+  .hero-bleed {
+    margin-inline: calc((100vw - min(100vw, 88rem)) / -2 - 2rem);
+  }
+}
+@media (min-width: 1024px) {
+  .hero-bleed {
+    margin-inline: calc((100vw - min(100vw, 88rem)) / -2 - 2.5rem);
+  }
+}
+/*
+ * Standardised responsive hero heights: every page hero shares the homepage
+ * editorial band (520-560px on desktop) beneath the header for consistency.
+ */
+.hero-home {
+  height: 520px;
+  height: clamp(460px, calc(100svh - 8rem), 520px);
+  max-height: 520px;
+}
+.hero-main {
+  height: 520px;
+  height: clamp(460px, calc(100svh - 8rem), 520px);
+  max-height: 520px;
+}
+.hero-secondary {
+  height: 520px;
+  height: clamp(460px, calc(100svh - 8rem), 520px);
+  max-height: 520px;
+}
+@media (min-width: 640px) {
+  .hero-home {
+    height: 540px;
+    height: clamp(480px, calc(100svh - 8rem), 540px);
+    max-height: 540px;
+  }
+  .hero-main {
+    height: 540px;
+    height: clamp(480px, calc(100svh - 8rem), 540px);
+    max-height: 540px;
+  }
+  .hero-secondary {
+    height: 540px;
+    height: clamp(480px, calc(100svh - 8rem), 540px);
+    max-height: 540px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-home {
+    height: 560px;
+    height: clamp(520px, calc(100svh - 9.25rem), 560px);
+    max-height: 560px;
+  }
+  .hero-main {
+    height: 560px;
+    height: clamp(520px, calc(100svh - 9.25rem), 560px);
+    max-height: 560px;
+  }
+  .hero-secondary {
+    height: 560px;
+    height: clamp(520px, calc(100svh - 9.25rem), 560px);
+    max-height: 560px;
+  }
+}
+/* Compact CTAs inside height-capped heroes keep controls inside the band. */
+.hero-home .cta-light,
+.hero-home .cta-outline,
+.hero-main .cta-light,
+.hero-main .cta-outline,
+.hero-main .cta-primary,
+.hero-main .cta-secondary,
+.hero-secondary .cta-light,
+.hero-secondary .cta-outline,
+.hero-secondary .cta-primary,
+.hero-secondary .cta-secondary {
+  padding: 0.62rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* Hero actions use subtle editorial corners instead of pills across all heroes. */
+.hero-home .cta-light,
+.hero-home .cta-outline,
+.hero-home .cta-primary,
+.hero-home .cta-secondary,
+.hero-main .cta-light,
+.hero-main .cta-outline,
+.hero-main .cta-primary,
+.hero-main .cta-secondary,
+.hero-secondary .cta-light,
+.hero-secondary .cta-outline,
+.hero-secondary .cta-primary,
+.hero-secondary .cta-secondary {
+  border-radius: 0.5rem;
+}
+/* Branded editorial hero details shared across page heroes. */
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #8b7562;
+}
+.hero-kicker::before,
+.hero-kicker-center::after {
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
   content: '';
-  background:
-    linear-gradient(
-      90deg,
-      rgb(24 21 21 / 88%) 0%,
-      rgb(24 21 21 / 55%) 48%,
-      rgb(24 21 21 / 8%) 100%
-    ),
-    linear-gradient(0deg, rgb(24 21 21 / 55%), transparent 55%);
 }
-.hero-sun {
-  position: absolute;
-  right: 12%;
-  top: 7%;
-  width: min(42vw, 510px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 40% 35%,
-    #ead9c3,
-    #b8957c 48%,
-    #7b6257 70%
+.hero-kicker-center::after {
+  display: inline-block;
+}
+.hero-kicker-gold {
+  color: #e2c992;
+}
+.hero-kicker-burgundy {
+  color: #800020;
+}
+/* Keeps a positioning context for hero children without a decorative rule. */
+.hero-panel {
+  position: relative;
+}
+.hero-hairline {
+  display: block;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(198 167 109 / 60%),
+    transparent
   );
-  opacity: 0.8;
-}
-.hero-figure {
-  position: absolute;
-  right: 17%;
-  bottom: -2%;
-  width: min(33vw, 390px);
-  height: 88%;
-  filter: drop-shadow(22px 22px 28px rgb(0 0 0 / 28%));
-}
-.hero-head {
-  position: absolute;
-  top: 3%;
-  left: 42%;
-  width: 19%;
-  aspect-ratio: 0.8;
-  border-radius: 48% 48% 43% 43%;
-  background: linear-gradient(110deg, #281f1b, #6e4838 55%, #2b201d);
-}
-.hero-body {
-  position: absolute;
-  top: 21%;
-  left: 25%;
-  width: 55%;
-  height: 43%;
-  border-radius: 48% 48% 10% 10%;
-  background: linear-gradient(100deg, #292525, #60504b 45%, #211d1c);
-  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
-}
-.hero-skirt {
-  position: absolute;
-  top: 52%;
-  left: 3%;
-  width: 99%;
-  height: 50%;
-  background: linear-gradient(100deg, #d0b6a0, #89776b 50%, #ddd0c0);
-  clip-path: polygon(28% 0, 75% 0, 100% 100%, 0 100%);
-}
-.hero-arch {
-  position: absolute;
-  right: 3%;
-  bottom: 0;
-  width: 17%;
-  height: 79%;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0;
 }
 .person-card {
   display: block;
@@ -390,6 +422,20 @@
   font-size: 0.42rem;
   letter-spacing: 0.12em;
 }
+.spotlight-hero {
+  background:
+    radial-gradient(
+      ellipse at 82% 12%,
+      rgb(198 167 109 / 42%) 0%,
+      rgb(28 28 28 / 0%) 55%
+    ),
+    radial-gradient(
+      ellipse at 12% 88%,
+      rgb(128 0 32 / 38%) 0%,
+      rgb(28 28 28 / 0%) 60%
+    ),
+    linear-gradient(125deg, #241c24 0%, #1c1c1c 55%, #2c2419 100%);
+}
 .spotlight-banner {
   position: relative;
   display: flex;
@@ -469,15 +515,6 @@
   }
 }
 @media (max-width: 640px) {
-  .hero-figure {
-    right: -5%;
-    width: 70vw;
-    opacity: 0.65;
-  }
-  .hero-sun {
-    right: -20%;
-    width: 75vw;
-  }
   .section-link {
     font-size: 0.72rem;
   }
@@ -610,23 +647,27 @@
 .portrait-art-compact .portrait-initials {
   font-size: 4.5rem;
 }
-.brands-hero {
-  background:
-    radial-gradient(
-      ellipse at 82% 12%,
-      rgb(109 90 53 / 50%) 0%,
-      rgb(28 28 28 / 0%) 55%
-    ),
-    linear-gradient(125deg, #241f1a 0%, #1c1c1c 55%, #2c2419 100%);
+/* Compact art inside height-capped heroes; removes the tall minimum-height floor. */
+.portrait-art-hero {
+  min-height: 0;
+  height: 4.5rem;
 }
-.collections-hero {
-  background:
-    radial-gradient(
-      ellipse at 82% 12%,
-      rgb(120 90 62 / 45%) 0%,
-      rgb(28 28 28 / 0%) 55%
-    ),
-    linear-gradient(125deg, #1f2421 0%, #1c1c1c 55%, #2a2119 100%);
+.portrait-art-hero .portrait-initials {
+  font-size: 2.25rem;
+}
+.portrait-art-portrait {
+  min-height: 0;
+  height: 220px;
+}
+@media (min-width: 640px) {
+  .portrait-art-portrait {
+    height: 270px;
+  }
+}
+@media (min-width: 1024px) {
+  .portrait-art-portrait {
+    height: 300px;
+  }
 }
 .emerging-talent-hero {
   background:
@@ -636,6 +677,29 @@
       rgb(28 28 28 / 0%) 55%
     ),
     linear-gradient(125deg, #1f2420 0%, #1c1c1c 55%, #2c2419 100%);
+}
+.opportunities-hero {
+  background:
+    radial-gradient(
+      ellipse at 82% 12%,
+      rgb(59 81 76 / 45%) 0%,
+      rgb(28 28 28 / 0%) 55%
+    ),
+    linear-gradient(125deg, #1c2422 0%, #1c1c1c 55%, #2c2419 100%);
+}
+.search-hero {
+  background:
+    radial-gradient(
+      ellipse at 82% 12%,
+      rgb(198 167 109 / 38%) 0%,
+      rgb(28 28 28 / 0%) 55%
+    ),
+    radial-gradient(
+      ellipse at 12% 90%,
+      rgb(128 0 32 / 35%) 0%,
+      rgb(28 28 28 / 0%) 55%
+    ),
+    linear-gradient(125deg, #231a1b 0%, #1c1c1c 55%, #2c2419 100%);
 }
 .sketch-art {
   position: relative;

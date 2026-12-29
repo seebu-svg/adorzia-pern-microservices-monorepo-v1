@@ -61,7 +61,7 @@ const SORT_SELECT_OPTIONS = PORTFOLIO_SORT_OPTIONS.map((option) => ({
 }));
 
 /**
- * Portfolio Management — curated catalogue of the designer's projects with
+ * Portfolio Management: curated catalogue of the designer's projects with
  * featured work, category tabs, search, visibility and sort controls.
  */
 export function PortfolioManagementPage() {

@@ -1,12 +1,4 @@
-import {
-  ArrowUpRight,
-  Bookmark,
-  Clock,
-  Eye,
-  Pencil,
-  Star,
-  Trash2,
-} from 'lucide-react';
+import { Bookmark, Clock, Eye, Pencil, Star, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Button, Link, buttonVariants, cn } from '@adorzia/ui';
 
@@ -308,7 +300,6 @@ export function PortfolioProjectCard({
               >
                 <Pencil aria-hidden="true" className="size-3.5" />
                 Edit
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             )}
           </div>

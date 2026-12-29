@@ -118,7 +118,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Couture 2026',
     year: 2026,
     description:
-      'A study in light and movement — nine hand-finished silhouettes in silk and crinoline.',
+      'A study in light and movement: nine hand-finished silhouettes in silk and crinoline.',
     lookCount: 12,
     tone: 'from-[#7a6a72] via-[#c8aeb1] to-[#efe3d9]',
     mark: 'ML',
@@ -135,7 +135,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Autumn / Winter 2025',
     year: 2025,
     description:
-      'Eveningwear cut in deep velvet and hand-finished silk — twelve silhouettes exploring shadow and sheen.',
+      'Eveningwear cut in deep velvet and hand-finished silk: twelve silhouettes exploring shadow and sheen.',
     lookCount: 12,
     tone: 'from-[#987367] via-[#d6b7a2] to-[#e6d6c7]',
     mark: 'AO',
@@ -186,7 +186,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Couture 2024',
     year: 2024,
     description:
-      'The debut couture chapter — eight hand-finished silhouettes in raw silk and heirloom embroidery.',
+      'The debut couture chapter: eight hand-finished silhouettes in raw silk and heirloom embroidery.',
     lookCount: 8,
     tone: 'from-[#987367] via-[#d6b7a2] to-[#e6d6c7]',
     mark: 'AO',
@@ -307,7 +307,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Bridal 2024',
     year: 2024,
     description:
-      'The first bridal release from the Antwerp studio — hand-finished lace panels and sculpted bodices.',
+      'The first bridal release from the Antwerp studio: hand-finished lace panels and sculpted bodices.',
     lookCount: 8,
     tone: 'from-[#5a4f63] via-[#9c8ba1] to-[#e8dcd8]',
     mark: 'MO',
@@ -377,7 +377,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Resort 2026',
     year: 2026,
     description:
-      'Refined everyday luxury with an archival Italian sensibility — separates made to be passed on.',
+      'Refined everyday luxury with an archival Italian sensibility: separates made to be passed on.',
     lookCount: 10,
     tone: 'from-[#5d3e44] via-[#9d7268] to-[#e0c6af]',
     mark: 'SM',
@@ -411,7 +411,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Resort 2025',
     year: 2025,
     description:
-      'Floor-skimming kaftans in fluid georgette — an early archive exploration of modern modest luxury.',
+      'Floor-skimming kaftans in fluid georgette: an early archive exploration of modern modest luxury.',
     lookCount: 10,
     tone: 'from-[#7a6449] via-[#b79a72] to-[#eadcc2]',
     mark: 'SP',
@@ -464,7 +464,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Graduate Collection 2025',
     year: 2025,
     description:
-      'Natural-fibre uniforms in undyed tones — a graduate line-up focused on fit, wear and repair.',
+      'Natural-fibre uniforms in undyed tones: a graduate line-up focused on fit, wear and repair.',
     lookCount: 8,
     tone: 'from-[#5c4b3f] via-[#9d8470] to-[#e4d5c0]',
     mark: 'MS',
@@ -550,7 +550,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Spring / Summer 2025',
     year: 2025,
     description:
-      'An earlier chapter of washed cotton and summer wool — the everyday wardrobe, refined.',
+      'An earlier chapter of washed cotton and summer wool: the everyday wardrobe, refined.',
     lookCount: 10,
     tone: 'from-[#b8a18a] to-[#e6d9ca]',
     mark: 'VS',
@@ -567,7 +567,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Resort 2025',
     year: 2025,
     description:
-      "The label's first resort fittings — hand-loomed cotton separates in warm, sun-washed tones.",
+      "The label's first resort fittings: hand-loomed cotton separates in warm, sun-washed tones.",
     lookCount: 9,
     tone: 'from-[#a8735a] via-[#d6a88d] to-[#ecd8c1]',
     mark: 'KL',
@@ -675,7 +675,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Autumn / Winter 2025',
     year: 2025,
     description:
-      'Experimental tailoring for the next generation — proportion studies developed in Copenhagen.',
+      'Experimental tailoring for the next generation: proportion studies developed in Copenhagen.',
     lookCount: 9,
     tone: 'from-[#4b4548] via-[#8b7d74] to-[#d8cbbd]',
     mark: 'NA',
@@ -692,7 +692,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Autumn / Winter 2024',
     year: 2024,
     description:
-      'An archive release of tailoring experiments from the Copenhagen bench — cloth, cut and proportion.',
+      'An archive release of tailoring experiments from the Copenhagen bench: cloth, cut and proportion.',
     lookCount: 11,
     tone: 'from-[#4b4548] via-[#8b7d74] to-[#d8cbbd]',
     mark: 'NA',
@@ -745,7 +745,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Student Debut 2026',
     year: 2026,
     description:
-      'Six looks dyed with local roots and woven on hand looms — a first collection about belonging and touch.',
+      'Six looks dyed with local roots and woven on hand looms: a first collection about belonging and touch.',
     lookCount: 6,
     tone: 'from-[#8a6a55] via-[#c7a98d] to-[#efe0cd]',
     mark: 'IO',
@@ -815,7 +815,7 @@ export const COLLECTION_DIRECTORY: readonly DirectoryCollection[] = [
     season: 'Resort 2025',
     year: 2025,
     description:
-      'The first loom studies from Lagos — hand-woven cloth in natural dyes and raw selvedge.',
+      'The first loom studies from Lagos: hand-woven cloth in natural dyes and raw selvedge.',
     lookCount: 10,
     tone: 'from-[#3d4a41] via-[#71806d] to-[#c9bb93]',
     mark: 'OC',

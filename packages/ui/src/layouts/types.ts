@@ -22,7 +22,7 @@ export interface NavItem {
   badge?: string | number;
   /** Short description used for tooltips and search. */
   description?: string;
-  /** Nested routes — parents stay active while a descendant is active. */
+  /** Nested routes: parents stay active while a descendant is active. */
   children?: readonly NavItem[];
   /** Tree groups can render expanded before they contain the active route. */
   defaultExpanded?: boolean;

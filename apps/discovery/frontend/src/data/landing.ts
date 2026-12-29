@@ -9,7 +9,7 @@ export const styleathonChallengesHref = env.VITE_STYLEATHON_URL
   : '/styleathon/challenges';
 
 /* -------------------------------------------------------------------------- */
-/* 02 — Hero Banner                                                           */
+/* 02: Hero Banner                                                           */
 /* -------------------------------------------------------------------------- */
 
 export interface HeroSlide {
@@ -60,7 +60,7 @@ export const HERO_SLIDES = [
 ] as const satisfies readonly HeroSlide[];
 
 /* -------------------------------------------------------------------------- */
-/* 03 — Featured Fashion Designers                                            */
+/* 03: Featured Fashion Designers                                            */
 /* -------------------------------------------------------------------------- */
 
 export interface DesignerProfile {
@@ -100,7 +100,7 @@ export const FEATURED_DESIGNERS = [
 ] as const satisfies readonly DesignerProfile[];
 
 /* -------------------------------------------------------------------------- */
-/* 04 — Latest Fashion Collections                                            */
+/* 04: Latest Fashion Collections                                            */
 /* -------------------------------------------------------------------------- */
 
 export const COLLECTION_CATEGORIES = [
@@ -175,7 +175,7 @@ export const LATEST_COLLECTIONS: readonly CollectionItem[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/* 06 — Emerging Fashion Talent                                               */
+/* 06: Emerging Fashion Talent                                               */
 /* -------------------------------------------------------------------------- */
 
 export interface EmergingDesigner {
@@ -207,7 +207,7 @@ export const EMERGING_DESIGNERS = [
 ] as const satisfies readonly EmergingDesigner[];
 
 /* -------------------------------------------------------------------------- */
-/* 07 — Featured Fashion Brands                                               */
+/* 07: Featured Fashion Brands                                               */
 /* -------------------------------------------------------------------------- */
 
 export interface BrandProfile {
@@ -256,7 +256,7 @@ export const FEATURED_BRANDS = [
 ] as const satisfies readonly BrandProfile[];
 
 /* -------------------------------------------------------------------------- */
-/* 09 — Designer Stories & Interviews                                         */
+/* 09: Designer Stories & Interviews                                         */
 /* -------------------------------------------------------------------------- */
 
 export interface StoryItem {
@@ -291,7 +291,7 @@ export const DESIGNER_STORIES = [
 ] as const satisfies readonly StoryItem[];
 
 /* -------------------------------------------------------------------------- */
-/* 10 — Open Collaboration Opportunities                                      */
+/* 10: Open Collaboration Opportunities                                      */
 /* -------------------------------------------------------------------------- */
 
 export interface OpportunityType {
@@ -327,7 +327,7 @@ export const OPPORTUNITY_TYPES = [
 ] as const satisfies readonly OpportunityType[];
 
 /* -------------------------------------------------------------------------- */
-/* 12 — Adorzia Styleathon                                                    */
+/* 12: Adorzia Styleathon                                                    */
 /* -------------------------------------------------------------------------- */
 
 export interface StyleathonStep {
@@ -358,7 +358,7 @@ export const STYLEATHON_STEPS = [
 ] as const satisfies readonly StyleathonStep[];
 
 /* -------------------------------------------------------------------------- */
-/* 13 — Fashion Films & Behind the Scenes                                     */
+/* 13: Fashion Films & Behind the Scenes                                     */
 /* -------------------------------------------------------------------------- */
 
 export interface FilmItem {
@@ -381,7 +381,7 @@ export const FASHION_FILMS = [
     category: 'Craft film',
     duration: '08:12',
     description:
-      'From first toile to final look — the patience and precision of independent craft.',
+      'From first toile to final look: the patience and precision of independent craft.',
   },
   {
     title: 'A Day with Nia Adeyemi',
@@ -393,7 +393,7 @@ export const FASHION_FILMS = [
 ] as const satisfies readonly FilmItem[];
 
 /* -------------------------------------------------------------------------- */
-/* 14 — Editorial & Fashion News                                              */
+/* 14: Editorial & Fashion News                                              */
 /* -------------------------------------------------------------------------- */
 
 export interface EditorialItem {
@@ -428,7 +428,7 @@ export const EDITORIAL_ARTICLES = [
 ] as const satisfies readonly EditorialItem[];
 
 /* -------------------------------------------------------------------------- */
-/* 15 — The Adorzia Ecosystem                                                 */
+/* 15: The Adorzia Ecosystem                                                 */
 /* -------------------------------------------------------------------------- */
 
 export type EcosystemKey =
@@ -484,7 +484,7 @@ export const ECOSYSTEM_ITEMS = [
 ] as const satisfies readonly EcosystemItem[];
 
 /* -------------------------------------------------------------------------- */
-/* 16 — Join the Adorzia Community                                            */
+/* 16: Join the Adorzia Community                                            */
 /* -------------------------------------------------------------------------- */
 
 export interface CommunityPath {

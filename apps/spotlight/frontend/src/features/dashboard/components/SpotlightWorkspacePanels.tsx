@@ -1,11 +1,8 @@
 import {
-  ArrowRight,
-  ArrowUpRight,
   ClipboardList,
   Clock,
   Gavel,
   ListChecks,
-  Sparkles,
   TrendingUp,
   Trophy,
   type LucideIcon,
@@ -129,7 +126,7 @@ const REGION_OPTIONS = [
 const LINK_ACTION_CLASS =
   'inline-flex items-center gap-1 text-xs font-medium text-link underline-offset-4 hover:underline';
 
-/** Row 1 — active event header, event dates and live API status. */
+/** Row 1: active event header, event dates and live API status. */
 export function SpotlightEventHeaderPanel() {
   const openDetail = useSpotlightDetailDrawer();
 
@@ -195,10 +192,6 @@ export function SpotlightEventHeaderPanel() {
             </div>
           </dl>
           <div className="flex items-start gap-2.5 rounded-button border border-accent/30 bg-accent/10 px-3.5 py-2.5">
-            <Sparkles
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-gold-text"
-            />
             <p className="text-xs leading-relaxed text-foreground">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-text">
                 {SPOTLIGHT_WELCOME.focusLabel}
@@ -214,7 +207,6 @@ export function SpotlightEventHeaderPanel() {
               onClick={() => openDetail(eventDrawerRecord(SPOTLIGHT_EVENT))}
             >
               Open event details
-              <ArrowUpRight aria-hidden="true" className="size-3.5" />
             </Button>
             {SPOTLIGHT_WELCOME.quickLinks.map((link) => (
               <Link
@@ -226,7 +218,6 @@ export function SpotlightEventHeaderPanel() {
                 })}
               >
                 {link.label}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             ))}
           </div>
@@ -239,7 +230,7 @@ export function SpotlightEventHeaderPanel() {
   );
 }
 
-/** Row 2 — competition timeline reusing the shared StageTracker. */
+/** Row 2: competition timeline reusing the shared StageTracker. */
 export function CompetitionTimelinePanel() {
   return (
     <DashboardCard
@@ -256,7 +247,7 @@ export function CompetitionTimelinePanel() {
   );
 }
 
-/** Row 3 — four event operations KPI cards. */
+/** Row 3: four event operations KPI cards. */
 export function SpotlightMetricsRow() {
   return (
     <>
@@ -276,7 +267,6 @@ export function SpotlightMetricsRow() {
             footer={
               <Link to={metric.href} className={LINK_ACTION_CLASS}>
                 {metric.footerLabel}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             }
           />
@@ -286,7 +276,7 @@ export function SpotlightMetricsRow() {
   );
 }
 
-/** Row 4 (left) — filterable table of recent competition entries. */
+/** Row 4 (left): filterable table of recent competition entries. */
 export function RecentApplicationsPanel() {
   const [stageFilter, setStageFilter] = useState<'all' | CompetitionStage>(
     'all',
@@ -295,8 +285,7 @@ export function RecentApplicationsPanel() {
   const openDetail = useSpotlightDetailDrawer();
 
   const filteredEntries = SPOTLIGHT_RECENT_ENTRIES.filter((entry) => {
-    const matchesStage =
-      stageFilter === 'all' || entry.stage === stageFilter;
+    const matchesStage = stageFilter === 'all' || entry.stage === stageFilter;
     const matchesRegion =
       regionFilter === 'all' || entry.region === regionFilter;
     return matchesStage && matchesRegion;
@@ -388,7 +377,6 @@ export function RecentApplicationsPanel() {
       actions={
         <Link to="/stages/applications" className={LINK_ACTION_CLASS}>
           All applications
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
       footer={
@@ -434,7 +422,7 @@ export function RecentApplicationsPanel() {
   );
 }
 
-/** Row 4 (right) — judging scoring donut and panel progress. */
+/** Row 4 (right): judging scoring donut and panel progress. */
 export function JudgingProgressPanel() {
   const openDetail = useSpotlightDetailDrawer();
 
@@ -455,7 +443,6 @@ export function JudgingProgressPanel() {
           </span>
           <Link to="/stages/judging" className={LINK_ACTION_CLASS}>
             Open judging
-            <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
       }
@@ -545,7 +532,7 @@ export function JudgingProgressPanel() {
   );
 }
 
-/** Row 5 (left) — application distribution analytics by stage or region. */
+/** Row 5 (left): application distribution analytics by stage or region. */
 export function ApplicationDistributionPanel() {
   const [view, setView] = useState<'stage' | 'region'>('stage');
   const data =
@@ -567,7 +554,6 @@ export function ApplicationDistributionPanel() {
       actions={
         <Link to="/stages/applications" className={LINK_ACTION_CLASS}>
           All entries
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -598,7 +584,8 @@ export function ApplicationDistributionPanel() {
         />
         <ul className="grid gap-2 sm:grid-cols-2">
           {data.map((item) => {
-            const percent = total > 0 ? Math.round((item.value / total) * 100) : 0;
+            const percent =
+              total > 0 ? Math.round((item.value / total) * 100) : 0;
             return (
               <li
                 key={item.id}
@@ -607,7 +594,10 @@ export function ApplicationDistributionPanel() {
                 <span className="inline-flex min-w-0 items-center gap-2 text-foreground">
                   <span
                     aria-hidden="true"
-                    className={cn('size-2.5 shrink-0 rounded-full', TONE_DOT[item.tone])}
+                    className={cn(
+                      'size-2.5 shrink-0 rounded-full',
+                      TONE_DOT[item.tone],
+                    )}
                   />
                   <span className="truncate">{item.label}</span>
                 </span>
@@ -633,7 +623,7 @@ export function ApplicationDistributionPanel() {
   );
 }
 
-/** Row 5 (right) — event milestones and interactive operational checklist. */
+/** Row 5 (right): event milestones and interactive operational checklist. */
 export function MilestonesAndTasksPanel() {
   const [doneIds, setDoneIds] = useState<readonly string[]>(() =>
     SPOTLIGHT_OPERATIONAL_TASKS.filter((task) => task.defaultDone).map(
@@ -682,7 +672,9 @@ export function MilestonesAndTasksPanel() {
                     SOFT_TONE[milestone.tone],
                   )}
                 >
-                  <span className="text-xs font-semibold">{milestone.date}</span>
+                  <span className="text-xs font-semibold">
+                    {milestone.date}
+                  </span>
                   <span className="text-[10px]">{milestone.relative}</span>
                 </span>
                 <span className="min-w-0 flex-1">

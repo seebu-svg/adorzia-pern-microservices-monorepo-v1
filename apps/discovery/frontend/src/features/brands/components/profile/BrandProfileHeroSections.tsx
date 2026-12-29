@@ -1,21 +1,12 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Award,
-  BadgeCheck,
-  ExternalLink,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from 'lucide-react';
+import { Award, BadgeCheck, ShieldCheck, Star } from 'lucide-react';
 
+import { ProfileBanner } from '../../../../components/profile/ProfileBanner';
 import type { BrandProfile } from '../../../../data/brandProfiles';
 import { appUrls } from '../../../../utils/env';
 
 const brandsUrl = appUrls.brands;
 
-/** 01 — Brand hero: cover image, logo, identity and actions. */
+/** 01: Brand hero: cover image, logo, identity and actions. */
 export function BrandHero({ profile }: { profile: BrandProfile }) {
   const stats = [
     { label: 'Collections', value: profile.collections },
@@ -32,138 +23,117 @@ export function BrandHero({ profile }: { profile: BrandProfile }) {
       className="pt-6 sm:pt-8"
       aria-labelledby="brand-profile-hero-heading"
     >
-      <div className="overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-sm">
-        <div
-          className={`relative h-56 bg-gradient-to-br sm:h-80 ${profile.tone}`}
-        >
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#1c1c1c]/75 via-[#1c1c1c]/25 to-transparent"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute right-4 top-0 font-logo text-[11rem] leading-none text-white/10 sm:text-[18rem]"
-          >
-            {profile.mark}
-          </span>
-
-          <a
-            href="/brands"
-            className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-black/30 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-black/50"
-          >
-            <ArrowLeft aria-hidden="true" className="size-3.5" />
-            All Brands
-          </a>
-
-          <span className="absolute bottom-5 right-5 hidden rounded-full bg-black/30 px-3 py-1 text-[.62rem] uppercase tracking-[.16em] text-white backdrop-blur-sm sm:inline-flex">
-            {profile.category} · {profile.city}, {profile.country}
-          </span>
-        </div>
-
-        <div className="px-6 pb-8 sm:px-10">
-          <div className="-mt-16 flex flex-col gap-6 sm:-mt-20 lg:flex-row lg:items-end lg:justify-between">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
-              <div
-                className={`grid size-28 flex-none place-items-center rounded-3xl border-4 border-white bg-gradient-to-br font-display text-5xl text-white shadow-lg sm:size-36 sm:text-6xl ${profile.tone}`}
-              >
-                {profile.mark}
-              </div>
-              <div className="pb-1">
-                <p className="eyebrow">Public Brand Profile</p>
-                <h1
-                  id="brand-profile-hero-heading"
-                  className="editorial-heading mt-2 text-4xl leading-tight sm:text-5xl"
-                >
-                  {profile.name}
-                  {profile.verified ? (
-                    <BadgeCheck
-                      aria-hidden="true"
-                      className="ml-2 inline size-6 fill-[#800020] text-white"
-                    />
-                  ) : null}
-                </h1>
-                <p className="mt-2 text-sm text-stone-500">
-                  {profile.category} · {profile.city}, {profile.country} ·
-                  Founded {profile.foundedYear}
-                </p>
-              </div>
+      <ProfileBanner
+        tone={profile.tone}
+        marks={[
+          {
+            character: profile.mark,
+            className: 'right-4 top-0 text-[11rem] sm:text-[18rem]',
+          },
+        ]}
+        backHref="/brands"
+        backLabel="All Brands"
+        meta={`${profile.category} · ${profile.city}, ${profile.country}`}
+        identity={
+          <>
+            <div
+              className={`grid size-28 flex-none place-items-center rounded-3xl border-4 border-white bg-gradient-to-br font-display text-5xl text-white shadow-lg sm:size-36 sm:text-6xl ${profile.tone}`}
+            >
+              {profile.mark}
             </div>
-
-            <div className="flex flex-wrap gap-3 pb-1">
-              <a href="#follow-brand" className="cta-primary">
-                Follow Brand
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </a>
-              <a
-                href={profile.website}
-                target="_blank"
-                rel="noreferrer"
-                className="cta-secondary"
+            <div className="pb-1">
+              <p className="eyebrow">Public Brand Profile</p>
+              <h1
+                id="brand-profile-hero-heading"
+                className="editorial-heading mt-2 text-4xl leading-tight sm:text-5xl"
               >
-                Visit Official Website
-                <ExternalLink aria-hidden="true" className="size-4" />
-              </a>
+                {profile.name}
+                {profile.verified ? (
+                  <BadgeCheck
+                    aria-hidden="true"
+                    className="ml-2 inline size-6 fill-[#800020] text-white"
+                  />
+                ) : null}
+              </h1>
+              <p className="mt-2 text-sm text-stone-500">
+                {profile.category} · {profile.city}, {profile.country} · Founded{' '}
+                {profile.foundedYear}
+              </p>
             </div>
-          </div>
+          </>
+        }
+        actions={
+          <>
+            <a href="#follow-brand" className="cta-primary">
+              Follow Brand
+            </a>
+            <a
+              href={profile.website}
+              target="_blank"
+              rel="noreferrer"
+              className="cta-secondary"
+            >
+              Visit Official Website
+            </a>
+          </>
+        }
+      >
+        <p className="mt-6 max-w-2xl text-base leading-7 text-stone-600">
+          {profile.tagline}
+        </p>
 
-          <p className="mt-6 max-w-2xl text-base leading-7 text-stone-600">
-            {profile.tagline}
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {profile.verified ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4ece2] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
-                <BadgeCheck aria-hidden="true" className="size-3.5" />
-                Verified Brand
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f7f4ef] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-500">
-                <ShieldCheck aria-hidden="true" className="size-3.5" />
-                Verification in progress
-              </span>
-            )}
-            {profile.seekingDesigners ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef2ec] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-[#3b514c]">
-                <Sparkles aria-hidden="true" className="size-3.5" />
-                Seeking designers
-              </span>
-            ) : null}
-            {profile.emerging ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#f7f4ef] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-600">
-                <Star aria-hidden="true" className="size-3.5" />
-                Emerging brand
-              </span>
-            ) : null}
-            {profile.established ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-600">
-                <Award aria-hidden="true" className="size-3.5" />
-                Established house
-              </span>
-            ) : null}
-            <span className="inline-flex items-center rounded-full border border-stone-200 px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-500">
-              Since {profile.foundedYear}
+        <div className="mt-6 flex flex-wrap gap-2">
+          {profile.verified ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4ece2] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
+              <BadgeCheck aria-hidden="true" className="size-3.5" />
+              Verified Brand
             </span>
-          </div>
-
-          <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-stone-100 pt-6 sm:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="text-[.62rem] uppercase tracking-[.18em] text-stone-400">
-                  {stat.label}
-                </dt>
-                <dd className="mt-1 font-display text-3xl text-stone-900">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f7f4ef] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-500">
+              <ShieldCheck aria-hidden="true" className="size-3.5" />
+              Verification in progress
+            </span>
+          )}
+          {profile.seekingDesigners ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef2ec] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-[#3b514c]">
+              Seeking designers
+            </span>
+          ) : null}
+          {profile.emerging ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#f7f4ef] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-600">
+              <Star aria-hidden="true" className="size-3.5" />
+              Emerging brand
+            </span>
+          ) : null}
+          {profile.established ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-600">
+              <Award aria-hidden="true" className="size-3.5" />
+              Established house
+            </span>
+          ) : null}
+          <span className="inline-flex items-center rounded-full border border-stone-200 px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-500">
+            Since {profile.foundedYear}
+          </span>
         </div>
-      </div>
+
+        <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-stone-100 pt-6 sm:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <dt className="text-[.62rem] uppercase tracking-[.18em] text-stone-400">
+                {stat.label}
+              </dt>
+              <dd className="mt-1 font-display text-3xl text-stone-900">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </ProfileBanner>
     </section>
   );
 }
 
-/** 02 — Brand overview and verification. */
+/** 02: Brand overview and verification. */
 export function BrandOverviewSection({ profile }: { profile: BrandProfile }) {
   const facts = [
     ['Founded', String(profile.foundedYear)],
@@ -273,7 +243,6 @@ export function BrandOverviewSection({ profile }: { profile: BrandProfile }) {
 
           <a href="/how-it-works" className="section-link mt-6">
             How brand verification works
-            <ArrowUpRight aria-hidden="true" className="size-4" />
           </a>
 
           <a

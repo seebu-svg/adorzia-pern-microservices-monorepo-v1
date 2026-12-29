@@ -156,7 +156,7 @@ export const STUDIO_TEAM: readonly StudioCardItem[] = [
 export const STUDIO_STYLEBOXES: readonly StudioCardItem[] = [
   {
     id: 'stylebox-atelier-noir',
-    title: 'Atelier Noir — SS27',
+    title: 'Atelier Noir · SS27',
     subtitle: '12 looks · In review',
     description:
       'Runway collection storyboard with fabric direction, silhouettes and review notes.',
@@ -209,10 +209,9 @@ export const STUDIO_STYLEBOXES: readonly StudioCardItem[] = [
 export const STUDIO_LIBRARY_ASSETS: readonly StudioCardItem[] = [
   {
     id: 'asset-velvet-look-04',
-    title: 'Velvet Noir — Look 04',
+    title: 'Velvet Noir · Look 04',
     subtitle: 'Evening gown · Sketch',
-    description:
-      'Draped evening gown sketch with silk hem refinement notes.',
+    description: 'Draped evening gown sketch with silk hem refinement notes.',
     meta: [
       { label: 'Type', value: 'Sketch' },
       { label: 'Edited', value: '2 hours ago' },
@@ -222,7 +221,7 @@ export const STUDIO_LIBRARY_ASSETS: readonly StudioCardItem[] = [
   },
   {
     id: 'asset-ivory-swatch',
-    title: 'Fabric swatch — Ivory silk',
+    title: 'Fabric swatch · Ivory silk',
     subtitle: 'Material · Swatch',
     description: 'Duchesse silk swatch card with supplier reference.',
     meta: [
@@ -357,7 +356,8 @@ export const STUDIO_EARNINGS: readonly StudioCardItem[] = [
     id: 'earnings-last-payout',
     title: 'Recent payout',
     subtitle: '€4,250.00 · Processed 2 days ago',
-    description: 'Completed transfer for the Atelier Noir runway edits milestone.',
+    description:
+      'Completed transfer for the Atelier Noir runway edits milestone.',
     meta: [
       { label: 'Method', value: 'Bank transfer' },
       { label: 'Reference', value: 'PAY-2048' },
@@ -396,7 +396,8 @@ export const STUDIO_INSIGHTS: readonly StudioCardItem[] = [
     id: 'insights-response-rate',
     title: 'Response rate',
     subtitle: '96% · within 2 hours',
-    description: 'Median response time to incoming brand collaboration requests.',
+    description:
+      'Median response time to incoming brand collaboration requests.',
     meta: [
       { label: 'Period', value: 'Last 30 days' },
       { label: 'Median', value: '2 hours' },
@@ -437,7 +438,8 @@ export const STUDIO_SETTINGS: readonly StudioCardItem[] = [
     id: 'settings-notifications',
     title: 'Notifications',
     subtitle: 'Reviews, collaborations and payouts',
-    description: 'Choose which Studio activity triggers in-app and email alerts.',
+    description:
+      'Choose which Studio activity triggers in-app and email alerts.',
     meta: [
       { label: 'Channels', value: 'In-app, email' },
       { label: 'Digest', value: 'Daily' },
@@ -449,7 +451,8 @@ export const STUDIO_SETTINGS: readonly StudioCardItem[] = [
     id: 'settings-billing',
     title: 'Billing & payouts',
     subtitle: 'Bank account and commission terms',
-    description: 'Payout schedule, tax details and studio commission agreements.',
+    description:
+      'Payout schedule, tax details and studio commission agreements.',
     meta: [
       { label: 'Schedule', value: 'Monthly' },
       { label: 'Currency', value: 'EUR' },

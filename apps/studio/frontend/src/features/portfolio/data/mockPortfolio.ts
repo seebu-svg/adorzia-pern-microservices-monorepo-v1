@@ -63,7 +63,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-velvet-1',
         'image',
-        'Velvet Noir — Look 04',
+        'Velvet Noir · Look 04',
         'Sculpted velvet evening gown with a liquid satin hem.',
         VELVET_PALETTE,
         true,
@@ -71,7 +71,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-velvet-2',
         'image',
-        'Velvet Noir — Look 07',
+        'Velvet Noir · Look 07',
         'Draped bodice study in obsidian velvet.',
         ['#241a2b', '#5b3d61', '#c9a97a'],
       ),
@@ -154,7 +154,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-ivory-1',
         'image',
-        'Ivory Silk Gown — Front',
+        'Ivory Silk Gown · Front',
         'Silk duchesse gown with sweetheart neckline and detachable train.',
         IVORY_PALETTE,
         true,
@@ -162,7 +162,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-ivory-2',
         'image',
-        'Ivory Silk Gown — Train detail',
+        'Ivory Silk Gown · Train detail',
         'Hand-finished cathedral train with horsehair hem.',
         ['#4a363d', '#9c7b85', '#f0ded2'],
       ),
@@ -176,7 +176,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-ivory-4',
         'document',
-        'Fitting notes — Fitting 03',
+        'Fitting notes · Fitting 03',
         'Final fitting adjustments and hem measurements.',
         ['#2d252a', '#5e4a52', '#d8bfae'],
       ),
@@ -231,7 +231,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-opera-1',
         'image',
-        'Noir Opera Coat — Studio',
+        'Noir Opera Coat · Studio',
         'Full-length bonded wool crepe opera coat.',
         OPERA_PALETTE,
         true,
@@ -301,7 +301,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-blazer-1',
         'image',
-        'Sculpted Blazer — Ivory',
+        'Sculpted Blazer · Ivory',
         'Soft-shouldered resort blazer in an ivory linen wool blend.',
         TAILOR_PALETTE,
         true,
@@ -345,7 +345,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
     id: 'portfolio-atelier-noir-ss27',
     slug: 'atelier-noir-ss27',
-    title: 'Atelier Noir — SS27',
+    title: 'Atelier Noir · SS27',
     tagline: 'Runway collection storyboard · 12 looks',
     categoryId: 'couture',
     description:
@@ -364,7 +364,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-runway-1',
         'image',
-        'Atelier Noir — Moodboard',
+        'Atelier Noir · Moodboard',
         'Runway storyboard cover with obsidian and burgundy palette.',
         RUNWAY_PALETTE,
         true,
@@ -379,7 +379,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-runway-3',
         'document',
-        'Review notes — 05 Jan',
+        'Review notes · 05 Jan',
         'Open review notes from the brand partner ahead of sign-off.',
         ['#22121a', '#4d1a27', '#b6955e'],
       ),
@@ -427,7 +427,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-resort-1',
         'image',
-        'Resort Tailoring 27 — Look 03',
+        'Resort Tailoring 27 · Look 03',
         'Sage linen overshirt layered over a column dress.',
         RESORT_PALETTE,
         true,
@@ -435,7 +435,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-resort-2',
         'image',
-        'Resort Tailoring 27 — Look 05',
+        'Resort Tailoring 27 · Look 05',
         'Interchange tailoring look with woven leather belt.',
         ['#17292b', '#375c58', '#d2c29b'],
       ),
@@ -497,7 +497,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-bridal-1',
         'image',
-        'Bridal Lookbook 26 — Cover',
+        'Bridal Lookbook 26 · Cover',
         'Editorial cover shot featuring the silk mikado ballgown.',
         BRIDAL_PALETTE,
         true,
@@ -651,7 +651,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       media(
         'media-slip-1',
         'image',
-        'Liquid Satin Slip — Back',
+        'Liquid Satin Slip · Back',
         'Cowl back detail on liquid satin bias slip.',
         SLIP_PALETTE,
         true,

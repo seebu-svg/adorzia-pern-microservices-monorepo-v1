@@ -1,7 +1,5 @@
 import {
   Activity,
-  ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Building2,
   Check,
@@ -11,7 +9,6 @@ import {
   Layers,
   Server,
   ShieldAlert,
-  Sparkles,
   TrendingUp,
   UsersRound,
   type LucideIcon,
@@ -223,7 +220,7 @@ const AUDIT_COUNTS: Record<'all' | AuditOutcome, number> = {
 const LINK_ACTION_CLASS =
   'inline-flex items-center gap-1 text-xs font-medium text-link underline-offset-4 hover:underline';
 
-/** Row 1 — ecosystem overview header with governance quick links and API status. */
+/** Row 1: ecosystem overview header with governance quick links and API status. */
 export function AdminOverviewHeaderPanel() {
   return (
     <DashboardCard span={12} className="overflow-hidden">
@@ -257,7 +254,8 @@ export function AdminOverviewHeaderPanel() {
                 Services healthy
               </dt>
               <dd className="mt-0.5 text-xs font-medium text-foreground">
-                {ADMIN_SERVICE_SUMMARY.operational} / {ADMIN_SERVICE_SUMMARY.total}
+                {ADMIN_SERVICE_SUMMARY.operational} /{' '}
+                {ADMIN_SERVICE_SUMMARY.total}
               </dd>
             </div>
             <div className="rounded-button border border-border bg-background/60 px-3 py-2">
@@ -286,10 +284,6 @@ export function AdminOverviewHeaderPanel() {
             </div>
           </dl>
           <div className="flex items-start gap-2.5 rounded-button border border-accent/30 bg-accent/10 px-3.5 py-2.5">
-            <Sparkles
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-gold-text"
-            />
             <p className="text-xs leading-relaxed text-foreground">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-text">
                 {ADMIN_WELCOME.focusLabel}
@@ -308,7 +302,6 @@ export function AdminOverviewHeaderPanel() {
                 })}
               >
                 {link.label}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             ))}
           </div>
@@ -321,7 +314,7 @@ export function AdminOverviewHeaderPanel() {
   );
 }
 
-/** Row 2 — four ecosystem KPI cards. */
+/** Row 2: four ecosystem KPI cards. */
 export function AdminMetricsRow() {
   return (
     <>
@@ -341,7 +334,6 @@ export function AdminMetricsRow() {
             footer={
               <Link to={metric.href} className={LINK_ACTION_CLASS}>
                 {metric.footerLabel}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             }
           />
@@ -351,10 +343,9 @@ export function AdminMetricsRow() {
   );
 }
 
-/** Row 3 (left) — platform growth trend chart and growth signals. */
+/** Row 3 (left): platform growth trend chart and growth signals. */
 export function PlatformGrowthAnalyticsPanel() {
-  const [dimension, setDimension] =
-    useState<AdminGrowthDimension>('designers');
+  const [dimension, setDimension] = useState<AdminGrowthDimension>('designers');
   const openInspector = useAdminInspectorDrawer();
   const trend = ADMIN_GROWTH_TRENDS[dimension];
 
@@ -372,7 +363,6 @@ export function PlatformGrowthAnalyticsPanel() {
           </span>
           <Link to="/ecosystem/monitoring/growth" className={LINK_ACTION_CLASS}>
             Open growth signals
-            <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
       }
@@ -389,7 +379,10 @@ export function PlatformGrowthAnalyticsPanel() {
             }))}
           />
           <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-            <TrendingUp aria-hidden="true" className="size-3.5 text-success-text" />
+            <TrendingUp
+              aria-hidden="true"
+              className="size-3.5 text-success-text"
+            />
             Jul – Dec 2026
           </span>
         </div>
@@ -440,7 +433,7 @@ export function PlatformGrowthAnalyticsPanel() {
   );
 }
 
-/** Row 3 (right) — platform service health summary. */
+/** Row 3 (right): platform service health summary. */
 export function ServiceHealthPanel() {
   const openInspector = useAdminInspectorDrawer();
 
@@ -461,7 +454,6 @@ export function ServiceHealthPanel() {
       footer={
         <Link to="/ecosystem/monitoring/platform" className={LINK_ACTION_CLASS}>
           Open platform health
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -521,7 +513,7 @@ export function ServiceHealthPanel() {
 
 type VerificationFilter = 'all' | 'pending' | 'in-review' | 'closed';
 
-/** Row 4 (left) — filterable verification request queue. */
+/** Row 4 (left): filterable verification request queue. */
 export function VerificationQueuePanel() {
   const [filter, setFilter] = useState<VerificationFilter>('all');
   const openInspector = useAdminInspectorDrawer();
@@ -601,12 +593,8 @@ export function VerificationQueuePanel() {
       title="Verification queue"
       description="Designer and brand verification requests awaiting a decision."
       actions={
-        <Link
-          to="/governance/verification/queue"
-          className={LINK_ACTION_CLASS}
-        >
+        <Link to="/governance/verification/queue" className={LINK_ACTION_CLASS}>
           Open queue
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
       footer={
@@ -632,7 +620,11 @@ export function VerificationQueuePanel() {
               label: 'In review',
               badge: VERIFICATION_COUNTS['in-review'],
             },
-            { id: 'closed', label: 'Closed', badge: VERIFICATION_COUNTS.closed },
+            {
+              id: 'closed',
+              label: 'Closed',
+              badge: VERIFICATION_COUNTS.closed,
+            },
           ]}
         />
         <DataTable
@@ -656,7 +648,7 @@ export function VerificationQueuePanel() {
 
 type ModerationFilter = 'all' | ReportStatus;
 
-/** Row 4 (right) — filterable moderation report queue. */
+/** Row 4 (right): filterable moderation report queue. */
 export function ModerationQueuePanel() {
   const [filter, setFilter] = useState<ModerationFilter>('all');
   const openInspector = useAdminInspectorDrawer();
@@ -730,12 +722,8 @@ export function ModerationQueuePanel() {
       title="Moderation queue"
       description="Reports triaged by trust and safety across the ecosystem."
       actions={
-        <Link
-          to="/governance/moderation/reports"
-          className={LINK_ACTION_CLASS}
-        >
+        <Link to="/governance/moderation/reports" className={LINK_ACTION_CLASS}>
           Open reports
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
       footer={
@@ -781,7 +769,7 @@ export function ModerationQueuePanel() {
 
 type AssetFilter = 'all' | AdminAssetKind;
 
-/** Row 5 (left) — StyleBox and Digital Design Passport management. */
+/** Row 5 (left): StyleBox and Digital Design Passport management. */
 export function ManagedAssetsPanel() {
   const [filter, setFilter] = useState<AssetFilter>('all');
   const openInspector = useAdminInspectorDrawer();
@@ -899,7 +887,7 @@ export function ManagedAssetsPanel() {
   );
 }
 
-/** Row 5 (right) — priority operational alerts with simulated acknowledgement. */
+/** Row 5 (right): priority operational alerts with simulated acknowledgement. */
 export function PriorityAlertsPanel() {
   const [acknowledgedIds, setAcknowledgedIds] = useState<readonly string[]>(
     () =>
@@ -1026,7 +1014,7 @@ export function PriorityAlertsPanel() {
 
 type AuditFilter = 'all' | AuditOutcome;
 
-/** Row 6 — full-width recent administrative activity log. */
+/** Row 6: full-width recent administrative activity log. */
 export function RecentAdministrativeActivityPanel() {
   const [filter, setFilter] = useState<AuditFilter>('all');
   const openInspector = useAdminInspectorDrawer();
@@ -1118,13 +1106,12 @@ export function RecentAdministrativeActivityPanel() {
       actions={
         <Link to="/audit-logs" className={LINK_ACTION_CLASS}>
           Open audit logs
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
       footer={
         <p className="text-[11px] text-muted-foreground">
-          Showing {rows.length} of {ADMIN_AUDIT_LOG.length} audit entries, newest
-          first.
+          Showing {rows.length} of {ADMIN_AUDIT_LOG.length} audit entries,
+          newest first.
         </p>
       }
     >

@@ -1,10 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
-import {
-  Badge,
-  Link,
-  PageShell,
-  type ContentLayout,
-} from '@adorzia/ui';
+import { Badge, Link, PageShell, type ContentLayout } from '@adorzia/ui';
 
 import type { AdminMetaField } from '../data/mock';
 
@@ -62,10 +56,6 @@ export function AdminGroupPage({
                 {card.count !== undefined ? (
                   <Badge variant="muted">{card.count}</Badge>
                 ) : null}
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="size-4 text-muted-foreground transition-colors group-hover:text-accent"
-                />
               </div>
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">

@@ -1,6 +1,4 @@
 import {
-  ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Bookmark,
   Boxes,
@@ -13,7 +11,6 @@ import {
   MapPin,
   Palette,
   Shirt,
-  Sparkles,
   Wallet,
   type LucideIcon,
 } from 'lucide-react';
@@ -120,7 +117,7 @@ const OPPORTUNITY_TABS: readonly {
 const LINK_ACTION_CLASS =
   'inline-flex items-center gap-1 text-xs font-medium text-link underline-offset-4 hover:underline';
 
-/** Row 1 — full-width welcome header with live API status. */
+/** Row 1: full-width welcome header with live API status. */
 export function StudioWelcomePanel() {
   return (
     <DashboardCard span={12} className="overflow-hidden">
@@ -145,10 +142,6 @@ export function StudioWelcomePanel() {
             {STUDIO_WELCOME.summary}
           </p>
           <div className="flex items-start gap-2.5 rounded-button border border-accent/30 bg-accent/10 px-3.5 py-2.5">
-            <Sparkles
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-gold-text"
-            />
             <p className="text-xs leading-relaxed text-foreground">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-text">
                 {STUDIO_WELCOME.focusLabel}
@@ -167,7 +160,6 @@ export function StudioWelcomePanel() {
                 })}
               >
                 {link.label}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             ))}
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -187,7 +179,7 @@ export function StudioWelcomePanel() {
   );
 }
 
-/** Row 2 (left) — featured StyleBox with fabric direction and progress. */
+/** Row 2 (left): featured StyleBox with fabric direction and progress. */
 export function FeaturedStyleBoxPanel() {
   const openStudioDetail = useStudioDetailDrawer();
   const featured = STUDIO_FEATURED_STYLEBOX;
@@ -211,7 +203,6 @@ export function FeaturedStyleBoxPanel() {
           </span>
           <Link to="/creative/styleboxes" className={LINK_ACTION_CLASS}>
             All StyleBoxes
-            <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
       }
@@ -279,7 +270,6 @@ export function FeaturedStyleBoxPanel() {
             }
           >
             Open StyleBox
-            <ArrowUpRight aria-hidden="true" className="size-3.5" />
           </Button>
           <span className="text-xs text-muted-foreground">
             Next review starts 05 Jan with {featured.collaborator}
@@ -290,7 +280,7 @@ export function FeaturedStyleBoxPanel() {
   );
 }
 
-/** Row 2 (right) — designer level progress and availability control. */
+/** Row 2 (right): designer level progress and availability control. */
 export function DesignerProgressPanel() {
   const [available, setAvailable] = useState(
     DESIGNER.availability === 'available',
@@ -307,7 +297,6 @@ export function DesignerProgressPanel() {
       footer={
         <Link to="/me" className={LINK_ACTION_CLASS}>
           View designer profile
-          <ArrowUpRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -380,7 +369,7 @@ export function DesignerProgressPanel() {
   );
 }
 
-/** Row 3 — four workspace KPI cards. */
+/** Row 3: four workspace KPI cards. */
 export function StudioMetricsRow() {
   return (
     <>
@@ -400,7 +389,6 @@ export function StudioMetricsRow() {
             footer={
               <Link to={metric.href} className={LINK_ACTION_CLASS}>
                 {metric.footerLabel}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             }
           />
@@ -410,7 +398,7 @@ export function StudioMetricsRow() {
   );
 }
 
-/** Row 4 (left) — filterable list of in-flight work. */
+/** Row 4 (left): filterable list of in-flight work. */
 export function ContinueWorkingPanel() {
   const [filter, setFilter] = useState<'all' | StudioWorkKind>('all');
   const openStudioDetail = useStudioDetailDrawer();
@@ -437,7 +425,6 @@ export function ContinueWorkingPanel() {
       actions={
         <Link to="/creative/styleboxes" className={LINK_ACTION_CLASS}>
           Open workspace
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -517,7 +504,6 @@ export function ContinueWorkingPanel() {
                       }
                     >
                       Continue
-                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
                     </Button>
                     <Link
                       to={item.href}
@@ -536,7 +522,7 @@ export function ContinueWorkingPanel() {
   );
 }
 
-/** Row 4 (right) — upcoming creative deadlines. */
+/** Row 4 (right): upcoming creative deadlines. */
 export function UpcomingDeadlinesPanel() {
   const openStudioDetail = useStudioDetailDrawer();
 
@@ -550,7 +536,6 @@ export function UpcomingDeadlinesPanel() {
       footer={
         <Link to="/creative/projects" className={LINK_ACTION_CLASS}>
           View project timelines
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -596,11 +581,11 @@ export function UpcomingDeadlinesPanel() {
   );
 }
 
-/** Row 5 (left) — filterable recommendations with simulated save state. */
+/** Row 5 (left): filterable recommendations with simulated save state. */
 export function RecommendedOpportunitiesPanel() {
-  const [filter, setFilter] = useState<
-    'all' | StudioOpportunityType | 'saved'
-  >('all');
+  const [filter, setFilter] = useState<'all' | StudioOpportunityType | 'saved'>(
+    'all',
+  );
   const [savedIds, setSavedIds] = useState<readonly string[]>([]);
   const openStudioDetail = useStudioDetailDrawer();
 
@@ -639,7 +624,6 @@ export function RecommendedOpportunitiesPanel() {
       actions={
         <Link to="/opportunities" className={LINK_ACTION_CLASS}>
           Browse all
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -752,7 +736,6 @@ export function RecommendedOpportunitiesPanel() {
                       }
                     >
                       View brief
-                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
                     </Button>
                   </div>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -772,7 +755,7 @@ export function RecommendedOpportunitiesPanel() {
   );
 }
 
-/** Row 5 (right) — recent portfolio pieces and engagement. */
+/** Row 5 (right): recent portfolio pieces and engagement. */
 export function RecentPortfolioPanel() {
   const openStudioDetail = useStudioDetailDrawer();
 
@@ -785,13 +768,11 @@ export function RecentPortfolioPanel() {
       actions={
         <Link to="/me/portfolio" className={LINK_ACTION_CLASS}>
           View all
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
       footer={
         <Link to="/insights" className={LINK_ACTION_CLASS}>
           Open portfolio insights
-          <ArrowUpRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >

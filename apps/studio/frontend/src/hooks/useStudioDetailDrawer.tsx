@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { useCallback } from 'react';
 import {
   Badge,
@@ -17,7 +16,7 @@ export interface StudioDetailDrawerOptions {
 }
 
 /**
- * Opens the Studio contextual drawer for a creative record — used by both the
+ * Opens the Studio contextual drawer for a creative record: used by both the
  * dashboard bento previews and the section scaffolds.
  */
 export function useStudioDetailDrawer() {
@@ -40,7 +39,6 @@ export function useStudioDetailDrawer() {
             className={buttonVariants({ variant: 'primary', size: 'sm' })}
           >
             {options.footerLabel ?? 'Open module'}
-            <ArrowUpRight aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
       ) : (

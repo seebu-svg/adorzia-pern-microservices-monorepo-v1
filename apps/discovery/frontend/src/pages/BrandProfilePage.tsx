@@ -28,18 +28,18 @@ import {
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
 
-/** Public Brand Profile page — /brands/:slug. */
+/** Public Brand Profile page: /brands/:slug. */
 export function BrandProfilePage({ slug }: { slug: string }) {
   const profile = getBrandProfile(slug);
 
   useDocumentTitle(
-    profile ? `${profile.name} — Adorzia` : 'Brand not found — Adorzia',
+    profile ? `${profile.name} · Adorzia` : 'Brand not found · Adorzia',
   );
 
   if (!profile) {
     return (
       <AppShell>
-        <div className="-mt-5">
+        <div>
           <BrandNotFound slug={slug} />
         </div>
       </AppShell>
@@ -50,7 +50,7 @@ export function BrandProfilePage({ slug }: { slug: string }) {
 
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <BrandHero profile={profile} />
         <BrandOverviewSection profile={profile} />
         <BrandStorySection profile={profile} />

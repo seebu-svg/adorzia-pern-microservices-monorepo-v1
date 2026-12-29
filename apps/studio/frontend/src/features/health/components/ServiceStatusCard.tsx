@@ -45,19 +45,21 @@ export function ServiceStatusCard() {
           <div>
             <dt className="text-muted-foreground">Environment</dt>
             <dd className="font-medium text-foreground">
-              {data?.info?.environment ?? '—'}
+              {data?.info?.environment ?? 'Not available'}
             </dd>
           </div>
           <div>
             <dt className="text-muted-foreground">Uptime</dt>
             <dd className="font-medium text-foreground">
-              {data?.health ? formatUptime(data.health.uptimeSeconds) : '—'}
+              {data?.health
+                ? formatUptime(data.health.uptimeSeconds)
+                : 'Not available'}
             </dd>
           </div>
           <div>
             <dt className="text-muted-foreground">Checked</dt>
             <dd className="font-medium text-foreground">
-              {data ? formatDateTime(data.checkedAt) : '—'}
+              {data ? formatDateTime(data.checkedAt) : 'Not available'}
             </dd>
           </div>
         </dl>

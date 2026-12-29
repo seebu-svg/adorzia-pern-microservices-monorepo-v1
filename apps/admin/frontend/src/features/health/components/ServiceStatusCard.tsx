@@ -26,7 +26,9 @@ export function ServiceStatusCard() {
       <CardHeader className="flex-row items-start justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <CardTitle>{DOMAIN.title} API status</CardTitle>
-          <CardDescription>Live liveness probe against {apiClient.baseUrl}</CardDescription>
+          <CardDescription>
+            Live liveness probe against {apiClient.baseUrl}
+          </CardDescription>
         </div>
         <Badge variant={badgeVariant}>{badgeLabel}</Badge>
       </CardHeader>
@@ -38,18 +40,22 @@ export function ServiceStatusCard() {
           </div>
           <div>
             <dt className="text-stone-500">Environment</dt>
-            <dd className="font-medium text-stone-900">{data?.info?.environment ?? '—'}</dd>
+            <dd className="font-medium text-stone-900">
+              {data?.info?.environment ?? 'Not available'}
+            </dd>
           </div>
           <div>
             <dt className="text-stone-500">Uptime</dt>
             <dd className="font-medium text-stone-900">
-              {data?.health ? formatUptime(data.health.uptimeSeconds) : '—'}
+              {data?.health
+                ? formatUptime(data.health.uptimeSeconds)
+                : 'Not available'}
             </dd>
           </div>
           <div>
             <dt className="text-stone-500">Checked</dt>
             <dd className="font-medium text-stone-900">
-              {data ? formatDateTime(data.checkedAt) : '—'}
+              {data ? formatDateTime(data.checkedAt) : 'Not available'}
             </dd>
           </div>
         </dl>

@@ -83,7 +83,9 @@ const NAVIGATION: AppNavigation = {
 
 describe('shared router utilities', () => {
   it('normalises route paths and hash hrefs', () => {
-    expect(normalizePath('#/creative/styleboxes/')).toBe('/creative/styleboxes');
+    expect(normalizePath('#/creative/styleboxes/')).toBe(
+      '/creative/styleboxes',
+    );
     expect(normalizePath('creative')).toBe('/creative');
     expect(normalizePath('')).toBe('/');
     expect(toHashPath('/creative/styleboxes')).toBe('#/creative/styleboxes');
@@ -99,9 +101,15 @@ describe('shared router utilities', () => {
       isPathActive('/creative/styleboxes/collection', '/creative/styleboxes'),
     ).toBe(true);
     expect(
-      isPathActive('/creative/styleboxes/collection', '/creative/styleboxes', true),
+      isPathActive(
+        '/creative/styleboxes/collection',
+        '/creative/styleboxes',
+        true,
+      ),
     ).toBe(false);
-    expect(isPathActive('/creative/styleboxes', '/creative/projects')).toBe(false);
+    expect(isPathActive('/creative/styleboxes', '/creative/projects')).toBe(
+      false,
+    );
     expect(isPathActive('/creative/styleboxes', '/')).toBe(false);
   });
 
@@ -243,10 +251,7 @@ describe('shared application shell', () => {
     const html = renderToStaticMarkup(
       <PageHeader
         title="StyleBoxes"
-        breadcrumbs={[
-          { label: 'Creative Workspace' },
-          { label: 'StyleBoxes' },
-        ]}
+        breadcrumbs={[{ label: 'Creative Workspace' }, { label: 'StyleBoxes' }]}
         actions={<button type="button">New StyleBox</button>}
         meta={<span>12 total</span>}
       />,
@@ -281,7 +286,7 @@ describe('shared application shell', () => {
         open
         onClose={() => {}}
         content={{
-          title: 'Velvet Noir — Look 04',
+          title: 'Velvet Noir · Look 04',
           subtitle: 'Evening gown',
           content: <p>Drawer body</p>,
           footer: <button type="button">Open work</button>,
@@ -291,7 +296,7 @@ describe('shared application shell', () => {
 
     expect(html).toContain('role="dialog"');
     expect(html).toContain('aria-modal="true"');
-    expect(html).toContain('Velvet Noir — Look 04');
+    expect(html).toContain('Velvet Noir · Look 04');
     expect(html).toContain('Drawer body');
     expect(html).toContain('Open work');
     expect(html).toContain('aria-label="Close drawer"');
@@ -301,7 +306,10 @@ describe('shared application shell', () => {
     function DrawerProbe() {
       const { openDrawer } = useAppDrawer();
       return (
-        <button type="button" onClick={() => openDrawer({ title: 'Details', content: null })}>
+        <button
+          type="button"
+          onClick={() => openDrawer({ title: 'Details', content: null })}
+        >
           Open details
         </button>
       );

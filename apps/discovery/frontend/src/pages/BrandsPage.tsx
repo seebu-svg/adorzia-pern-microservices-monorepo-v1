@@ -52,16 +52,16 @@ function readInitialFilters(): BrandFilters {
   };
 }
 
-/** Discover Brands page — /brands. */
+/** Discover Brands page: /brands. */
 export function BrandsPage() {
-  useDocumentTitle('Discover Brands — Adorzia');
+  useDocumentTitle('Discover Brands · Adorzia');
 
   const [filters, setFilters] = useState<BrandFilters>(readInitialFilters);
   const visibleBrands = filterAndSortBrands(BRAND_DIRECTORY, filters);
 
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <BrandsHero />
         <BrandSearchControls
           filters={filters}

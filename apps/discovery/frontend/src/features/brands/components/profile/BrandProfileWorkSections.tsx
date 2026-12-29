@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import type { BrandProfile } from '../../../../data/brandProfiles';
 import {
@@ -6,7 +6,7 @@ import {
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 07 — Latest collections. */
+/** 07: Latest collections. */
 export function LatestCollectionsSection({
   profile,
 }: {
@@ -45,10 +45,6 @@ export function LatestCollectionsSection({
                 <span className="collection-number">
                   COLLECTION 0{index + 1}
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="absolute right-5 top-5 z-[2] size-5 text-white/80"
-                />
               </div>
               <div className="pt-4">
                 <p className="font-display text-2xl">{collection.name}</p>
@@ -67,7 +63,7 @@ export function LatestCollectionsSection({
   );
 }
 
-/** 08 — Collection archive. */
+/** 08: Collection archive. */
 export function CollectionArchiveSection({
   profile,
 }: {
@@ -102,10 +98,6 @@ export function CollectionArchiveSection({
                 <span className="block font-display text-2xl">
                   {entry.name}
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                />
               </span>
               <span className="mt-0.5 block text-[.65rem] font-semibold uppercase tracking-[.16em] text-stone-400">
                 {entry.season}
@@ -124,7 +116,7 @@ export function CollectionArchiveSection({
   );
 }
 
-/** 09 — Brand × designer collaborations. */
+/** 09: Brand × designer collaborations. */
 export function BrandCollaborationsSection({
   profile,
 }: {
@@ -162,10 +154,6 @@ export function BrandCollaborationsSection({
                   <span className="text-[.6rem] uppercase tracking-[.16em] text-[#e2c992]">
                     {collaboration.year} · Brand × Designer
                   </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 text-white/60 transition group-hover:text-[#e2c992]"
-                  />
                 </span>
                 <span className="mt-4 block font-display text-2xl leading-tight">
                   {collaboration.title}
@@ -181,10 +169,6 @@ export function BrandCollaborationsSection({
                 </span>
                 <span className="mt-4 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#e2c992]">
                   View collaboration
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-3.5 transition group-hover:translate-x-0.5"
-                  />
                 </span>
               </span>
             </a>
@@ -195,7 +179,7 @@ export function BrandCollaborationsSection({
   );
 }
 
-/** 10 — Creative contributors. */
+/** 10: Creative contributors. */
 export function CreativeContributorsSection({
   profile,
 }: {
@@ -238,7 +222,7 @@ export function CreativeContributorsSection({
   );
 }
 
-/** 11 — Digital design passports. */
+/** 11: Digital design passports. */
 export function BrandPassportsSection({ profile }: { profile: BrandProfile }) {
   return (
     <section className="dark-feature" aria-labelledby="brand-passports-heading">
@@ -304,7 +288,6 @@ export function BrandPassportsSection({ profile }: { profile: BrandProfile }) {
               </dl>
               <a href="/verify" className="section-link mt-6">
                 Verify this Design
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
               <span className="passport-stamp" aria-hidden="true">
                 ADZ
@@ -317,7 +300,6 @@ export function BrandPassportsSection({ profile }: { profile: BrandProfile }) {
         <div className="mt-8">
           <a href="/verify" className="cta-outline">
             Verify a Design
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>
       </div>

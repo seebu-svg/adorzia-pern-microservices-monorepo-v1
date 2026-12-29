@@ -1,14 +1,5 @@
 import { useState } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  Check,
-  Copy,
-  ExternalLink,
-  Globe,
-  Share2,
-} from 'lucide-react';
+import { BadgeCheck, Check, Copy, Globe, Share2 } from 'lucide-react';
 
 import type { CollectionProfile } from '../../../../data/collectionProfiles';
 import type { DirectoryCollection } from '../../../../data/collections';
@@ -18,7 +9,7 @@ import {
 } from '../../../landing/components/SectionHeading';
 import { CollectionCard } from '../CollectionShowcases';
 
-/** 14 — Related collections. */
+/** 14: Related collections. */
 export function RelatedCollectionsSection({
   collections,
 }: {
@@ -34,7 +25,7 @@ export function RelatedCollectionsSection({
           headingId="collection-related-heading"
           kicker="Continue Discovering"
           title="Related Collections"
-          description="Collections with a shared discipline, house or season — chosen to keep the discovery going."
+          description="Collections with a shared discipline, house or season, chosen to keep the discovery going."
           action={
             <SectionLink href="/collections">
               Explore All Collections
@@ -56,8 +47,8 @@ export function RelatedCollectionsSection({
   );
 }
 
-/** 15 — Share collection and visit official brand website. */
-export function ShareCollectionSection({
+/** 14: Official brand website and sharing. */
+export function CollectionOfficialWebsiteSection({
   profile,
 }: {
   profile: CollectionProfile;
@@ -75,19 +66,60 @@ export function ShareCollectionSection({
 
   return (
     <section
-      id="share-collection"
+      id="collection-website"
       className="section-space"
-      aria-labelledby="collection-share-heading"
+      aria-labelledby="collection-website-heading"
     >
       <SectionHeading
-        headingId="collection-share-heading"
-        kicker="Pass It On"
-        title="Share Collection & Visit Official Brand Website"
-        description={`Share ${profile.name} with your circle or head to the official website for the full house experience.`}
+        headingId="collection-website-heading"
+        kicker="Official Channel"
+        title="Official Brand Website"
+        description={`Visit the official ${profile.houseIdentity.name} website for the full house experience, or share ${profile.name} with your circle.`}
       />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <article className="flex flex-col rounded-[1.75rem] border border-stone-200 bg-white p-6 sm:p-8">
+          <div className="flex items-center gap-4">
+            <span className="grid size-12 flex-none place-items-center rounded-full bg-[#f4ece2] text-[#800020]">
+              <Globe aria-hidden="true" className="size-5" />
+            </span>
+            <div>
+              <p className="eyebrow">Official Website</p>
+              <p className="mt-0.5 text-sm text-stone-500">
+                {profile.verified
+                  ? 'Verified official channel'
+                  : 'Official house website'}
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-6 break-words font-display text-3xl leading-tight text-stone-900">
+            {profile.website.replace(/^https?:\/\//, '')}
+          </p>
+          <p className="mt-3 text-sm leading-7 text-stone-600">
+            Explore the full {profile.houseIdentity.name} world, from lookbooks
+            and appointments to the house journal, on the official website.
+          </p>
+
+          <div className="mt-auto flex flex-wrap gap-3 pt-6">
+            <a
+              href={profile.website}
+              target="_blank"
+              rel="noreferrer"
+              className="cta-primary"
+            >
+              Visit Official Website
+            </a>
+            <a href="/collections" className="cta-secondary">
+              Explore Collections
+            </a>
+          </div>
+        </article>
+
+        <article
+          id="share-collection"
+          className="flex flex-col rounded-[1.75rem] border border-stone-200 bg-white p-6 sm:p-8"
+        >
           <div className="flex items-center gap-4">
             <span
               className={`grid size-14 flex-none place-items-center rounded-full bg-gradient-to-br font-display text-xl text-white ${profile.tone}`}
@@ -111,7 +143,7 @@ export function ShareCollectionSection({
           </div>
 
           <p className="mt-5 text-sm leading-7 text-stone-600">
-            Share {profile.name} with your circle — a direct link to the
+            Share {profile.name} with your circle: a direct link to the
             collection page, its lookbook and every credited contributor.
           </p>
 
@@ -168,53 +200,10 @@ export function ShareCollectionSection({
                     />
                     {link.label}
                   </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                  />
                 </a>
               </li>
             ))}
           </ul>
-        </article>
-
-        <article className="flex flex-col rounded-[1.75rem] border border-stone-200 bg-white p-6 sm:p-8">
-          <div className="flex items-center gap-4">
-            <span className="grid size-12 flex-none place-items-center rounded-full bg-[#f4ece2] text-[#800020]">
-              <Globe aria-hidden="true" className="size-5" />
-            </span>
-            <div>
-              <p className="eyebrow">Official Website</p>
-              <p className="mt-0.5 text-sm text-stone-500">
-                {profile.verified
-                  ? 'Verified official channel'
-                  : 'Official house website'}
-              </p>
-            </div>
-          </div>
-
-          <p className="mt-6 break-words font-display text-3xl leading-tight text-stone-900">
-            {profile.website.replace(/^https?:\/\//, '')}
-          </p>
-          <p className="mt-3 text-sm leading-7 text-stone-600">
-            Explore the full {profile.houseIdentity.name} world — lookbooks,
-            appointments and the house journal — on the official website.
-          </p>
-
-          <div className="mt-auto flex flex-wrap gap-3 pt-6">
-            <a
-              href={profile.website}
-              target="_blank"
-              rel="noreferrer"
-              className="cta-primary"
-            >
-              Visit Official Website
-              <ExternalLink aria-hidden="true" className="size-4" />
-            </a>
-            <a href="/collections" className="cta-secondary">
-              Explore Collections
-            </a>
-          </div>
         </article>
       </div>
     </section>
@@ -244,7 +233,6 @@ export function CollectionNotFound({ slug }: { slug: string }) {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="/collections" className="cta-primary">
             Explore All Collections
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
           <a href="/" className="cta-secondary">
             Back to Home

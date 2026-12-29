@@ -49,14 +49,14 @@ function readInitialFilters(): DesignerFilters {
   };
 }
 
-/** Discover Designers page — /designers. */
+/** Discover Designers page: /designers. */
 export function DesignersPage() {
   const [filters, setFilters] = useState<DesignerFilters>(readInitialFilters);
   const visibleDesigners = filterAndSortDesigners(DESIGNER_DIRECTORY, filters);
 
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <DesignersHero />
         <DesignerSearchControls
           filters={filters}

@@ -65,11 +65,7 @@ export const ADMIN_WELCOME = {
 } as const;
 
 export interface AdminDashboardMetric {
-  id:
-    | 'total-designers'
-    | 'total-brands'
-    | 'active-users'
-    | 'pending-approvals';
+  id: 'total-designers' | 'total-brands' | 'active-users' | 'pending-approvals';
   label: string;
   value: string;
   delta?: string;
@@ -213,7 +209,7 @@ export const ADMIN_MANAGED_ASSETS: readonly AdminManagedAsset[] = [
   {
     id: 'asset-stylebox-atelier-noir',
     kind: 'stylebox',
-    name: 'Atelier Noir — SS27',
+    name: 'Atelier Noir · SS27',
     owner: 'Maison Okafor · Amara Okafor',
     status: 'live',
     updatedAt: '2 hours ago',
@@ -254,7 +250,8 @@ export const ADMIN_MANAGED_ASSETS: readonly AdminManagedAsset[] = [
     owner: 'Kora Atelier · Tolu Adeyemi',
     status: 'draft',
     updatedAt: 'Yesterday',
-    summary: 'Bridal capsule storyboard still gathering concept look approvals.',
+    summary:
+      'Bridal capsule storyboard still gathering concept look approvals.',
     detail:
       'Draft commercial StyleBox with four of eight looks sketched and no brand review scheduled yet.',
     meta: [
@@ -309,8 +306,7 @@ export const ADMIN_MANAGED_ASSETS: readonly AdminManagedAsset[] = [
     owner: 'Kora Atelier · West Africa',
     status: 'in-review',
     updatedAt: 'Yesterday',
-    summary:
-      'Passport in review with four of five provenance checks complete.',
+    summary: 'Passport in review with four of five provenance checks complete.',
     detail:
       'Atelier Silver passport awaiting a final bridal collection provenance reference before approval.',
     meta: [
@@ -526,7 +522,9 @@ function alertFooterFor(
   };
 }
 
-export function alertDrawerRecord(alert: AdminPriorityAlert): AdminDrawerRecord {
+export function alertDrawerRecord(
+  alert: AdminPriorityAlert,
+): AdminDrawerRecord {
   return {
     title: alert.title,
     subtitle: `${ADMIN_ALERT_SEVERITY_LABELS[alert.severity]} · ${alert.source}`,

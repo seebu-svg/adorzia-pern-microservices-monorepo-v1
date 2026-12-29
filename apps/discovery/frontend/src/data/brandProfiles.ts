@@ -179,9 +179,9 @@ const BRAND_VOICES: Record<BrandCategory, BrandVoice> = {
     materials: 'Washed cotton, summer wool and recycled silk blends.',
     palette: 'Stone, ink and muted olive.',
     philosophy:
-      'Good design belongs in real life — clothes made to be worn often and remembered for how they feel.',
+      'Good design belongs in real life: clothes made to be worn often and remembered for how they feel.',
     story: [
-      'The house began with a simple question: what does a modern wardrobe actually need? Every collection starts from the pieces people reach for first and works outward — refining cut, weight and finish until nothing is left to remove.',
+      'The house began with a simple question: what does a modern wardrobe actually need? Every collection starts from the pieces people reach for first and works outward: refining cut, weight and finish until nothing is left to remove.',
       'Each season is developed slowly in the studio, with fabric studies and fittings guiding the final silhouette. The result is a wardrobe of quiet, enduring pieces designed to live beyond a single season.',
     ],
     collectionNames: ['Quiet Hours', 'The Long Table', 'Soft Utility'],
@@ -204,9 +204,9 @@ const BRAND_VOICES: Record<BrandCategory, BrandVoice> = {
       'Hand-finished silks, structured crinoline and heirloom embroidery.',
     palette: 'Ivory, oxblood and warm antique gold.',
     philosophy:
-      'A couture piece should feel like a kept promise — precise, personal and made to outlast the moment.',
+      'A couture piece should feel like a kept promise: precise, personal and made to outlast the moment.',
     story: [
-      'Every piece begins with the person who will wear it — a conversation, a set of measurements and a sketch that slowly becomes real.',
+      'Every piece begins with the person who will wear it: a conversation, a set of measurements and a sketch that slowly becomes real.',
       'The atelier works in hand-finished silks, structured crinoline and heirloom embroidery, with fittings that honour the body and the occasion. Each garment passes through several pairs of hands before it is signed off.',
     ],
     collectionNames: [
@@ -228,7 +228,7 @@ const BRAND_VOICES: Record<BrandCategory, BrandVoice> = {
     materials: 'Wool suiting, textured linen and hand-finished leather.',
     palette: 'Charcoal, sand and deep forest green.',
     philosophy:
-      'Tailoring is a conversation between structure and ease — confidence without noise.',
+      'Tailoring is a conversation between structure and ease: confidence without noise.',
     story: [
       'The house was built around a tailoring bench, a roll of chalk and a belief that a jacket should move with the person wearing it.',
       'Patterns are developed in-house and tested through fittings, balancing traditional construction with a lighter, more contemporary ease. Every season revisits the same core shapes with fresh cloth and a sharper hand.',
@@ -248,7 +248,7 @@ const BRAND_VOICES: Record<BrandCategory, BrandVoice> = {
     materials: 'Hand-loomed silk, zardozi embroidery and fluid georgette.',
     palette: 'Emerald, deep burgundy and muted gold.',
     philosophy:
-      'Everyday luxury should feel effortless — craftsmanship embedded into pieces you reach for again and again.',
+      'Everyday luxury should feel effortless: craftsmanship embedded into pieces you reach for again and again.',
     story: [
       'The house brings together regional craft and a modern sense of occasion, creating pieces that move easily between festive evenings and everyday elegance.',
       'Embroidery is developed by hand with artisan partners, while silhouettes are kept light and fluid so the work feels effortless to wear. Each drop is produced in limited runs.',
@@ -268,7 +268,7 @@ const BRAND_VOICES: Record<BrandCategory, BrandVoice> = {
     materials: 'Indigo-dyed cotton, natural fibres and hand-loomed textiles.',
     palette: 'Indigo, terracotta and raw unbleached cream.',
     philosophy:
-      'Every thread carries a story — design should honour the hands and traditions behind the cloth.',
+      'Every thread carries a story: design should honour the hands and traditions behind the cloth.',
     story: [
       'The house works directly with weavers, dyers and artisans, translating living traditions into a contemporary wardrobe without losing the hand behind the cloth.',
       'Each drop is small and intentional, made with natural dyes and hand-loomed fabric so that the story of the maker stays woven into the piece. Artisans are credited by name across every release.',
@@ -288,7 +288,7 @@ const BRAND_VOICES: Record<BrandCategory, BrandVoice> = {
     materials: 'Deadstock fabric, regenerative fibres and plant-based dyes.',
     palette: 'Moss, clay and undyed ecru.',
     philosophy:
-      'The most sustainable garment is the one you keep wearing — beauty with responsibility built in.',
+      'The most sustainable garment is the one you keep wearing: beauty with responsibility built in.',
     story: [
       'The house sees every decision as an opportunity to lighten the footprint of getting dressed: traceable fibres, plant-based dyes and patterns cut to waste less.',
       'Collections are released slowly and designed to layer across seasons, encouraging a wardrobe that stays useful and loved for years. Materials are documented from source to finished piece.',
@@ -309,7 +309,7 @@ const BRAND_VOICES: Record<BrandCategory, BrandVoice> = {
       'Vegetable-tanned leather, recycled brass and hand-turned resin.',
     palette: 'Onyx, pearl white and burnished bronze.',
     philosophy:
-      'Accessories are the punctuation of a look — small objects that carry immense character.',
+      'Accessories are the punctuation of a look: small objects that carry immense character.',
     story: [
       'The house approaches accessories as small architecture: forms are carved, cast and refined until they feel both expressive and effortless to live with.',
       'Each piece is made in small runs with recycled brass, vegetable-tanned leather and hand-turned resin, finished by hand and numbered for its edition.',
@@ -421,8 +421,8 @@ function poolDesigner(step: number): DirectoryDesigner {
   return DESIGNER_POOL[index] ?? DESIGNER_DIRECTORY[0];
 }
 
-function brandPassportId(brand: DirectoryBrand, offset: number) {
-  const seed = 523 + brand.name.length * 37 + offset * 149;
+function brandPassportId(brand: DirectoryBrand, index: number, offset: number) {
+  const seed = 8000 + index * 10 + offset;
   return `ADZ-${brand.foundedYear + 1}-${String(seed).padStart(4, '0')}`;
 }
 
@@ -524,12 +524,12 @@ function buildBrandProfile(brand: DirectoryBrand, index: number): BrandProfile {
         name: designer.name,
         slug: designer.slug,
         role,
-        period: `${brand.foundedYear + 1 + previousIndex} — ${brand.foundedYear + 3 + previousIndex}`,
+        period: `${brand.foundedYear + 1 + previousIndex}–${brand.foundedYear + 3 + previousIndex}`,
         contribution: `Contributed to early ${brand.category.toLowerCase()} collections and helped shape the house's ${paletteLead} palette.`,
         credit:
           latestCollections[previousIndex % latestCollections.length]?.name ??
           brand.name,
-        passportId: brandPassportId(brand, 3 + previousIndex),
+        passportId: brandPassportId(brand, index, 3 + previousIndex),
       };
     },
   );
@@ -588,7 +588,7 @@ function buildBrandProfile(brand: DirectoryBrand, index: number): BrandProfile {
 
   const passports: BrandPassportRecord[] = voice.pieces.map(
     (piece, passportIndex) => ({
-      id: brandPassportId(brand, passportIndex),
+      id: brandPassportId(brand, index, passportIndex),
       piece,
       collection:
         latestCollections[passportIndex % latestCollections.length]?.name ??
@@ -662,7 +662,7 @@ function buildBrandProfile(brand: DirectoryBrand, index: number): BrandProfile {
     {
       type: 'Studio visit',
       title: `At home at ${brand.name}`,
-      description: `A walk through the ${brand.city} atelier — pattern tables, cloth archives and the people behind the work.`,
+      description: `A walk through the ${brand.city} atelier: pattern tables, cloth archives and the people behind the work.`,
       slug: `${brand.slug}-studio-visit`,
       date: '21 Nov 2025',
     },
@@ -670,7 +670,7 @@ function buildBrandProfile(brand: DirectoryBrand, index: number): BrandProfile {
 
   const films: BrandFilmEntry[] = [
     {
-      title: `${brand.name} — ${latestCollections[0]?.season ?? 'New Season'} Campaign`,
+      title: `${brand.name} · ${latestCollections[0]?.season ?? 'New Season'} Campaign`,
       category: 'Campaign film',
       duration: '02:18',
       description: `The campaign film for ${latestCollections[0]?.name ?? 'the latest collection'}, shot on location in ${brand.city}.`,
@@ -679,7 +679,7 @@ function buildBrandProfile(brand: DirectoryBrand, index: number): BrandProfile {
       title: `Behind the Scenes at ${brand.name}`,
       category: 'Behind the scenes',
       duration: '06:04',
-      description: `From first toile to final fitting — a quiet look inside the ${brand.city} atelier and the hands behind the house.`,
+      description: `From first toile to final fitting: a quiet look inside the ${brand.city} atelier and the hands behind the house.`,
     },
   ];
 

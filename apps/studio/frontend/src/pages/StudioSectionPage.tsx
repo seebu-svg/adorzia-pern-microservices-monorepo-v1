@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import {
   Badge,
   PageShell,
@@ -71,9 +70,7 @@ export function StudioSectionPage({
                 }
                 aria-label={`Open details for ${item.title}`}
                 className="inline-flex size-8 items-center justify-center rounded-button border border-border bg-background text-muted-foreground transition-colors hover:border-accent/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <ArrowUpRight aria-hidden="true" className="size-4" />
-              </button>
+              ></button>
             }
           >
             {item.tags && item.tags.length > 0 ? (

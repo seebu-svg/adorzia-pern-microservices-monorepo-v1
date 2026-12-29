@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   BadgeCheck,
   Bell,
   CalendarClock,
@@ -128,7 +127,6 @@ export function NotificationsMenu() {
               className="flex items-center justify-between rounded-button px-3 py-2 text-xs font-medium text-link transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               View all notifications
-              <ArrowRight aria-hidden="true" className="size-3.5" />
             </a>
           </div>
         </div>

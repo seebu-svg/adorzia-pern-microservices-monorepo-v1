@@ -61,10 +61,7 @@ import { AdminLayout } from '../layouts/AdminLayout';
 import { AdminGroupPage } from '../pages/AdminGroupPage';
 import { AdminInfoPage } from '../pages/AdminInfoPage';
 import { AdminOverviewPage } from '../pages/AdminOverviewPage';
-import {
-  AdminTablePage,
-  type AdminTableColumn,
-} from '../pages/AdminTablePage';
+import { AdminTablePage, type AdminTableColumn } from '../pages/AdminTablePage';
 
 const VERIFICATION_STATUS_BADGE: Record<
   VerificationStatus,
@@ -101,21 +98,21 @@ const REPORT_SEVERITY_BADGE: Record<
   low: 'muted',
 };
 
-const REPORT_STATUS_BADGE: Record<ReportStatus, 'info' | 'warning' | 'success'> =
-  {
-    open: 'warning',
-    triage: 'info',
-    resolved: 'success',
-  };
-
-const FLAG_STATUS_BADGE: Record<
-  FlagStatus,
-  'warning' | 'success' | 'danger'
+const REPORT_STATUS_BADGE: Record<
+  ReportStatus,
+  'info' | 'warning' | 'success'
 > = {
-  flagged: 'warning',
-  cleared: 'success',
-  escalated: 'danger',
+  open: 'warning',
+  triage: 'info',
+  resolved: 'success',
 };
+
+const FLAG_STATUS_BADGE: Record<FlagStatus, 'warning' | 'success' | 'danger'> =
+  {
+    flagged: 'warning',
+    cleared: 'success',
+    escalated: 'danger',
+  };
 
 const AUDIT_OUTCOME_BADGE: Record<
   AuditOutcome,
@@ -213,9 +210,7 @@ const DESIGNER_COLUMNS: readonly AdminTableColumn<AdminDesignerRecord>[] = [
   {
     key: 'discipline',
     header: 'Discipline',
-    render: (record) => (
-      <Badge variant="muted">{record.discipline}</Badge>
-    ),
+    render: (record) => <Badge variant="muted">{record.discipline}</Badge>,
   },
   {
     key: 'level',
@@ -421,9 +416,7 @@ const FLAG_COLUMNS: readonly AdminTableColumn<AdminFlag>[] = [
     render: (flag) => (
       <div className="min-w-0">
         <p className="truncate font-medium text-foreground">{flag.target}</p>
-        <p className="truncate text-xs text-muted-foreground">
-          {flag.entity}
-        </p>
+        <p className="truncate text-xs text-muted-foreground">{flag.entity}</p>
       </div>
     ),
   },
@@ -489,9 +482,7 @@ const AUDIT_COLUMNS: readonly AdminTableColumn<AdminAuditEntry>[] = [
   {
     key: 'action',
     header: 'Action',
-    render: (entry) => (
-      <span className="text-foreground">{entry.action}</span>
-    ),
+    render: (entry) => <span className="text-foreground">{entry.action}</span>,
   },
   {
     key: 'entity',
@@ -582,9 +573,7 @@ const GROWTH_COLUMNS: readonly AdminTableColumn<AdminGrowthSignal>[] = [
   {
     key: 'change',
     header: 'Change',
-    render: (signal) => (
-      <Badge variant="success">{signal.change}</Badge>
-    ),
+    render: (signal) => <Badge variant="success">{signal.change}</Badge>,
   },
   {
     key: 'period',
@@ -598,9 +587,7 @@ const GROWTH_COLUMNS: readonly AdminTableColumn<AdminGrowthSignal>[] = [
     header: 'Context',
     className: 'max-w-xs',
     render: (signal) => (
-      <span className="line-clamp-2 text-muted-foreground">
-        {signal.notes}
-      </span>
+      <span className="line-clamp-2 text-muted-foreground">{signal.notes}</span>
     ),
   },
 ];
@@ -649,7 +636,7 @@ interface AdminRoute {
   render: () => ReactNode;
 }
 
-/** Admin route table — grouped governance and ecosystem modules. */
+/** Admin route table: grouped governance and ecosystem modules. */
 const ADMIN_ROUTES: readonly AdminRoute[] = [
   {
     path: '/overview',
@@ -1026,8 +1013,6 @@ export function AppRoutes() {
   const route = matchRoute(ADMIN_ROUTES, currentPath);
 
   return (
-    <AdminLayout>
-      {route ? route.render() : <AdminNotFoundPage />}
-    </AdminLayout>
+    <AdminLayout>{route ? route.render() : <AdminNotFoundPage />}</AdminLayout>
   );
 }

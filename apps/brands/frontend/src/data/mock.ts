@@ -130,7 +130,7 @@ export const BRAND_PROJECTS: readonly BrandProject[] = [
     budget: '€14,000',
     lead: 'Unassigned',
     description:
-      'Re-edition of archive silhouettes — awaiting licence and costing review.',
+      'Re-edition of archive silhouettes: awaiting licence and costing review.',
   },
 ];
 
@@ -319,8 +319,7 @@ export const BRAND_BRIEFS: readonly BrandBrief[] = [
     deadline: 'Closed',
     status: 'awarded',
     applicants: 23,
-    description:
-      'Awarded to Maison Okafor for a limited archive re-edition.',
+    description: 'Awarded to Maison Okafor for a limited archive re-edition.',
   },
 ];
 
@@ -545,7 +544,10 @@ export function talentDrawerRecord(
       { label: 'Day rate', value: profile.dayRate },
       { label: 'Rating', value: `${profile.rating} / 5` },
       { label: 'Projects', value: String(profile.projectsCompleted) },
-      { label: 'Verification', value: profile.verified ? 'Verified' : 'Pending' },
+      {
+        label: 'Verification',
+        value: profile.verified ? 'Verified' : 'Pending',
+      },
     ],
     tags: profile.disciplines,
     footerHref: '/talent/profiles',

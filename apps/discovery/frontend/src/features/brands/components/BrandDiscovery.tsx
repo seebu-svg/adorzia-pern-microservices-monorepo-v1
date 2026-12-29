@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck, Search } from 'lucide-react';
+import { BadgeCheck, Search } from 'lucide-react';
 
 import {
   BRAND_CATEGORIES,
@@ -27,7 +27,7 @@ export interface BrandSearchControlsProps {
   totalCount: number;
 }
 
-/** 02 — Brand search, filters and sorting. */
+/** 02: Brand search, filters and sorting. */
 export function BrandSearchControls({
   filters,
   onChange,
@@ -50,10 +50,7 @@ export function BrandSearchControls({
     filters.sort !== 'featured';
 
   return (
-    <section
-      className="section-space"
-      aria-labelledby="brand-search-heading"
-    >
+    <section className="section-space" aria-labelledby="brand-search-heading">
       <SectionHeading
         headingId="brand-search-heading"
         kicker="Find Your Next House"
@@ -211,7 +208,7 @@ export interface AllBrandsDirectoryProps {
   onReset: () => void;
 }
 
-/** 12 — All brands directory, driven by the search and filter controls. */
+/** 12: All brands directory, driven by the search and filter controls. */
 export function AllBrandsDirectory({
   brands,
   totalCount,
@@ -229,7 +226,9 @@ export function AllBrandsDirectory({
           kicker="The Complete Directory"
           title="All Brands Directory"
           description="Every fashion brand on Adorzia, from established houses to emerging labels. Use the search and filters above to refine the list."
-          action={<SectionLink href="/collections">Explore Collections</SectionLink>}
+          action={
+            <SectionLink href="/collections">Explore Collections</SectionLink>
+          }
         />
 
         <p
@@ -238,9 +237,7 @@ export function AllBrandsDirectory({
           className="mt-6 text-sm text-stone-600"
         >
           Showing{' '}
-          <span className="font-semibold text-stone-900">
-            {brands.length}
-          </span>{' '}
+          <span className="font-semibold text-stone-900">{brands.length}</span>{' '}
           of {totalCount} brands
         </p>
 
@@ -250,10 +247,14 @@ export function AllBrandsDirectory({
               No brands match your search.
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-stone-500">
-              Try a different name, category or city — or reset the filters to
+              Try a different name, category or city, or reset the filters to
               see every brand in the directory.
             </p>
-            <button type="button" onClick={onReset} className="cta-primary mt-6">
+            <button
+              type="button"
+              onClick={onReset}
+              className="cta-primary mt-6"
+            >
               Reset filters
             </button>
           </div>
@@ -287,10 +288,6 @@ export function AllBrandsDirectory({
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-display text-2xl">{brand.name}</h3>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                    />
                   </div>
                   <p className="mt-1 text-sm text-stone-500">
                     {formatBrandPlace(brand)}

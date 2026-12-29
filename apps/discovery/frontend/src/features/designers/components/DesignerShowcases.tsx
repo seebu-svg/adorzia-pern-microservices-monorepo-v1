@@ -1,10 +1,4 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  ShieldCheck,
-  Star,
-} from 'lucide-react';
+import { BadgeCheck, ShieldCheck, Star } from 'lucide-react';
 
 import {
   DESIGNER_DIRECTORY,
@@ -40,7 +34,7 @@ const COLLABORATION_READY = DESIGNER_DIRECTORY.filter(
   (designer) => designer.availableForCollaboration,
 );
 
-/** 03 — Featured designers. */
+/** 03: Featured designers. */
 export function FeaturedDesignersShowcase() {
   return (
     <section
@@ -85,10 +79,6 @@ export function FeaturedDesignersShowcase() {
                   {designer.specialisation} · {formatDesignerPlace(designer)}
                 </p>
               </div>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="mt-1 size-4 text-stone-400 transition group-hover:text-[#800020]"
-              />
             </div>
           </a>
         ))}
@@ -97,7 +87,7 @@ export function FeaturedDesignersShowcase() {
   );
 }
 
-/** 04 — Trending designers. */
+/** 04: Trending designers. */
 export function TrendingDesignersSection() {
   return (
     <section
@@ -109,7 +99,7 @@ export function TrendingDesignersSection() {
           headingId="trending-designers-heading"
           kicker="Rising This Season"
           title="Trending Designers"
-          description="The designers gathering attention across the Adorzia community right now — ranked by the momentum of their work."
+          description="The designers gathering attention across the Adorzia community right now, ranked by the momentum of their work."
           action={
             <SectionLink href="/designers?sort=collections#all-designers">
               Browse the Directory
@@ -152,7 +142,6 @@ export function TrendingDesignersSection() {
                 </span>
                 <span className="ml-auto inline-flex items-center gap-1 text-[.68rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                   View profile
-                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
                 </span>
               </a>
             </li>
@@ -163,7 +152,7 @@ export function TrendingDesignersSection() {
   );
 }
 
-/** 05 — Verified designers. */
+/** 05: Verified designers. */
 export function VerifiedDesignersSection() {
   return (
     <section
@@ -174,7 +163,7 @@ export function VerifiedDesignersSection() {
         headingId="verified-designers-heading"
         kicker="Identity, Confirmed"
         title="Verified Designers"
-        description="Verified designers have confirmed their identity, portfolio and creative attribution with Adorzia — so every credit leads back to a real creative."
+        description="Verified designers have confirmed their identity, portfolio and creative attribution with Adorzia, so every credit leads back to a real creative."
         action={
           <SectionLink href="/how-it-works">How Verification Works</SectionLink>
         }
@@ -230,7 +219,7 @@ export function VerifiedDesignersSection() {
   );
 }
 
-/** 06 — Emerging fashion talent. */
+/** 06: Emerging fashion talent. */
 export function EmergingDesignersSection() {
   return (
     <section
@@ -259,7 +248,6 @@ export function EmergingDesignersSection() {
           <div className="flex flex-wrap gap-3">
             <a href="/designers/emerging-talent" className="cta-light w-fit">
               Discover Emerging Talent
-              <ArrowRight aria-hidden="true" className="size-4" />
             </a>
             <a href="#all-designers" className="cta-outline w-fit">
               Explore All Designers
@@ -287,10 +275,6 @@ export function EmergingDesignersSection() {
                   {designer.specialisation} · {designer.city}
                 </span>
               </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="ml-auto size-4 shrink-0 text-white/55 transition group-hover:text-[#c6a76d]"
-              />
             </a>
           ))}
         </div>
@@ -299,7 +283,7 @@ export function EmergingDesignersSection() {
   );
 }
 
-/** 07 — Designers by specialisation. */
+/** 07: Designers by specialisation. */
 export function SpecialisationsSection() {
   return (
     <section
@@ -310,7 +294,7 @@ export function SpecialisationsSection() {
         headingId="specialisations-heading"
         kicker="By Craft & Discipline"
         title="Designers by Specialisation"
-        description="Explore designers grouped by their craft — from hand-finished couture to circular, material-led practices."
+        description="Explore designers grouped by their craft, from hand-finished couture to circular, material-led practices."
       />
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -322,10 +306,6 @@ export function SpecialisationsSection() {
           >
             <div className="flex items-start justify-between gap-3">
               <h3 className="font-display text-2xl">{item.specialisation}</h3>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-              />
             </div>
             <div className="mt-4">
               <p className="text-sm leading-6 text-stone-500">
@@ -342,7 +322,7 @@ export function SpecialisationsSection() {
   );
 }
 
-/** 08 — Designers by location. */
+/** 08: Designers by location. */
 export function LocationsSection() {
   return (
     <section
@@ -354,7 +334,7 @@ export function LocationsSection() {
           headingId="locations-heading"
           kicker="Around the World"
           title="Designers by Location"
-          description="Discover creative communities across the world — from Lagos and Accra to Paris, Seoul and beyond."
+          description="Discover creative communities across the world, from Lagos and Accra to Paris, Seoul and beyond."
         />
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -384,7 +364,7 @@ export function LocationsSection() {
   );
 }
 
-/** 09 — Designers available for collaboration. */
+/** 09: Designers available for collaboration. */
 export function CollaborationReadySection() {
   return (
     <section
@@ -432,10 +412,6 @@ export function CollaborationReadySection() {
                 Available for collaboration
               </span>
             </span>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-            />
           </a>
         ))}
       </div>
@@ -443,7 +419,7 @@ export function CollaborationReadySection() {
   );
 }
 
-/** 11 — Join as Designer call to action. */
+/** 11: Join as Designer call to action. */
 export function JoinDesignerCta() {
   return (
     <section
@@ -474,7 +450,6 @@ export function JoinDesignerCta() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a className="cta-light" href={`${studioUrl}/join`}>
                 Join as Designer
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
               <a className="cta-outline" href="/opportunities">
                 Explore Opportunities

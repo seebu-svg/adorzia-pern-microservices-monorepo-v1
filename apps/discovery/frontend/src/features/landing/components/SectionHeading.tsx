@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@adorzia/ui';
 
@@ -65,7 +64,7 @@ export interface SectionLinkProps {
   className?: string;
 }
 
-/** Editorial text link with a trailing arrow, used for section CTAs. */
+/** Editorial text link used for section CTAs. */
 export function SectionLink({
   href,
   children,
@@ -82,7 +81,6 @@ export function SectionLink({
       )}
     >
       {children}
-      <ArrowRight aria-hidden="true" className="size-4" />
     </a>
   );
 }

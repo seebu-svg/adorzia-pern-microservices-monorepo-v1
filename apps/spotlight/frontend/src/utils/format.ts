@@ -13,7 +13,7 @@ export function formatUptime(totalSeconds: number): string {
 /** Format an ISO timestamp as a short local date-time string. */
 export function formatDateTime(isoTimestamp: string): string {
   const date = new Date(isoTimestamp);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return 'Not available';
   return new Intl.DateTimeFormat(undefined, {
     hour: '2-digit',
     minute: '2-digit',

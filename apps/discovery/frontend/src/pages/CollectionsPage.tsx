@@ -57,9 +57,9 @@ function readInitialFilters(): CollectionFilters {
   };
 }
 
-/** Discover Collections page — /collections. */
+/** Discover Collections page: /collections. */
 export function CollectionsPage() {
-  useDocumentTitle('Discover Collections — Adorzia');
+  useDocumentTitle('Discover Collections · Adorzia');
 
   const [filters, setFilters] = useState<CollectionFilters>(readInitialFilters);
   const visibleCollections = filterAndSortCollections(
@@ -69,7 +69,7 @@ export function CollectionsPage() {
 
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <CollectionsHero />
         <CollectionSearchControls
           filters={filters}

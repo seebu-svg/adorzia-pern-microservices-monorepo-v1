@@ -1,4 +1,4 @@
-import { ArrowLeft, Search, TriangleAlert } from 'lucide-react';
+import { Search, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   Button,
@@ -58,7 +58,6 @@ function EditorNotFound({ projectId }: { projectId: string }) {
           to="/me/portfolio"
           className={buttonVariants({ variant: 'secondary', size: 'sm' })}
         >
-          <ArrowLeft aria-hidden="true" className="size-3.5" />
           Back to portfolio
         </Link>
       }
@@ -317,7 +316,6 @@ function PortfolioEditorForm({
             to="/me/portfolio"
             className={buttonVariants({ variant: 'secondary', size: 'sm' })}
           >
-            <ArrowLeft aria-hidden="true" className="size-3.5" />
             Back to portfolio
           </Link>
           <Button
@@ -442,7 +440,7 @@ export interface PortfolioEditorPageProps {
   projectId?: string;
 }
 
-/** Portfolio Editor — create and edit projects with media, process and publishing. */
+/** Portfolio Editor: create and edit projects with media, process and publishing. */
 export function PortfolioEditorPage({ projectId }: PortfolioEditorPageProps) {
   const projects = usePortfolioStore((state) => state.projects);
   const existing = projectId

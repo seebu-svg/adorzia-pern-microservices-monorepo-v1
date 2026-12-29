@@ -14,7 +14,7 @@ interface UiState {
   setTheme: (theme: ThemePreference) => void;
 }
 
-/** Global client-side UI state (layout preferences only — server data lives in TanStack Query). */
+/** Global client-side UI state (layout preferences only: server data lives in TanStack Query). */
 export const useUiStore = create<UiState>()((set) => ({
   // Open by default on desktop workspaces; collapsed/closed on small viewports.
   sidebarOpen: typeof window === 'undefined' ? true : window.innerWidth >= 1024,

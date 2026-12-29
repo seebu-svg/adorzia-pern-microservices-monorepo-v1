@@ -1,5 +1,3 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-
 import {
   EMERGING_DESIGNERS,
   OPPORTUNITY_TYPES,
@@ -9,7 +7,7 @@ import {
 } from '../../../data/landing';
 import { SectionLink } from './SectionHeading';
 
-/** 05 — Brand × designer collaborations. */
+/** 05: Brand × designer collaborations. */
 export function CollaborationsSection() {
   return (
     <section className="section-space" aria-labelledby="collaborations-heading">
@@ -49,10 +47,6 @@ export function CollaborationsSection() {
               </p>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
                 Discover the story
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 transition group-hover:translate-x-1"
-                />
               </span>
             </div>
           </div>
@@ -62,7 +56,7 @@ export function CollaborationsSection() {
   );
 }
 
-/** 06 — Emerging fashion talent. */
+/** 06: Emerging fashion talent. */
 export function EmergingTalentSection() {
   return (
     <section className="dark-feature" aria-labelledby="emerging-heading">
@@ -87,7 +81,6 @@ export function EmergingTalentSection() {
           </div>
           <a href="/designers/emerging-talent" className="cta-light w-fit">
             Discover Emerging Talent
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>
 
@@ -109,10 +102,6 @@ export function EmergingTalentSection() {
                   {person.focus} · {person.location}
                 </span>
               </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="ml-auto size-4 text-white/55 transition group-hover:text-[#c6a76d]"
-              />
             </a>
           ))}
         </div>
@@ -121,7 +110,7 @@ export function EmergingTalentSection() {
   );
 }
 
-/** 10 — Open collaboration opportunities. */
+/** 10: Open collaboration opportunities. */
 export function OpportunitiesSection() {
   return (
     <section className="section-space" aria-labelledby="opportunities-heading">
@@ -142,7 +131,6 @@ export function OpportunitiesSection() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="cta-primary" href="/opportunities">
               Explore Opportunities
-              <ArrowRight aria-hidden="true" className="size-4" />
             </a>
             <a className="cta-secondary" href="/designers">
               Find Creative Talent
@@ -175,7 +163,7 @@ export function OpportunitiesSection() {
   );
 }
 
-/** 12 — Adorzia Styleathon. */
+/** 12: Adorzia Styleathon. */
 export function StyleathonSection() {
   return (
     <section className="section-space" aria-labelledby="styleathon-heading">
@@ -211,7 +199,6 @@ export function StyleathonSection() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a className="cta-light" href={styleathonHref}>
                 Explore Styleathon
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
               <a className="cta-outline" href={styleathonChallengesHref}>
                 Discover Challenges

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { filterSiteSearch } from './siteNavigation';
@@ -39,6 +39,10 @@ export function SiteSearchDialog({ open, onClose }: SiteSearchDialogProps) {
     (total, group) => total + group.items.length,
     0,
   );
+  const trimmedQuery = query.trim();
+  const searchHref = trimmedQuery
+    ? `/search?q=${encodeURIComponent(trimmedQuery)}`
+    : '/search';
 
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-20 sm:pt-28">
@@ -53,7 +57,12 @@ export function SiteSearchDialog({ open, onClose }: SiteSearchDialogProps) {
         aria-label="Global search"
         className="relative z-10 w-full max-w-2xl overflow-hidden rounded-card border border-border bg-card text-foreground shadow-card-hover animate-[palette-enter_160ms_ease-out]"
       >
-        <div className="flex items-center gap-3 border-b border-border px-4">
+        <form
+          action="/search"
+          method="get"
+          onSubmit={onClose}
+          className="flex items-center gap-3 border-b border-border px-4"
+        >
           <Search
             aria-hidden="true"
             strokeWidth={1.75}
@@ -61,6 +70,7 @@ export function SiteSearchDialog({ open, onClose }: SiteSearchDialogProps) {
           />
           <input
             ref={inputRef}
+            name="q"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -76,7 +86,7 @@ export function SiteSearchDialog({ open, onClose }: SiteSearchDialogProps) {
           >
             <X aria-hidden="true" strokeWidth={1.75} className="size-4" />
           </button>
-        </div>
+        </form>
 
         <div className="max-h-[min(60vh,28rem)] overflow-y-auto p-2">
           <p className="sr-only" role="status">
@@ -108,11 +118,6 @@ export function SiteSearchDialog({ open, onClose }: SiteSearchDialogProps) {
                             {item.description}
                           </span>
                         </span>
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          strokeWidth={1.75}
-                          className="ml-auto size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                        />
                       </a>
                     </li>
                   ))}
@@ -129,11 +134,20 @@ export function SiteSearchDialog({ open, onClose }: SiteSearchDialogProps) {
 
         <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-[11px] text-muted-foreground">
           <span>Press Esc to close</span>
-          <span className="inline-flex items-center gap-1.5">
-            <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-sans text-[10px] font-medium leading-none">
-              ↵
-            </kbd>
-            to open
+          <span className="inline-flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-sans text-[10px] font-medium leading-none">
+                ↵
+              </kbd>
+              to search all
+            </span>
+            <a
+              href={searchHref}
+              onClick={onClose}
+              className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-accent"
+            >
+              View all results
+            </a>
           </span>
         </div>
       </div>

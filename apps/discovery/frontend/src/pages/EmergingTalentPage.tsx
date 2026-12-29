@@ -54,9 +54,9 @@ function readInitialFilters(): EmergingTalentFilters {
   };
 }
 
-/** Emerging Talent page — /designers/emerging-talent. */
+/** Emerging Talent page: /designers/emerging-talent. */
 export function EmergingTalentPage() {
-  useDocumentTitle('Emerging Talent — Adorzia');
+  useDocumentTitle('Emerging Talent · Adorzia');
 
   const [filters, setFilters] =
     useState<EmergingTalentFilters>(readInitialFilters);
@@ -64,7 +64,7 @@ export function EmergingTalentPage() {
 
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <EmergingTalentHero />
         <FeaturedEmergingSection />
         <RisingTalentSection />

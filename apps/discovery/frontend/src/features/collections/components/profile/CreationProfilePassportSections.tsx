@@ -1,13 +1,4 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  Check,
-  ExternalLink,
-  Frame,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { BadgeCheck, Check, Frame, ShieldCheck } from 'lucide-react';
 
 import type { CreationProfile } from '../../../../data/creationProfiles';
 import {
@@ -15,7 +6,7 @@ import {
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 09 — Digital design passport. */
+/** 09: Digital design passport. */
 export function CreationPassportSection({
   profile,
 }: {
@@ -42,7 +33,7 @@ export function CreationPassportSection({
           headingId="creation-passport-heading"
           kicker="Creative Attribution"
           title="Digital Design Passport"
-          description={`${profile.name} carries Digital Design Passport ${profile.passport.id} — the record of its origin, materials and credited contributors.`}
+          description={`${profile.name} carries Digital Design Passport ${profile.passport.id}: the record of its origin, materials and credited contributors.`}
           action={
             <SectionLink tone="dark" href="/design-passport">
               Explore Digital Design Passports
@@ -165,18 +156,15 @@ export function CreationPassportSection({
                 className="cta-light"
               >
                 Open Design Passport
-                <ArrowUpRight aria-hidden="true" className="size-4" />
               </a>
               <a href="/verify" className="cta-outline">
                 Verify a Design
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </div>
           </article>
         </div>
 
         <p className="mt-8 flex flex-wrap items-center gap-2 text-xs text-white/50">
-          <Sparkles aria-hidden="true" className="size-4 text-[#e2c992]" />
           Passports are issued at production and matched against the published
           collection.
           <a
@@ -186,7 +174,6 @@ export function CreationPassportSection({
             className="inline-flex items-center gap-1 text-[#e2c992] underline-offset-4 transition hover:underline"
           >
             Official product page
-            <ExternalLink aria-hidden="true" className="size-3.5" />
           </a>
         </p>
       </div>
@@ -194,7 +181,7 @@ export function CreationPassportSection({
   );
 }
 
-/** 10 — Behind the creation. */
+/** 10: Behind the creation. */
 export function CreationBehindSection({
   profile,
 }: {
@@ -210,7 +197,7 @@ export function CreationBehindSection({
           headingId="creation-behind-heading"
           kicker="Inside the Studio"
           title="Behind the Creation"
-          description={`Sketches, cloth tests and fittings — the documentary trail left while making ${profile.name}.`}
+          description={`Sketches, cloth tests and fittings: the documentary trail left while making ${profile.name}.`}
           action={
             <SectionLink href="/fashion-films">Watch Fashion Films</SectionLink>
           }
@@ -257,7 +244,6 @@ export function CreationBehindSection({
         <div className="mt-8">
           <a href={profile.collection.href} className="cta-secondary">
             See {profile.name} in the lookbook
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>
       </div>

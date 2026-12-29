@@ -1,5 +1,4 @@
 import {
-  ArrowLeft,
   Bookmark,
   CalendarClock,
   Eye,
@@ -73,7 +72,6 @@ function ProjectDetail({ project }: { project: PortfolioProject }) {
             to="/me/portfolio"
             className={buttonVariants({ variant: 'secondary', size: 'sm' })}
           >
-            <ArrowLeft aria-hidden="true" className="size-3.5" />
             Back to portfolio
           </Link>
           <Link
@@ -149,8 +147,14 @@ function ProjectDetail({ project }: { project: PortfolioProject }) {
                 value={project.client || 'Independent'}
               />
               <DetailMetaRow label="Role" value={project.role || 'Designer'} />
-              <DetailMetaRow label="Season" value={project.season || '—'} />
-              <DetailMetaRow label="Year" value={project.year || '—'} />
+              <DetailMetaRow
+                label="Season"
+                value={project.season || 'Not specified'}
+              />
+              <DetailMetaRow
+                label="Year"
+                value={project.year || 'Not specified'}
+              />
               <DetailMetaRow
                 label="Created"
                 value={formatPortfolioDate(project.createdAt)}
@@ -321,7 +325,6 @@ export function PortfolioDetailPage({ projectId }: { projectId: string }) {
             to="/me/portfolio"
             className={buttonVariants({ variant: 'secondary', size: 'sm' })}
           >
-            <ArrowLeft aria-hidden="true" className="size-3.5" />
             Back to portfolio
           </Link>
         }

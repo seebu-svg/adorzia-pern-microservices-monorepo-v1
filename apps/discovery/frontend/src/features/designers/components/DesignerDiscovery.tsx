@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck, Search } from 'lucide-react';
+import { BadgeCheck, Search } from 'lucide-react';
 
 import {
   DEFAULT_DESIGNER_FILTERS,
@@ -26,7 +26,7 @@ export interface DesignerSearchControlsProps {
   totalCount: number;
 }
 
-/** 02 — Designer search, filters and sorting. */
+/** 02: Designer search, filters and sorting. */
 export function DesignerSearchControls({
   filters,
   onChange,
@@ -219,7 +219,7 @@ export interface AllDesignersDirectoryProps {
   onReset: () => void;
 }
 
-/** 10 — All designers directory, driven by the search and filter controls. */
+/** 10: All designers directory, driven by the search and filter controls. */
 export function AllDesignersDirectory({
   designers,
   totalCount,
@@ -262,8 +262,8 @@ export function AllDesignersDirectory({
               No designers match your search.
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-stone-500">
-              Try a different name, specialisation or city — or reset the
-              filters to see every designer in the directory.
+              Try a different name, specialisation or city, or reset the filters
+              to see every designer in the directory.
             </p>
             <button
               type="button"
@@ -300,10 +300,6 @@ export function AllDesignersDirectory({
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-display text-2xl">{designer.name}</h3>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                    />
                   </div>
                   <p className="mt-1 text-sm text-stone-500">
                     {designer.specialisation} · {designer.city},{' '}

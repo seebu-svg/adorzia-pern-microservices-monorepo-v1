@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import type { BrandProfile } from '../../../../data/brandProfiles';
 import {
@@ -6,7 +6,7 @@ import {
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 03 — Brand story and creative philosophy. */
+/** 03: Brand story and creative philosophy. */
 export function BrandStorySection({ profile }: { profile: BrandProfile }) {
   return (
     <section
@@ -33,7 +33,7 @@ export function BrandStorySection({ profile }: { profile: BrandProfile }) {
                 “{profile.philosophyQuote}”
               </p>
               <footer className="mt-2 text-xs uppercase tracking-[.16em] text-stone-500">
-                — {profile.name}
+                {profile.name}
               </footer>
             </blockquote>
           </div>
@@ -57,7 +57,7 @@ export function BrandStorySection({ profile }: { profile: BrandProfile }) {
   );
 }
 
-/** 04 — Creative director. */
+/** 04: Creative director. */
 export function CreativeDirectorSection({
   profile,
 }: {
@@ -119,7 +119,6 @@ export function CreativeDirectorSection({
           </p>
           <a href={`/designers/${director.slug}`} className="section-link mt-6">
             View designer profile
-            <ArrowUpRight aria-hidden="true" className="size-4" />
           </a>
         </div>
       </article>
@@ -127,7 +126,7 @@ export function CreativeDirectorSection({
   );
 }
 
-/** 05 — Current design team. */
+/** 05: Current design team. */
 export function CurrentDesignTeamSection({
   profile,
 }: {
@@ -159,10 +158,6 @@ export function CurrentDesignTeamSection({
                 >
                   {member.mark}
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                />
               </div>
               <h3 className="mt-4 flex items-center gap-1.5 font-display text-2xl">
                 <span className="truncate">{member.name}</span>
@@ -188,7 +183,7 @@ export function CurrentDesignTeamSection({
   );
 }
 
-/** 06 — Previous designers and creative credits. */
+/** 06: Previous designers and creative credits. */
 export function PreviousDesignersSection({
   profile,
 }: {
@@ -241,7 +236,6 @@ export function PreviousDesignersSection({
                 className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#f7f4ef] px-3 py-1 font-mono text-[.66rem] uppercase tracking-[.08em] text-stone-600 transition hover:text-[#800020]"
               >
                 {designer.passportId}
-                <ArrowRight aria-hidden="true" className="size-3" />
               </a>
             </div>
 
@@ -250,7 +244,6 @@ export function PreviousDesignersSection({
               className="section-link mt-4"
             >
               View designer profile
-              <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
           </article>
         ))}

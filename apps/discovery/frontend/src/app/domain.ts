@@ -23,7 +23,7 @@ export const DOMAIN: DomainMeta = {
   title: 'Adorzia Discovery',
   tagline: 'Where exceptional design is discovered.',
   description:
-    'Public discovery and recognition experience — explore creators, collections and spotlighted work.',
+    'Public discovery and recognition experience: explore creators, collections and spotlighted work.',
   domain: hostFromPublicUrl(appUrls.discovery),
   apiPort: 4000,
   frontendPort: 3000,

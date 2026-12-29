@@ -32,18 +32,18 @@ import {
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
 
-/** Public Designer Profile page — /designers/:username. */
+/** Public Designer Profile page: /designers/:username. */
 export function DesignerProfilePage({ username }: { username: string }) {
   const profile = getDesignerProfile(username);
 
   useDocumentTitle(
-    profile ? `${profile.name} — Adorzia` : 'Designer not found — Adorzia',
+    profile ? `${profile.name} · Adorzia` : 'Designer not found · Adorzia',
   );
 
   if (!profile) {
     return (
       <AppShell>
-        <div className="-mt-5">
+        <div>
           <DesignerNotFound username={username} />
         </div>
       </AppShell>
@@ -54,7 +54,7 @@ export function DesignerProfilePage({ username }: { username: string }) {
 
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <ProfileHero profile={profile} />
         <ProfessionalBiographySection profile={profile} />
         <SignatureStyleSection profile={profile} />

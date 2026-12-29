@@ -30,7 +30,7 @@ export const ADMIN_IDENTITY: AppIdentity = {
   homePath: '/overview',
 };
 
-/** Admin grouped, hierarchical sidebar — verification, moderation and ecosystem monitoring. */
+/** Admin grouped, hierarchical sidebar: verification, moderation and ecosystem monitoring. */
 export const ADMIN_NAVIGATION: AppNavigation = {
   defaultPath: '/overview',
   sections: [

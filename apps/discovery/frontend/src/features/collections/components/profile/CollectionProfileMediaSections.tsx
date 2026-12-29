@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck, Play } from 'lucide-react';
+import { BadgeCheck, Play } from 'lucide-react';
 
 import type { CollectionProfile } from '../../../../data/collectionProfiles';
 import {
@@ -6,7 +6,7 @@ import {
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 10 — Digital design passports. */
+/** 10: Digital design passports. */
 export function CollectionPassportsSection({
   profile,
 }: {
@@ -79,7 +79,6 @@ export function CollectionPassportsSection({
               </dl>
               <a href="/verify" className="section-link mt-6">
                 Verify this Design
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
               <span className="passport-stamp" aria-hidden="true">
                 ADZ
@@ -94,7 +93,6 @@ export function CollectionPassportsSection({
         <div className="mt-8">
           <a href="/verify" className="cta-outline">
             Verify a Design
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>
       </div>
@@ -102,7 +100,7 @@ export function CollectionPassportsSection({
   );
 }
 
-/** 11 — Behind the scenes. */
+/** 11: Behind the scenes. */
 export function CollectionBehindScenesSection({
   profile,
 }: {
@@ -155,7 +153,7 @@ export function CollectionBehindScenesSection({
   );
 }
 
-/** 12 — Collection fashion film. */
+/** 12: Fashion film. */
 export function CollectionFilmSection({
   profile,
 }: {
@@ -170,7 +168,7 @@ export function CollectionFilmSection({
         <SectionHeading
           headingId="collection-film-heading"
           kicker="On Screen"
-          title="Collection Fashion Film"
+          title="Fashion Film"
           description={`Campaign and behind-the-scenes films that bring ${profile.name} to life in motion.`}
           action={
             <SectionLink href="/fashion-films">
@@ -213,7 +211,6 @@ export function CollectionFilmSection({
                 </p>
                 <a href="/fashion-films" className="section-link mt-5">
                   Watch on Adorzia
-                  <ArrowRight aria-hidden="true" className="size-4" />
                 </a>
               </div>
             </article>
@@ -224,7 +221,7 @@ export function CollectionFilmSection({
   );
 }
 
-/** 13 — Editorial features. */
+/** 13: Editorial features. */
 export function CollectionEditorialSection({
   profile,
 }: {
@@ -264,10 +261,6 @@ export function CollectionEditorialSection({
             </p>
             <span className="mt-5 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
               Read feature
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-3.5 transition group-hover:translate-x-0.5"
-              />
             </span>
           </a>
         ))}

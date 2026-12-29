@@ -150,10 +150,10 @@ export function PortfolioCompletenessCard({
 }
 
 const GUIDANCE_TIPS: readonly string[] = [
-  'Lead with a strong cover — pick the image that best captures the silhouette and material.',
-  'Document the process — at least one stage with a clear title and period helps brands follow your thinking.',
-  'Publish with intent — drafts stay private until the story, media and process are ready to share.',
-  'Feature your best work — featured projects lead Portfolio Management and your public profile preview.',
+  'Lead with a strong cover: pick the image that best captures the silhouette and material.',
+  'Document the process: at least one stage with a clear title and period helps brands follow your thinking.',
+  'Publish with intent: drafts stay private until the story, media and process are ready to share.',
+  'Feature your best work, featured projects lead Portfolio Management and your public profile preview.',
 ];
 
 /** Editorial guidance panel shown beside the editor. */

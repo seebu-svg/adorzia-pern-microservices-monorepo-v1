@@ -42,7 +42,7 @@ describe('Studio top navigation', () => {
     expect(html).toContain('Quick actions');
     expect(html).toContain('Recent designs');
     expect(html).toContain('New design draft');
-    expect(html).toContain('Velvet Noir — Look 04');
+    expect(html).toContain('Velvet Noir · Look 04');
     expect(html).toContain('aria-selected="true"');
   });
 

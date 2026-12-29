@@ -23,7 +23,7 @@ export const BRANDS_IDENTITY: AppIdentity = {
   homePath: '/overview',
 };
 
-/** Brands sidebar hierarchy — project management, talent and recruitment. */
+/** Brands sidebar hierarchy: project management, talent and recruitment. */
 export const BRANDS_NAVIGATION: AppNavigation = {
   defaultPath: '/overview',
   sections: [

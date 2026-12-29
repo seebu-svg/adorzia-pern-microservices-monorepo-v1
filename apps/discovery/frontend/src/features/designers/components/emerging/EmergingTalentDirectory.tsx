@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck, Search, Sparkles } from 'lucide-react';
+import { BadgeCheck, Search } from 'lucide-react';
 
 import { formatDesignerPlace } from '../../../../data/designers';
 import {
@@ -33,7 +33,7 @@ export interface EmergingTalentDirectorySectionProps {
   onReset: () => void;
 }
 
-/** 12 — Emerging Talent Directory: search, filters and sorting. */
+/** 12: Emerging Talent Directory: search, filters and sorting. */
 export function EmergingTalentDirectorySection({
   filters,
   onChange,
@@ -230,7 +230,7 @@ export function EmergingTalentDirectorySection({
               No emerging talent matches your search.
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-stone-500">
-              Try a different name, track, craft or city — or reset the filters
+              Try a different name, track, craft or city, or reset the filters
               to see every emerging designer in the directory.
             </p>
             <button
@@ -264,7 +264,6 @@ export function EmergingTalentDirectorySection({
                   ) : null}
                   {talent.featuredEmerging ? (
                     <span className="absolute bottom-4 right-4 z-[2] inline-flex items-center gap-1 rounded-full bg-black/30 px-3 py-1 text-[.6rem] uppercase tracking-[.14em] text-white backdrop-blur-sm">
-                      <Sparkles aria-hidden="true" className="size-3" />
                       Featured
                     </span>
                   ) : null}
@@ -272,10 +271,6 @@ export function EmergingTalentDirectorySection({
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-display text-2xl">{talent.name}</h3>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                    />
                   </div>
                   <p className="mt-1 text-sm text-stone-500">
                     {talent.specialisation} · {formatDesignerPlace(talent)}

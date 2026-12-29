@@ -188,7 +188,7 @@ describe('portfolio identifiers and list helpers', () => {
   });
 
   it('slugifies titles and falls back for empty input', () => {
-    expect(slugifyPortfolioTitle('Atelier Noir — SS27')).toBe(
+    expect(slugifyPortfolioTitle('Atelier Noir · SS27')).toBe(
       'atelier-noir-ss27',
     );
     expect(slugifyPortfolioTitle('Café Crème')).toBe('cafe-creme');
@@ -574,7 +574,7 @@ describe('portfolio formatting', () => {
     expect(formatPortfolioCount(-5)).toBe('0');
 
     expect(getProjectMonogram('Velvet Noir')).toBe('VN');
-    expect(getProjectMonogram('Atelier Noir — SS27')).toBe('AN');
+    expect(getProjectMonogram('Atelier Noir · SS27')).toBe('AN');
     expect(getProjectMonogram('Solo')).toBe('S');
     expect(getProjectMonogram('   ')).toBe('AP');
   });

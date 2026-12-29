@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck, Sparkles } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import {
   CREATIVE_PORTFOLIOS,
@@ -23,7 +23,7 @@ import {
 
 const studioUrl = appUrls.studio;
 
-/** 02 — Featured emerging designers. */
+/** 02: Featured emerging designers. */
 export function FeaturedEmergingSection() {
   return (
     <section
@@ -55,7 +55,6 @@ export function FeaturedEmergingSection() {
                 0{index + 1} / 0{FEATURED_EMERGING_DESIGNERS.length}
               </span>
               <span className="absolute right-4 top-4 z-[2] inline-flex items-center gap-1.5 rounded-full bg-black/30 px-3 py-1 text-[.6rem] uppercase tracking-[.14em] text-white backdrop-blur-sm">
-                <Sparkles aria-hidden="true" className="size-3.5" />
                 Emerging
               </span>
             </div>
@@ -77,10 +76,6 @@ export function FeaturedEmergingSection() {
                   {talent.focus}
                 </p>
               </div>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-              />
             </div>
           </a>
         ))}
@@ -89,7 +84,7 @@ export function FeaturedEmergingSection() {
   );
 }
 
-/** 03 — Rising fashion talent. */
+/** 03: Rising fashion talent. */
 export function RisingTalentSection() {
   return (
     <section className="dark-feature" aria-labelledby="rising-talent-heading">
@@ -98,7 +93,7 @@ export function RisingTalentSection() {
           headingId="rising-talent-heading"
           kicker="Momentum This Season"
           title="Rising Fashion Talent"
-          description="Emerging designers gathering attention across the Adorzia community — ranked by the momentum of their work."
+          description="Emerging designers gathering attention across the Adorzia community, ranked by the momentum of their work."
           tone="dark"
           action={
             <SectionLink
@@ -151,7 +146,7 @@ export function RisingTalentSection() {
   );
 }
 
-/** 04 — Independent designers. */
+/** 04: Independent designers. */
 export function IndependentDesignersSection() {
   return (
     <section
@@ -183,10 +178,6 @@ export function IndependentDesignersSection() {
               >
                 {talent.mark}
               </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-              />
             </div>
             <h3 className="mt-4 font-display text-2xl">{talent.name}</h3>
             <p className="mt-1 text-sm text-stone-500">
@@ -208,7 +199,7 @@ export function IndependentDesignersSection() {
   );
 }
 
-/** 05 — Fashion students. */
+/** 05: Fashion students. */
 export function FashionStudentsSection() {
   return (
     <section
@@ -220,7 +211,7 @@ export function FashionStudentsSection() {
           headingId="fashion-students-heading"
           kicker="Learning the Craft"
           title="Fashion Students"
-          description="Emerging talent currently studying fashion design — sharing work-in-progress collections, material research and first sketches."
+          description="Emerging talent currently studying fashion design: sharing work-in-progress collections, material research and first sketches."
         />
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -252,7 +243,6 @@ export function FashionStudentsSection() {
               </p>
               <span className="mt-4 inline-flex items-center gap-1 border-t border-stone-100 pt-3 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                 View profile
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </span>
             </a>
           ))}
@@ -262,7 +252,7 @@ export function FashionStudentsSection() {
   );
 }
 
-/** 06 — Fashion graduates. */
+/** 06: Fashion graduates. */
 export function FashionGraduatesSection() {
   return (
     <section
@@ -306,7 +296,6 @@ export function FashionGraduatesSection() {
             </p>
             <span className="mt-4 inline-flex items-center gap-1 border-t border-stone-100 pt-3 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
               View profile
-              <ArrowUpRight aria-hidden="true" className="size-3.5" />
             </span>
           </a>
         ))}
@@ -315,7 +304,7 @@ export function FashionGraduatesSection() {
   );
 }
 
-/** 07 — Debut collections. */
+/** 07: Debut collections. */
 export function DebutCollectionsSection() {
   return (
     <section
@@ -327,7 +316,7 @@ export function DebutCollectionsSection() {
           headingId="debut-collections-heading"
           kicker="First Full Statements"
           title="Debut Collections"
-          description="The first complete collection from each emerging designer — published on Adorzia for discovery, attribution and recognition."
+          description="The first complete collection from each emerging designer, published on Adorzia for discovery, attribution and recognition."
           action={
             <SectionLink href="/collections">Explore Collections</SectionLink>
           }
@@ -374,7 +363,7 @@ export function DebutCollectionsSection() {
   );
 }
 
-/** 08 — Original sketches and design concepts. */
+/** 08: Original sketches and design concepts. */
 export function DesignConceptsSection() {
   return (
     <section
@@ -385,7 +374,7 @@ export function DesignConceptsSection() {
         headingId="original-sketches-heading"
         kicker="From the Sketchbook"
         title="Original Sketches & Design Concepts"
-        description="Early drawings, material studies and concept boards shared directly by emerging designers — the raw first step behind every finished piece."
+        description="Early drawings, material studies and concept boards shared directly by emerging designers: the raw first step behind every finished piece."
         action={
           <SectionLink href={`${studioUrl}/join`}>
             Share Your Sketches
@@ -409,10 +398,6 @@ export function DesignConceptsSection() {
               </p>
               <h3 className="mt-2 flex items-start justify-between gap-3 font-display text-2xl">
                 {concept.title}
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="mt-1.5 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                />
               </h3>
               <p className="mt-2 text-sm leading-6 text-stone-600">
                 {concept.description}
@@ -428,7 +413,7 @@ export function DesignConceptsSection() {
   );
 }
 
-/** 09 — Creative portfolios. */
+/** 09: Creative portfolios. */
 export function CreativePortfoliosSection() {
   return (
     <section
@@ -440,7 +425,7 @@ export function CreativePortfoliosSection() {
           headingId="creative-portfolios-heading"
           kicker="The Work So Far"
           title="Creative Portfolios"
-          description="A snapshot of each emerging designer’s public portfolio — selected pieces, material direction and design focus."
+          description="A snapshot of each emerging designer’s public portfolio, selected pieces, material direction and design focus."
           action={
             <SectionLink href="/designers">Explore All Designers</SectionLink>
           }
@@ -483,7 +468,6 @@ export function CreativePortfoliosSection() {
               </ul>
               <span className="mt-5 inline-flex items-center gap-1 border-t border-stone-100 pt-3 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                 View portfolio
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </span>
             </a>
           ))}
@@ -493,7 +477,7 @@ export function CreativePortfoliosSection() {
   );
 }
 
-/** 10 — Styleathon discoveries. */
+/** 10: Styleathon discoveries. */
 export function StyleathonDiscoveriesSection() {
   return (
     <section
@@ -511,7 +495,7 @@ export function StyleathonDiscoveriesSection() {
             headingId="styleathon-discoveries-heading"
             kicker="Found in the Arena"
             title="Styleathon Discoveries"
-            description="Designers first spotted through Adorzia Styleathon challenges — where raw imagination meets live creative briefs."
+            description="Designers first spotted through Adorzia Styleathon challenges, where raw imagination meets live creative briefs."
             tone="dark"
             action={
               <SectionLink href={styleathonHref} tone="dark">
@@ -544,7 +528,6 @@ export function StyleathonDiscoveriesSection() {
                 </p>
                 <span className="section-link-on-dark mt-4 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em]">
                   View profile
-                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
                 </span>
               </a>
             ))}
@@ -552,7 +535,6 @@ export function StyleathonDiscoveriesSection() {
 
           <a className="cta-light mt-8 w-fit" href={styleathonChallengesHref}>
             Discover Challenges
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>
       </div>
@@ -560,7 +542,7 @@ export function StyleathonDiscoveriesSection() {
   );
 }
 
-/** 11 — Emerging designer stories. */
+/** 11: Emerging designer stories. */
 export function EmergingStoriesSection() {
   return (
     <section
@@ -594,10 +576,6 @@ export function EmergingStoriesSection() {
               </p>
               <span className="mt-4 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                 Read the story
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-3.5 transition group-hover:translate-x-0.5"
-                />
               </span>
             </div>
           </a>

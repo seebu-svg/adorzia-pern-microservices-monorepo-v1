@@ -1,14 +1,27 @@
-import { ArrowUpRight } from 'lucide-react';
 import { AppShell } from '../layouts/AppShell';
+import { AwardsRecognitionPage } from '../pages/AwardsRecognitionPage';
 import { BrandsPage } from '../pages/BrandsPage';
+import { BrandLandingPage } from '../pages/BrandLandingPage';
 import { BrandProfilePage } from '../pages/BrandProfilePage';
 import { CollectionProfilePage } from '../pages/CollectionProfilePage';
 import { CollectionsPage } from '../pages/CollectionsPage';
+import { CollaborationProfilePage } from '../pages/CollaborationProfilePage';
+import { CollaborationsPage } from '../pages/CollaborationsPage';
 import { CreationProfilePage } from '../pages/CreationProfilePage';
+import { DesignPassportPage } from '../pages/DesignPassportPage';
+import { DesignerLandingPage } from '../pages/DesignerLandingPage';
+import { DesignerOfTheMonthPage } from '../pages/DesignerOfTheMonthPage';
 import { DesignerProfilePage } from '../pages/DesignerProfilePage';
 import { DesignersPage } from '../pages/DesignersPage';
+import { EditorialPage } from '../pages/EditorialPage';
 import { EmergingTalentPage } from '../pages/EmergingTalentPage';
 import { LandingPage } from '../pages/LandingPage';
+import { OpportunityDetailPage } from '../pages/OpportunityDetailPage';
+import { OpportunitiesPage } from '../pages/OpportunitiesPage';
+import { SearchResultsPage } from '../pages/SearchResultsPage';
+import { SpotlightPage } from '../pages/SpotlightPage';
+import { StyleathonShowcasePage } from '../pages/StyleathonShowcasePage';
+import { VerifyDesignPage } from '../pages/VerifyDesignPage';
 import { appUrls, env } from '../utils/env';
 
 const studio = appUrls.studio;
@@ -132,7 +145,6 @@ function SectionPage({ path }: { path: string }) {
               </span>
               <span className="flex items-center justify-between font-medium">
                 {item}
-                <ArrowUpRight className="size-4 text-[#800020]" />
               </span>
             </a>
           ))}
@@ -148,10 +160,10 @@ function SectionPage({ path }: { path: string }) {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a className="cta-light" href={`${studio}/join`}>
-              Join as a designer <ArrowUpRight className="size-4" />
+              Join as a designer
             </a>
             <a className="cta-outline" href={`${brand}/join`}>
-              Join as a brand <ArrowUpRight className="size-4" />
+              Join as a brand
             </a>
           </div>
         </div>
@@ -170,9 +182,61 @@ export function AppRoutes() {
       ? '/'
       : window.location.pathname.replace(/\/$/, '') || '/';
   if (path === '/') return <LandingPage />;
+  if (path === '/search') return <SearchResultsPage />;
+  if (path === '/editorial') return <EditorialPage />;
   if (path === '/designers') return <DesignersPage />;
   if (path === '/brands') return <BrandsPage />;
   if (path === '/collections') return <CollectionsPage />;
+  if (path === '/collaborations' || path === '/collaborations/featured')
+    return <CollaborationsPage />;
+  if (path === '/opportunities') return <OpportunitiesPage />;
+  if (path === '/opportunities/apply') {
+    window.location.replace(`${studio}/opportunities`);
+    return null;
+  }
+  if (path.startsWith('/opportunities/')) {
+    const slug = path.slice('/opportunities/'.length);
+    if (slug && !slug.includes('/')) {
+      return <OpportunityDetailPage slug={decodeURIComponent(slug)} />;
+    }
+  }
+  if (path === '/spotlight' || path === '/spotlight/current') {
+    return <SpotlightPage />;
+  }
+  if (
+    path === '/spotlight/designer-of-the-month' ||
+    path === '/spotlight/designer'
+  ) {
+    return <DesignerOfTheMonthPage />;
+  }
+  if (
+    path === '/spotlight/awards' ||
+    path === '/spotlight/recognition' ||
+    path === '/awards'
+  ) {
+    return <AwardsRecognitionPage />;
+  }
+  if (
+    path === '/spotlight/styleathon' ||
+    path === '/spotlight/styleathon-showcase'
+  ) {
+    return <StyleathonShowcasePage />;
+  }
+  if (path.startsWith('/collaborations/')) {
+    const slug = path.slice('/collaborations/'.length);
+    if (slug && !slug.includes('/')) {
+      return <CollaborationProfilePage slug={decodeURIComponent(slug)} />;
+    }
+  }
+  if (path.startsWith('/design-passport/') || path.startsWith('/passport/')) {
+    const prefix = path.startsWith('/passport/')
+      ? '/passport/'
+      : '/design-passport/';
+    const passportId = path.slice(prefix.length);
+    if (passportId && !passportId.includes('/')) {
+      return <DesignPassportPage passportId={decodeURIComponent(passportId)} />;
+    }
+  }
   if (path.startsWith('/collections/')) {
     const segments = path
       .slice('/collections/'.length)
@@ -214,21 +278,20 @@ export function AppRoutes() {
       return <DesignerProfilePage username={decodeURIComponent(username)} />;
     }
   }
+  if (path === '/join/designer') return <DesignerLandingPage />;
+  if (path === '/join/brand') return <BrandLandingPage />;
   if (path === '/join') return <SectionPage path="/join" />;
   if (path.startsWith('/legal/')) return <SectionPage path={path} />;
-  if (path === '/verify-design') return <SectionPage path="/verify" />;
+  if (path === '/verify' || path === '/verify-design')
+    return <VerifyDesignPage />;
   if (path === '/faqs') return <SectionPage path="/faq" />;
   if (path === '/styleboxes') return <SectionPage path="/stylebox" />;
-  if (path === '/studio' || path === '/join/designer') {
-    window.location.replace(
-      `${studio}${path === '/studio' ? '/login' : '/join'}`,
-    );
+  if (path === '/studio') {
+    window.location.replace(`${studio}/login`);
     return null;
   }
-  if (path === '/brand-portal' || path === '/join/brand') {
-    window.location.replace(
-      `${brand}${path === '/brand-portal' ? '/login' : '/join'}`,
-    );
+  if (path === '/brand-portal') {
+    window.location.replace(`${brand}/login`);
     return null;
   }
   if (path === '/styleathon' || path.startsWith('/styleathon/')) {
@@ -238,10 +301,6 @@ export function AppRoutes() {
       return null;
     }
     return <SectionPage path={path} />;
-  }
-  if (path === '/opportunities/apply') {
-    window.location.replace(`${studio}/opportunities`);
-    return null;
   }
   const firstSegment = path.slice(1).split('/')[0] ?? '';
   if (sections[firstSegment]) return <SectionPage path={path} />;

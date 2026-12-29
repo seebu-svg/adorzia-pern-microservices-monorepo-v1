@@ -57,7 +57,7 @@ interface StudioRoute {
   render?: () => ReactNode;
 }
 
-/** Studio route table — each module renders a bento scaffold inside StudioLayout. */
+/** Studio route table: each module renders a bento scaffold inside StudioLayout. */
 const STUDIO_ROUTES: readonly StudioRoute[] = [
   {
     path: '/dashboard',
@@ -93,7 +93,8 @@ const STUDIO_ROUTES: readonly StudioRoute[] = [
   {
     path: '/creative/styleboxes',
     title: 'StyleBoxes',
-    description: 'Modular collection storyboards for looks, fabrics and reviews.',
+    description:
+      'Modular collection storyboards for looks, fabrics and reviews.',
     layout: 'wide',
     items: STUDIO_STYLEBOXES,
     actionLabel: 'New StyleBox',
@@ -148,7 +149,8 @@ const STUDIO_ROUTES: readonly StudioRoute[] = [
   {
     path: '/help-support',
     title: 'Help & Support',
-    description: 'Guides, shortcuts and direct support for the Studio workspace.',
+    description:
+      'Guides, shortcuts and direct support for the Studio workspace.',
     layout: 'centered',
     items: HELP_ITEMS,
   },
@@ -226,7 +228,10 @@ export function AppRoutes() {
   );
   const route = matchRoute(STUDIO_ROUTES, currentPath);
 
-  if (currentPath === '/me/portfolio' || currentPath.startsWith('/me/portfolio/')) {
+  if (
+    currentPath === '/me/portfolio' ||
+    currentPath.startsWith('/me/portfolio/')
+  ) {
     return <StudioLayout>{renderPortfolioRoute(currentPath)}</StudioLayout>;
   }
 

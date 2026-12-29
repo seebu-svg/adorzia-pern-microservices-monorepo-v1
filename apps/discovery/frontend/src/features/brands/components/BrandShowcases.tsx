@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import {
   BRAND_CATEGORY_SUMMARIES,
@@ -45,14 +45,8 @@ function BrandCard({ brand }: { brand: DirectoryBrand }) {
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display text-2xl">{brand.name}</h3>
-          <ArrowUpRight
-            aria-hidden="true"
-            className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-          />
         </div>
-        <p className="mt-1 text-sm text-stone-500">
-          {formatBrandPlace(brand)}
-        </p>
+        <p className="mt-1 text-sm text-stone-500">{formatBrandPlace(brand)}</p>
         <p className="mt-3 flex-1 text-sm leading-6 text-stone-600">
           {brand.tagline}
         </p>
@@ -160,7 +154,7 @@ function BrandShowcaseSection({
   );
 }
 
-/** 03 — Featured fashion brands. */
+/** 03: Featured fashion brands. */
 export function FeaturedBrandsSection() {
   return (
     <BrandShowcaseSection
@@ -175,7 +169,7 @@ export function FeaturedBrandsSection() {
   );
 }
 
-/** 04 — Established fashion houses. */
+/** 04: Established fashion houses. */
 export function EstablishedHousesSection() {
   return (
     <BrandShowcaseSection
@@ -189,7 +183,7 @@ export function EstablishedHousesSection() {
   );
 }
 
-/** 05 — Emerging fashion brands. */
+/** 05: Emerging fashion brands. */
 export function EmergingBrandsSection() {
   return (
     <BrandShowcaseSection
@@ -202,7 +196,7 @@ export function EmergingBrandsSection() {
   );
 }
 
-/** 06 — Independent designer labels. */
+/** 06: Independent designer labels. */
 export function IndependentLabelsSection() {
   return (
     <BrandShowcaseSection
@@ -216,7 +210,7 @@ export function IndependentLabelsSection() {
   );
 }
 
-/** 07 — Brands by category. */
+/** 07: Brands by category. */
 export function BrandCategoriesSection() {
   return (
     <section
@@ -253,7 +247,7 @@ export function BrandCategoriesSection() {
   );
 }
 
-/** 08 — Brands by location. */
+/** 08: Brands by location. */
 export function BrandLocationsSection() {
   return (
     <section

@@ -1,105 +1,87 @@
-import { BadgeCheck, Menu, Search } from 'lucide-react';
+import { Menu, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { cn } from '@adorzia/ui';
 
 import { BrandLogo } from './BrandLogo';
+import { EcosystemUtilityBar } from './EcosystemUtilityBar';
+import { MainNavigation } from './MainNavigation';
 import { MobileMenu } from './MobileMenu';
-import { SiteSearchDialog } from './SiteSearchDialog';
-
-import { JOIN_LINKS, PRIMARY_NAV, isNavLinkActive } from './siteNavigation';
+import { JOIN_LINKS } from './siteNavigation';
 
 const ICON_BUTTON_CLASS = cn(
-  'inline-flex size-11 shrink-0 items-center justify-center',
-  'rounded-md text-foreground',
-  'transition-colors duration-200',
-  'hover:bg-muted',
-  'focus-visible:outline-none',
-  'focus-visible:ring-2 focus-visible:ring-ring',
-  'focus-visible:ring-offset-2',
-  'focus-visible:ring-offset-topbar',
-);
-
-const NAV_LINK_CLASS = cn(
-  'group relative inline-flex items-center',
-  'whitespace-nowrap px-0.5 py-3',
-  'text-[13px] font-medium tracking-[-0.01em]',
-  'transition-colors duration-200',
-  'focus-visible:outline-none',
-  'focus-visible:ring-2 focus-visible:ring-ring',
-  'focus-visible:rounded-sm',
-);
-
-const VERIFY_LINK_CLASS = cn(
-  'inline-flex items-center gap-1.5 whitespace-nowrap',
-  'rounded-sm px-0.5 py-2',
-  'text-[13px] font-medium text-muted-foreground',
-  'transition-colors duration-200',
-  'hover:text-foreground',
-  'focus-visible:outline-none',
-  'focus-visible:ring-2 focus-visible:ring-ring',
-  'focus-visible:rounded-sm',
+  'inline-flex size-10 shrink-0 items-center justify-center',
+  'rounded-full border border-[#e6dfd5] bg-[#faf8f4] text-brand-charcoal',
+  'transition-colors duration-200 motion-reduce:transition-none',
+  'hover:border-brand-burgundy hover:bg-brand-burgundy hover:text-brand-white',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white',
 );
 
 const PRIMARY_CTA_CLASS = cn(
-  'inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap',
-  'rounded-button bg-primary px-4',
-  'text-[13px] font-medium text-primary-foreground shadow-sm',
-  'transition-colors duration-150 hover:bg-primary-hover',
-  'focus-visible:outline-none',
-  'focus-visible:ring-2 focus-visible:ring-ring',
-  'focus-visible:ring-offset-2 focus-visible:ring-offset-topbar',
+  'inline-flex h-10 items-center justify-center whitespace-nowrap',
+  'rounded-full bg-brand-burgundy px-5',
+  'text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-white',
+  'shadow-[0_1px_2px_rgba(28,28,28,0.12)]',
+  'transition-colors duration-200 motion-reduce:transition-none',
+  'hover:bg-[#660019]',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white',
 );
 
 const SECONDARY_CTA_CLASS = cn(
-  'inline-flex h-9 items-center justify-center whitespace-nowrap',
-  'rounded-button border border-border bg-background px-4',
-  'text-[13px] font-medium text-foreground',
-  'transition-colors duration-150',
-  'hover:border-accent hover:text-primary',
-  'focus-visible:outline-none',
-  'focus-visible:ring-2 focus-visible:ring-ring',
-  'focus-visible:ring-offset-2 focus-visible:ring-offset-topbar',
+  'inline-flex h-10 items-center justify-center whitespace-nowrap',
+  'rounded-full border border-brand-burgundy bg-brand-white px-5',
+  'text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy',
+  'transition-colors duration-200 motion-reduce:transition-none',
+  'hover:bg-brand-burgundy hover:text-brand-white',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-white',
 );
 
-type ActiveOverlay = 'mobile' | 'search' | null;
+const SEARCH_FIELD_CLASS = cn(
+  'group flex w-full items-center gap-2.5',
+  'rounded-full border border-[#e6dfd5] bg-[#faf8f4] px-4 py-2.5',
+  'transition-colors duration-200 motion-reduce:transition-none',
+  'focus-within:border-[#c6a76d] focus-within:bg-brand-white focus-within:shadow-[0_0_0_3px_rgba(198,167,109,0.14)]',
+);
+
+const SEARCH_ICON_CLASS = cn(
+  'size-4 shrink-0 text-brand-burgundy/70',
+  'transition-colors duration-200 group-focus-within:text-brand-burgundy',
+  'motion-reduce:transition-none',
+);
+
+const SEARCH_INPUT_CLASS = cn(
+  'min-w-0 flex-1 bg-transparent text-[13px] leading-none text-brand-charcoal',
+  'placeholder:text-muted-foreground focus:outline-none',
+  '[&::-webkit-search-cancel-button]:hidden',
+);
 
 /**
- * Adorzia luxury floating website header.
+ * Three-tier Adorzia.com global header.
  *
- * Responsive, theme-aware and accessible.
- * Home · Designers · Brands · Collections · Collaborations · Spotlight · Editorial
+ * Tier 1: ecosystem utility bar (28px, desktop)
+ * Tier 2: primary header (72px) with brand identity, search and join actions
+ * Tier 3: centred main navigation (44px, desktop)
+ *
+ * The header sits in normal document flow at the top of every page so heroes
+ * begin naturally beneath it. Mobile and tablet viewports use a compact header
+ * with a search field beneath the brand row and a navigation drawer.
  */
 export function SiteHeader() {
   const [pathname, setPathname] = useState('/');
-  const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null);
-
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [searchShortcut, setSearchShortcut] = useState('Ctrl+K');
-
-  const mobileOpen = activeOverlay === 'mobile';
-  const searchOpen = activeOverlay === 'search';
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const openMobile = useCallback(() => {
-    setActiveOverlay('mobile');
-  }, []);
-
-  const openSearch = useCallback(() => {
-    setActiveOverlay('search');
+    setMobileOpen(true);
   }, []);
 
   const closeMobile = useCallback(() => {
-    setActiveOverlay((current) => (current === 'mobile' ? null : current));
-  }, []);
-
-  const closeSearch = useCallback(() => {
-    setActiveOverlay((current) => (current === 'search' ? null : current));
+    setMobileOpen(false);
   }, []);
 
   // Synchronize browser navigation.
   useEffect(() => {
     const syncPathname = () => {
       setPathname(window.location.pathname);
-      setActiveOverlay(null);
+      setMobileOpen(false);
     };
 
     syncPathname();
@@ -111,51 +93,23 @@ export function SiteHeader() {
     };
   }, []);
 
-  // Adaptive floating header behavior.
+  // Platform-aware global search shortcut focuses the visible search field.
   useEffect(() => {
-    let frameId: number | null = null;
-
-    const updateScrollState = () => {
-      setIsScrolled(window.scrollY > 48);
-      frameId = null;
-    };
-
-    const handleScroll = () => {
-      if (frameId !== null) return;
-
-      frameId = window.requestAnimationFrame(updateScrollState);
-    };
-
-    updateScrollState();
-
-    window.addEventListener('scroll', handleScroll, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-
-      if (frameId !== null) {
-        window.cancelAnimationFrame(frameId);
-      }
-    };
-  }, []);
-
-  // Platform-aware global search shortcut.
-  useEffect(() => {
-    const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
-
-    setSearchShortcut(isApple ? '⌘K' : 'Ctrl+K');
-
     const handleKeyDown = (event: KeyboardEvent) => {
       const isSearchShortcut =
         (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
 
       if (!isSearchShortcut || event.repeat) return;
 
-      event.preventDefault();
+      const visibleInput = Array.from(
+        document.querySelectorAll<HTMLInputElement>('[data-site-search-input]'),
+      ).find((input) => input.offsetParent !== null);
 
-      setActiveOverlay((current) => (current === 'search' ? null : 'search'));
+      if (!visibleInput) return;
+
+      event.preventDefault();
+      visibleInput.focus();
+      visibleInput.select();
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -171,7 +125,7 @@ export function SiteHeader() {
 
     const handleBreakpointChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
-        setActiveOverlay((current) => (current === 'mobile' ? null : current));
+        setMobileOpen(false);
       }
     };
 
@@ -184,129 +138,62 @@ export function SiteHeader() {
 
   return (
     <>
-      <header
-        className={cn(
-          'sticky top-0 z-40 w-full',
-          'pointer-events-none',
-          'h-[88px] xl:h-[108px]',
-          'px-3 sm:px-6 lg:px-8 2xl:px-12',
-        )}
-      >
+      <header className="w-full bg-brand-white">
         <div
-          className={cn(
-            'pointer-events-auto',
-            'mx-auto w-full max-w-[90rem]',
-            'relative isolate',
-            'rounded-lg border border-border',
-            'bg-topbar text-foreground',
-            'transition-[transform,box-shadow]',
-            'duration-200 ease-out',
-            'motion-reduce:transition-none',
-            isScrolled ? 'translate-y-2 shadow-lg' : 'translate-y-4 shadow-sm',
-          )}
-        >
-          {/* Desktop header */}
-          <div
-            className={cn(
-              'hidden xl:flex',
-              'h-[76px] items-center justify-between',
-              'gap-4 px-6 2xl:gap-6 2xl:px-8',
-            )}
-          >
-            {/* Brand identity */}
-            <div className="shrink-0">
-              <BrandLogo />
+          aria-hidden="true"
+          className="h-[3px] w-full bg-[linear-gradient(90deg,#800020_0%,#800020_28%,#c6a76d_50%,#800020_72%,#800020_100%)] xl:hidden"
+        />
+
+        {/* Tier 1: ecosystem utility bar */}
+        <EcosystemUtilityBar />
+
+        {/* Tier 2: desktop primary header */}
+        <div className="hidden border-b border-[#e6dfd5] bg-brand-white xl:block">
+          <div className="mx-auto grid h-[72px] w-full max-w-[90rem] grid-cols-[minmax(0,1fr)_minmax(0,28rem)_minmax(0,1fr)] items-center gap-6 px-6 2xl:px-8">
+            <div className="flex items-center gap-4 justify-self-start">
+              <BrandLogo className="justify-self-start" />
+              <span
+                aria-hidden="true"
+                className="hidden h-7 w-px bg-[#e6dfd5] 2xl:block"
+              />
+              <span className="hidden text-[9px] font-semibold uppercase leading-4 tracking-[0.24em] text-[#8b7562] 2xl:block">
+                Fashion
+                <br />
+                Discovery
+              </span>
             </div>
 
-            {/* Primary navigation */}
-            <nav
-              aria-label="Primary navigation"
-              className={cn(
-                'flex min-w-0 flex-1',
-                'items-center justify-center',
-                'gap-3.5 2xl:gap-6',
-              )}
+            <form
+              role="search"
+              action="/search"
+              method="get"
+              className="mx-auto w-full max-w-[16rem] transition-[max-width] duration-300 ease-out focus-within:max-w-[28rem] motion-reduce:transition-none"
             >
-              {PRIMARY_NAV.map((link) => {
-                const active = isNavLinkActive(link.href, pathname);
-
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    aria-current={
-                      active
-                        ? pathname === link.href
-                          ? 'page'
-                          : 'location'
-                        : undefined
-                    }
-                    className={cn(
-                      NAV_LINK_CLASS,
-                      active
-                        ? 'text-foreground'
-                        : 'text-muted-foreground hover:text-foreground',
-                    )}
-                  >
-                    {link.label}
-
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'absolute inset-x-0 bottom-1',
-                        'h-px origin-center bg-[#800020]',
-                        'transition-transform duration-200',
-                        'motion-reduce:transition-none',
-                        active
-                          ? 'scale-x-100'
-                          : 'scale-x-0 group-hover:scale-x-100',
-                      )}
-                    />
-                  </a>
-                );
-              })}
-            </nav>
-
-            {/* Search, verification and community actions */}
-            <div
-              className={cn('flex shrink-0 items-center', 'gap-2 2xl:gap-3')}
-            >
-              <button
-                type="button"
-                onClick={openSearch}
-                aria-label={`Global search (${searchShortcut})`}
-                aria-haspopup="dialog"
-                aria-expanded={searchOpen}
-                aria-keyshortcuts="Control+K Meta+K"
-                title={`Search Adorzia (${searchShortcut})`}
-                className={ICON_BUTTON_CLASS}
-              >
+              <div className={SEARCH_FIELD_CLASS}>
                 <Search
                   aria-hidden="true"
                   strokeWidth={1.65}
-                  className="size-[19px]"
+                  className={SEARCH_ICON_CLASS}
                 />
-              </button>
-
-              <span aria-hidden="true" className="mx-0.5 h-6 w-px bg-border" />
-
-              <a href="/verify" className={VERIFY_LINK_CLASS}>
-                <BadgeCheck
-                  aria-hidden="true"
-                  strokeWidth={1.75}
-                  className="size-[15px] shrink-0"
+                <input
+                  type="search"
+                  name="q"
+                  data-site-search-input
+                  aria-label="Search Adorzia"
+                  aria-keyshortcuts="Control+K Meta+K"
+                  placeholder="Discover fashion..."
+                  className={SEARCH_INPUT_CLASS}
                 />
-                Verify a Design
-              </a>
+              </div>
+            </form>
 
-              <span aria-hidden="true" className="mx-0.5 h-6 w-px bg-border" />
-
+            <div className="flex items-center justify-end gap-2.5 justify-self-end">
               {JOIN_LINKS.map((link, index) => (
                 <a
                   key={link.href}
                   href={link.href}
                   className={
-                    index === 0 ? PRIMARY_CTA_CLASS : SECONDARY_CTA_CLASS
+                    index === 0 ? SECONDARY_CTA_CLASS : PRIMARY_CTA_CLASS
                   }
                 >
                   {link.label}
@@ -314,56 +201,62 @@ export function SiteHeader() {
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Mobile and tablet header */}
-          <div
-            className={cn(
-              'grid h-14 w-full',
-              'grid-cols-[44px_minmax(0,1fr)_44px]',
-              'items-center gap-2 px-2',
-              'sm:h-16 sm:px-4',
-              'xl:hidden',
-            )}
-          >
-            <button
-              type="button"
-              onClick={openMobile}
-              aria-label="Open navigation menu"
-              aria-expanded={mobileOpen}
-              aria-controls="site-mobile-menu"
-              className={cn(ICON_BUTTON_CLASS, 'justify-self-start')}
+        {/* Tier 3: desktop main navigation */}
+        <div className="hidden border-b border-[#e6dfd5] bg-brand-white shadow-[0_1px_0_0_rgba(198,167,109,0.22)] xl:block">
+          <MainNavigation pathname={pathname} />
+        </div>
+
+        {/* Mobile and tablet primary header */}
+        <div className="border-b border-[#e6dfd5] bg-brand-white xl:hidden">
+          <div className="mx-auto w-full max-w-[90rem] px-4 pb-4 sm:px-6">
+            <div className="flex h-[72px] items-center justify-between gap-3">
+              <BrandLogo className="min-w-0" />
+
+              <button
+                type="button"
+                onClick={openMobile}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
+                aria-controls="site-mobile-menu"
+                className={cn(ICON_BUTTON_CLASS, '-mr-2')}
+              >
+                <Menu
+                  aria-hidden="true"
+                  strokeWidth={1.65}
+                  className="size-[22px]"
+                />
+              </button>
+            </div>
+
+            <form
+              role="search"
+              action="/search"
+              method="get"
+              className="w-full"
             >
-              <Menu
-                aria-hidden="true"
-                strokeWidth={1.65}
-                className="size-[22px]"
-              />
-            </button>
-
-            <BrandLogo className="min-w-0 justify-self-center" />
-
-            <button
-              type="button"
-              onClick={openSearch}
-              aria-label="Global search"
-              aria-haspopup="dialog"
-              aria-expanded={searchOpen}
-              aria-keyshortcuts="Control+K Meta+K"
-              className={cn(ICON_BUTTON_CLASS, 'justify-self-end')}
-            >
-              <Search
-                aria-hidden="true"
-                strokeWidth={1.65}
-                className="size-[21px]"
-              />
-            </button>
+              <div className={SEARCH_FIELD_CLASS}>
+                <Search
+                  aria-hidden="true"
+                  strokeWidth={1.65}
+                  className={SEARCH_ICON_CLASS}
+                />
+                <input
+                  type="search"
+                  name="q"
+                  data-site-search-input
+                  aria-label="Search Adorzia"
+                  placeholder="Discover fashion..."
+                  className={cn(SEARCH_INPUT_CLASS, 'text-sm')}
+                />
+              </div>
+            </form>
           </div>
         </div>
       </header>
 
       <MobileMenu open={mobileOpen} onClose={closeMobile} pathname={pathname} />
-
-      <SiteSearchDialog open={searchOpen} onClose={closeSearch} />
     </>
   );
 }

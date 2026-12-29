@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import {
   ARCHIVE_COLLECTIONS,
@@ -11,7 +11,7 @@ import {
   SectionLink,
 } from '../../landing/components/SectionHeading';
 
-/** 13 — Independent designer collections. */
+/** 13: Independent designer collections. */
 export function IndependentDesignerCollectionsSection() {
   return (
     <section
@@ -23,7 +23,7 @@ export function IndependentDesignerCollectionsSection() {
           headingId="independent-designer-collections-heading"
           kicker="Studios of Their Own"
           title="Independent Designer Collections"
-          description="Collections from independent designers building their own houses — smaller in scale, uncompromising in craft and close to a singular creative vision."
+          description="Collections from independent designers building their own houses: smaller in scale, uncompromising in craft and close to a singular creative vision."
           tone="dark"
           action={
             <SectionLink href="/designers" tone="dark">
@@ -59,10 +59,6 @@ export function IndependentDesignerCollectionsSection() {
                   {collection.season}
                 </span>
               </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 shrink-0 text-white/55 transition group-hover:text-[#c6a76d]"
-              />
             </a>
           ))}
         </div>
@@ -71,7 +67,7 @@ export function IndependentDesignerCollectionsSection() {
   );
 }
 
-/** 14 — Brand × designer collaborative collections. */
+/** 14: Brand × designer collaborative collections. */
 export function CollaborativeCollectionsSection() {
   return (
     <section
@@ -83,7 +79,7 @@ export function CollaborativeCollectionsSection() {
           headingId="collaborative-collections-heading"
           kicker="Made Together"
           title="Brand × Designer Collaborative Collections"
-          description="See what happens when a brand and a designer build a collection with a shared point of view — from limited capsules to full seasonal partnerships."
+          description="See what happens when a brand and a designer build a collection with a shared point of view, from limited capsules to full seasonal partnerships."
           action={
             <SectionLink href="/collaborations">
               Explore Collaborations
@@ -105,10 +101,6 @@ export function CollaborativeCollectionsSection() {
                   <span className="text-[.62rem] uppercase tracking-[.18em] text-[#e2c992]">
                     {collection.year} · Brand × Designer
                   </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 text-white/60 transition group-hover:text-[#e2c992]"
-                  />
                 </span>
                 <span className="mt-4 block font-display text-3xl leading-tight">
                   {collection.name}
@@ -132,10 +124,6 @@ export function CollaborativeCollectionsSection() {
                 </span>
                 <span className="mt-5 inline-flex items-center gap-1 text-[.66rem] font-semibold uppercase tracking-[.14em] text-[#e2c992]">
                   View collection
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-3.5 transition group-hover:translate-x-0.5"
-                  />
                 </span>
               </span>
             </a>
@@ -146,7 +134,7 @@ export function CollaborativeCollectionsSection() {
   );
 }
 
-/** 15 — Collection archive. */
+/** 15: Collection archive. */
 export function CollectionArchiveSection() {
   return (
     <section
@@ -157,7 +145,7 @@ export function CollectionArchiveSection() {
         headingId="collection-archive-heading"
         kicker="From the Archive"
         title="Collection Archive"
-        description="Past chapters and atelier studies kept in the public record — early work, retired collections and debut studies that shaped what came after."
+        description="Past chapters and atelier studies kept in the public record: early work, retired collections and debut studies that shaped what came after."
         action={
           <SectionLink href="#all-collections">
             Browse All Collections
@@ -183,10 +171,6 @@ export function CollectionArchiveSection() {
             <span className="min-w-0 flex-1">
               <span className="flex items-start justify-between gap-3">
                 <span className="font-display text-2xl">{collection.name}</span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="mt-1.5 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                />
               </span>
               <span className="mt-1 block text-sm text-stone-500">
                 {formatCollectionHouse(collection)} · {collection.season}

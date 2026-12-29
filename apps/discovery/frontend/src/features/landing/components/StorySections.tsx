@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 
 import {
   DESIGNER_STORIES,
@@ -7,7 +7,7 @@ import {
 } from '../../../data/landing';
 import { SectionHeading, SectionLink } from './SectionHeading';
 
-/** 09 — Designer stories & interviews. */
+/** 09: Designer stories & interviews. */
 export function DesignerStoriesSection() {
   return (
     <section
@@ -39,10 +39,7 @@ export function DesignerStoriesSection() {
             <p className="mt-2 text-sm leading-6 text-stone-500">
               {story.description}
             </p>
-            <span className="section-link mt-4">
-              Read the story
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </span>
+            <span className="section-link mt-4">Read the story</span>
           </a>
         ))}
       </div>
@@ -50,7 +47,7 @@ export function DesignerStoriesSection() {
   );
 }
 
-/** 13 — Fashion films & behind the scenes. */
+/** 13: Fashion films & behind the scenes. */
 export function FashionFilmsSection() {
   return (
     <section
@@ -102,7 +99,7 @@ export function FashionFilmsSection() {
   );
 }
 
-/** 14 — Editorial & fashion news. */
+/** 14: Editorial & fashion news. */
 export function EditorialSection() {
   return (
     <section className="section-space" aria-labelledby="editorial-heading">
@@ -135,10 +132,7 @@ export function EditorialSection() {
             <p className="mt-3 text-sm leading-6 text-stone-500">
               {article.description}
             </p>
-            <span className="section-link mt-4">
-              Read article
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </span>
+            <span className="section-link mt-4">Read article</span>
           </a>
         ))}
       </div>

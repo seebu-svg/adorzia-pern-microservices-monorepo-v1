@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { useCallback } from 'react';
 import {
   Badge,
@@ -72,7 +71,6 @@ export function useAdminInspectorDrawer() {
                 className={buttonVariants({ variant: 'primary', size: 'sm' })}
               >
                 {record.footerLabel ?? 'Open module'}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             ) : null}
           </div>

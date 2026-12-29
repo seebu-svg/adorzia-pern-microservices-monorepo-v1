@@ -1,30 +1,27 @@
 import { getCreationProfile } from '../data/creationProfiles';
 import {
+  CreationCollectionInfoSection,
   CreationNotFound,
-  ExploreCollectionSection,
+  CreationProductLinkSection,
   RelatedCreationsSection,
-  ShareCreationSection,
 } from '../features/collections/components/profile/CreationProfileConnectSections';
 import {
   CreationCraftSection,
   CreationCreditsSection,
   CreationSpecsSection,
-  CreationStorySection,
 } from '../features/collections/components/profile/CreationProfileDetailSections';
 import {
   CreationBrandSection,
   CreationDesignerSection,
+  CreationGallerySection,
   CreationHero,
-  CreationIdentitySection,
+  CreationNameSection,
 } from '../features/collections/components/profile/CreationProfileHeroSections';
-import {
-  CreationBehindSection,
-  CreationPassportSection,
-} from '../features/collections/components/profile/CreationProfilePassportSections';
+import { CreationPassportSection } from '../features/collections/components/profile/CreationProfilePassportSections';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
 
-/** Public Individual Fashion Creation page — /collections/:collectionSlug/:creationSlug. */
+/** Public Individual Fashion Creation page: /collections/:collectionSlug/:creationSlug. */
 export function CreationProfilePage({
   collectionSlug,
   creationSlug,
@@ -35,13 +32,13 @@ export function CreationProfilePage({
   const profile = getCreationProfile(collectionSlug, creationSlug);
 
   useDocumentTitle(
-    profile ? `${profile.name} — Adorzia` : 'Creation not found — Adorzia',
+    profile ? `${profile.name} · Adorzia` : 'Creation not found · Adorzia',
   );
 
   if (!profile) {
     return (
       <AppShell>
-        <div className="-mt-5">
+        <div>
           <CreationNotFound
             collectionSlug={collectionSlug}
             creationSlug={creationSlug}
@@ -53,20 +50,19 @@ export function CreationProfilePage({
 
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <CreationHero profile={profile} />
-        <CreationIdentitySection profile={profile} />
+        <CreationGallerySection profile={profile} />
+        <CreationNameSection profile={profile} />
+        <CreationCollectionInfoSection profile={profile} />
         <CreationBrandSection profile={profile} />
         <CreationDesignerSection profile={profile} />
         <CreationCreditsSection profile={profile} />
-        <CreationStorySection profile={profile} />
         <CreationSpecsSection profile={profile} />
         <CreationCraftSection profile={profile} />
         <CreationPassportSection profile={profile} />
-        <CreationBehindSection profile={profile} />
         <RelatedCreationsSection creations={profile.related} />
-        <ExploreCollectionSection profile={profile} />
-        <ShareCreationSection profile={profile} />
+        <CreationProductLinkSection profile={profile} />
       </div>
     </AppShell>
   );

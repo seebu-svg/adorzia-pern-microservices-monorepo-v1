@@ -13,9 +13,9 @@ export interface AppTopBarProps {
   identity: AppIdentity;
   sidebarOpen: boolean;
   onToggleSidebar: () => void;
-  /** Center slot — search, command trigger, or contextual controls. */
+  /** Center slot: search, command trigger, or contextual controls. */
   center?: ReactNode;
-  /** Right-aligned actions — menus, notifications, account. */
+  /** Right-aligned actions: menus, notifications, account. */
   actions?: ReactNode;
 }
 

@@ -26,11 +26,11 @@ import {
 } from '../features/landing/components/EcosystemSections';
 import { HeroCarousel } from '../features/landing/components/HeroCarousel';
 
-/** Adorzia.com homepage — 17 editorial sections between header and footer. */
+/** Adorzia.com homepage: 17 editorial sections between header and footer. */
 export function LandingPage() {
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <HeroCarousel />
         <FeaturedDesignersSection />
         <CollectionsSection />

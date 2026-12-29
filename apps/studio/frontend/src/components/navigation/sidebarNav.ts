@@ -27,7 +27,7 @@ export const STUDIO_IDENTITY: AppIdentity = {
   homePath: '/dashboard',
 };
 
-/** Studio sidebar hierarchy — designer-centric workspace navigation. */
+/** Studio sidebar hierarchy: designer-centric workspace navigation. */
 export const STUDIO_NAVIGATION: AppNavigation = {
   defaultPath: '/dashboard',
   sections: [

@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import {
-  ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Clock,
-  ExternalLink,
   Globe,
   Mail,
   MapPin,
@@ -20,7 +17,7 @@ import {
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 12 — Open collaboration opportunities. */
+/** 12: Open collaboration opportunities. */
 export function OpenOpportunitiesSection({
   profile,
 }: {
@@ -52,10 +49,6 @@ export function OpenOpportunitiesSection({
               <span className="rounded-full bg-[#f4ece2] px-3 py-1 text-[.6rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                 {opportunity.type}
               </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-              />
             </div>
             <h3 className="mt-4 font-display text-2xl leading-snug">
               {opportunity.title}
@@ -86,10 +79,6 @@ export function OpenOpportunitiesSection({
             </dl>
             <span className="mt-5 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
               View opportunity
-              <ArrowRight
-                aria-hidden="true"
-                className="size-3.5 transition group-hover:translate-x-0.5"
-              />
             </span>
           </a>
         ))}
@@ -98,7 +87,7 @@ export function OpenOpportunitiesSection({
   );
 }
 
-/** 13 — Editorial features and interviews. */
+/** 13: Editorial features and interviews. */
 export function EditorialFeaturesSection({
   profile,
 }: {
@@ -141,10 +130,6 @@ export function EditorialFeaturesSection({
               </p>
               <span className="mt-5 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                 Read feature
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-3.5 transition group-hover:translate-x-0.5"
-                />
               </span>
             </a>
           ))}
@@ -154,7 +139,7 @@ export function EditorialFeaturesSection({
   );
 }
 
-/** 14 — Fashion films and behind the scenes. */
+/** 14: Fashion films and behind the scenes. */
 export function BrandFilmsSection({ profile }: { profile: BrandProfile }) {
   return (
     <section className="section-space" aria-labelledby="brand-films-heading">
@@ -202,7 +187,6 @@ export function BrandFilmsSection({ profile }: { profile: BrandProfile }) {
               </p>
               <a href="/fashion-films" className="section-link mt-5">
                 Watch on Adorzia
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </div>
           </article>
@@ -212,7 +196,7 @@ export function BrandFilmsSection({ profile }: { profile: BrandProfile }) {
   );
 }
 
-/** 15 — Social media and contact information. */
+/** 15: Social media and contact information. */
 export function BrandContactSection({ profile }: { profile: BrandProfile }) {
   const phoneHref = `tel:${profile.contact.phone.replace(/[^+\d]/g, '')}`;
 
@@ -341,10 +325,6 @@ export function BrandContactSection({ profile }: { profile: BrandProfile }) {
                         {social.handle}
                       </span>
                     </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                    />
                   </a>
                 </li>
               ))}
@@ -356,7 +336,7 @@ export function BrandContactSection({ profile }: { profile: BrandProfile }) {
   );
 }
 
-/** 16 — Follow brand and visit official website. */
+/** 16: Follow brand and visit official website. */
 export function FollowBrandSection({ profile }: { profile: BrandProfile }) {
   const [following, setFollowing] = useState(false);
 
@@ -412,7 +392,6 @@ export function FollowBrandSection({ profile }: { profile: BrandProfile }) {
             }`}
           >
             {following ? 'Following' : 'Follow Brand'}
-            <ArrowRight aria-hidden="true" className="size-4" />
           </button>
           <p className="mt-4 text-xs leading-5 text-stone-500">
             Follow updates are saved to your Adorzia account once signed in.
@@ -438,8 +417,8 @@ export function FollowBrandSection({ profile }: { profile: BrandProfile }) {
             {profile.website.replace(/^https?:\/\//, '')}
           </p>
           <p className="mt-3 text-sm leading-7 text-stone-600">
-            Explore the full {profile.name} world — lookbooks, appointments and
-            the house journal — on the official website.
+            Explore the full {profile.name} world, from lookbooks and
+            appointments to the house journal, on the official website.
           </p>
 
           <div className="mt-auto flex flex-wrap gap-3 pt-6">
@@ -450,7 +429,6 @@ export function FollowBrandSection({ profile }: { profile: BrandProfile }) {
               className="cta-primary"
             >
               Visit Official Website
-              <ExternalLink aria-hidden="true" className="size-4" />
             </a>
             <a href="/brands" className="cta-secondary">
               Explore All Brands
@@ -462,7 +440,7 @@ export function FollowBrandSection({ profile }: { profile: BrandProfile }) {
   );
 }
 
-/** 17 — Similar fashion brands. */
+/** 17: Similar fashion brands. */
 export function SimilarBrandsSection({
   brands,
 }: {
@@ -513,10 +491,6 @@ export function SimilarBrandsSection({
                       />
                     ) : null}
                   </h3>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                  />
                 </div>
                 <p className="mt-1 text-sm text-stone-500">
                   {brand.city}, {brand.country}
@@ -556,7 +530,6 @@ export function BrandNotFound({ slug }: { slug: string }) {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="/brands" className="cta-primary">
             Explore All Brands
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
           <a href="/" className="cta-secondary">
             Back to Home

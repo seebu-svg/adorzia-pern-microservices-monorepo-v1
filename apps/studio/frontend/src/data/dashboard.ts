@@ -1,8 +1,4 @@
-import type {
-  DashboardSpan,
-  DashboardTone,
-  DashboardTrend,
-} from '@adorzia/ui';
+import type { DashboardSpan, DashboardTone, DashboardTrend } from '@adorzia/ui';
 
 import { DESIGNER } from '../components/navigation/data';
 import {
@@ -23,7 +19,7 @@ export const STUDIO_WELCOME = {
   summary:
     'Three StyleBoxes are in motion and the Atelier Noir SS27 review closes on 05 Jan. Keep runway edits moving before the brand sign-off on 09 Jan.',
   focusLabel: "Today's focus",
-  focus: 'Resolve 3 review notes on Atelier Noir — SS27',
+  focus: 'Resolve 3 review notes on Atelier Noir · SS27',
   quickLinks: [
     {
       id: 'styleboxes',
@@ -188,7 +184,7 @@ export const STUDIO_WORK_ITEMS: readonly StudioWorkItem[] = [
   {
     id: 'work-velvet-noir',
     kind: 'design',
-    title: 'Velvet Noir — Look 04',
+    title: 'Velvet Noir · Look 04',
     subtitle: 'Evening gown · Hem refinement',
     progress: 85,
     progressLabel: 'Sketch & drape complete',
@@ -197,7 +193,7 @@ export const STUDIO_WORK_ITEMS: readonly StudioWorkItem[] = [
     href: '/me/portfolio',
     drawer: {
       ...STUDIO_PORTFOLIO[0]!,
-      title: 'Velvet Noir — Look 04',
+      title: 'Velvet Noir · Look 04',
       subtitle: 'Evening gown · Sketch',
       meta: [
         { label: 'Collection', value: 'Velvet Noir' },
@@ -320,10 +316,7 @@ export const STUDIO_DEADLINES: readonly StudioDeadline[] = [
   },
 ];
 
-export type StudioOpportunityType =
-  | 'open-call'
-  | 'collaboration'
-  | 'editorial';
+export type StudioOpportunityType = 'open-call' | 'collaboration' | 'editorial';
 
 export const STUDIO_OPPORTUNITY_TYPE_LABELS: Record<
   StudioOpportunityType,

@@ -130,7 +130,7 @@ export interface PortfolioBasicsSectionProps {
   onMaterialsTextChange: (value: string) => void;
 }
 
-/** Step 1 — project identity, category, season and story. */
+/** Step 1: project identity, category, season and story. */
 export function PortfolioBasicsSection({
   draft,
   tagsText,
@@ -344,7 +344,7 @@ export interface PortfolioMediaSectionProps {
   onRemoveMedia: (id: string) => void;
 }
 
-/** Step 2 — media library with cover selection, captions and drag-and-drop upload. */
+/** Step 2: media library with cover selection, captions and drag-and-drop upload. */
 export function PortfolioMediaSection({
   draft,
   errors,
@@ -517,7 +517,7 @@ export interface PortfolioProcessSectionProps {
   onMoveStage: (from: number, to: number) => void;
 }
 
-/** Step 3 — creative process statement and ordered production stages. */
+/** Step 3: creative process statement and ordered production stages. */
 export function PortfolioProcessSection({
   draft,
   errors,
@@ -726,7 +726,7 @@ export interface PortfolioPublishingSectionProps {
   onChange: (patch: Partial<PortfolioDraft>) => void;
 }
 
-/** Step 4 — visibility and featured placement controls. */
+/** Step 4: visibility and featured placement controls. */
 export function PortfolioPublishingSection({
   draft,
   onChange,

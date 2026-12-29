@@ -3,8 +3,8 @@ import {
   Gem,
   Layers,
   Scissors,
-  Sparkles,
   Waves,
+  Ruler,
   type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -23,7 +23,7 @@ export const PORTFOLIO_CATEGORY_ICONS: Record<PortfolioCategoryId, LucideIcon> =
     bridal: Gem,
     tailoring: Scissors,
     resort: Waves,
-    couture: Sparkles,
+    couture: Ruler,
     accessories: Layers,
   };
 

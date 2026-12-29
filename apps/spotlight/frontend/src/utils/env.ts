@@ -2,8 +2,8 @@ import { LOCAL_DEV_APP_URLS, resolvePublicAppUrls } from '@adorzia/types';
 import { z } from 'zod';
 
 /**
- * Public (browser-exposed) configuration. Only `VITE_*` values belong here —
- * never place backend secrets in frontend environment files.
+ * Public (browser-exposed) configuration. Only `VITE_*` values belong here.
+ * Never place backend secrets in frontend environment files.
  */
 export const envSchema = z.object({
   VITE_API_URL: z
@@ -24,7 +24,9 @@ export const envSchema = z.object({
 export type FrontendEnv = z.infer<typeof envSchema>;
 
 /** Validate a raw environment source; throws with a readable summary on failure. */
-export function parseFrontendEnv(source: Record<string, string | undefined>): FrontendEnv {
+export function parseFrontendEnv(
+  source: Record<string, string | undefined>,
+): FrontendEnv {
   const result = envSchema.safeParse(source);
   if (!result.success) {
     const summary = result.error.issues

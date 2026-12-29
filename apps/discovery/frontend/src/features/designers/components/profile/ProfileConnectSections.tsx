@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import type { DesignerProfile } from '../../../../data/designerProfiles';
 import type { DirectoryDesigner } from '../../../../data/designers';
@@ -21,12 +21,8 @@ const COLLABORATION_TYPES = [
   'Fashion Internships',
 ] as const;
 
-/** 16 — Social media and professional links. */
-export function SocialLinksSection({
-  profile,
-}: {
-  profile: DesignerProfile;
-}) {
+/** 16: Social media and professional links. */
+export function SocialLinksSection({ profile }: { profile: DesignerProfile }) {
   return (
     <section
       className="section-space"
@@ -57,10 +53,6 @@ export function SocialLinksSection({
                   {social.handle}
                 </span>
               </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-              />
             </a>
           </li>
         ))}
@@ -69,7 +61,7 @@ export function SocialLinksSection({
   );
 }
 
-/** 17 — Follow designer and request collaboration. */
+/** 17: Follow designer and request collaboration. */
 export function FollowCollaborationSection({
   profile,
 }: {
@@ -215,7 +207,6 @@ export function FollowCollaborationSection({
             </div>
             <button type="submit" className="cta-primary mt-6 w-full sm:w-auto">
               Send Collaboration Request
-              <ArrowRight aria-hidden="true" className="size-4" />
             </button>
             <p
               role="status"
@@ -229,7 +220,7 @@ export function FollowCollaborationSection({
   );
 }
 
-/** 18 — Similar designers. */
+/** 18: Similar designers. */
 export function SimilarDesignersSection({
   designers,
 }: {
@@ -272,10 +263,6 @@ export function SimilarDesignersSection({
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-display text-2xl">{designer.name}</h3>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                  />
                 </div>
                 <p className="mt-1 text-sm text-stone-500">
                   {designer.specialisation} · {designer.city},{' '}
@@ -315,7 +302,6 @@ export function DesignerNotFound({ username }: { username: string }) {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="/designers" className="cta-primary">
             Explore All Designers
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
           <a href="/" className="cta-secondary">
             Back to Home

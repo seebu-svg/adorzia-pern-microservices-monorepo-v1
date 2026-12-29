@@ -481,7 +481,7 @@ export const BRAND_COLLECTIONS: readonly BrandCollection[] = [
     season: 'Couture 2026',
     category: 'Couture & Bridal',
     description:
-      'A study in light and movement — nine hand-finished silhouettes in silk and crinoline.',
+      'A study in light and movement: nine hand-finished silhouettes in silk and crinoline.',
     lookCount: 12,
     tone: 'from-[#7a6a72] via-[#c8aeb1] to-[#efe3d9]',
   },
@@ -609,7 +609,7 @@ export const BRAND_COLLABORATIONS: readonly BrandCollaboration[] = [
     designerSlug: 'elias-laurent',
     year: '2026',
     description:
-      'Experimental tailoring for the next generation — proportion studies developed in Copenhagen.',
+      'Experimental tailoring for the next generation: proportion studies developed in Copenhagen.',
     tone: 'from-[#4b4548] via-[#8b7d74] to-[#d8cbbd]',
   },
 ];

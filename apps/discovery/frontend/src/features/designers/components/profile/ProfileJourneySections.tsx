@@ -1,12 +1,10 @@
-import { ArrowRight } from 'lucide-react';
-
 import type { DesignerProfile } from '../../../../data/designerProfiles';
 import {
   SectionHeading,
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 10 — Creative career timeline. */
+/** 10: Creative career timeline. */
 export function CareerTimelineSection({
   profile,
 }: {
@@ -48,7 +46,7 @@ export function CareerTimelineSection({
   );
 }
 
-/** 11 — Education and professional experience. */
+/** 11: Education and professional experience. */
 export function EducationExperienceSection({
   profile,
 }: {
@@ -111,7 +109,7 @@ export function EducationExperienceSection({
   );
 }
 
-/** 12 — Awards and achievements. */
+/** 12: Awards and achievements. */
 export function AwardsSection({ profile }: { profile: DesignerProfile }) {
   return (
     <section className="section-space" aria-labelledby="profile-awards-heading">
@@ -132,9 +130,7 @@ export function AwardsSection({ profile }: { profile: DesignerProfile }) {
               {award.year}
             </span>
             <span>
-              <span className="block font-display text-2xl">
-                {award.title}
-              </span>
+              <span className="block font-display text-2xl">{award.title}</span>
               <span className="mt-1 block text-sm text-stone-500">
                 {award.organisation}
               </span>
@@ -146,7 +142,7 @@ export function AwardsSection({ profile }: { profile: DesignerProfile }) {
   );
 }
 
-/** 13 — Styleathon recognition. */
+/** 13: Styleathon recognition. */
 export function StyleathonRecognitionSection({
   profile,
 }: {
@@ -194,7 +190,7 @@ export function StyleathonRecognitionSection({
   );
 }
 
-/** 14 — Designer stories and interviews. */
+/** 14: Designer stories and interviews. */
 export function DesignerStoriesSection({
   profile,
 }: {
@@ -211,7 +207,9 @@ export function DesignerStoriesSection({
           kicker="In Their Words"
           title="Designer Stories & Interviews"
           description={`Interviews and features telling the story behind ${profile.name}'s work.`}
-          action={<SectionLink href="/editorial">Explore Editorial</SectionLink>}
+          action={
+            <SectionLink href="/editorial">Explore Editorial</SectionLink>
+          }
         />
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -232,10 +230,6 @@ export function DesignerStoriesSection({
               </span>
               <span className="mt-4 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                 Read story
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-3.5 transition group-hover:translate-x-0.5"
-                />
               </span>
             </a>
           ))}
@@ -245,7 +239,7 @@ export function DesignerStoriesSection({
   );
 }
 
-/** 15 — Fashion films. */
+/** 15: Fashion films. */
 export function FashionFilmsSection({ profile }: { profile: DesignerProfile }) {
   return (
     <section className="section-space" aria-labelledby="profile-films-heading">

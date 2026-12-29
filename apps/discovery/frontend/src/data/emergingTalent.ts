@@ -310,7 +310,7 @@ export const DEBUT_COLLECTIONS: readonly DebutCollection[] = [
     slug: 'root-and-thread',
     season: 'Student Debut 2026',
     description:
-      'Six looks dyed with local roots and woven on hand looms — a first collection about belonging and touch.',
+      'Six looks dyed with local roots and woven on hand looms: a first collection about belonging and touch.',
     lookCount: 6,
     tone: 'from-[#8a6a55] via-[#c7a98d] to-[#efe0cd]',
     designer: 'Imani Osei',
@@ -343,7 +343,7 @@ export const DEBUT_COLLECTIONS: readonly DebutCollection[] = [
     slug: 'meridian',
     season: 'Graduate Collection 2025',
     description:
-      'Natural-fibre uniforms in undyed tones — a graduate line-up focused on fit, wear and repair.',
+      'Natural-fibre uniforms in undyed tones: a graduate line-up focused on fit, wear and repair.',
     lookCount: 8,
     tone: 'from-[#5c4b3f] via-[#9d8470] to-[#e4d5c0]',
     designer: 'Mateo Silva',
@@ -424,7 +424,7 @@ export const DESIGN_CONCEPTS: readonly DesignConcept[] = [
     medium: 'Pencil & fabric swatch',
     stage: 'Final line-up',
     description:
-      'The closing coat of a graduate collection — a single natural-fibre shell with hidden reinforcements.',
+      'The closing coat of a graduate collection: a single natural-fibre shell with hidden reinforcements.',
     designer: 'Mateo Silva',
     designerSlug: 'mateo-silva',
   },

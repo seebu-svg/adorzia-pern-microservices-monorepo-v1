@@ -15,21 +15,20 @@ const html = renderToStaticMarkup(
 );
 
 const SECTION_IDS = [
-  'collection-profile-hero-heading',
-  'collection-identity-heading',
-  'collection-brand-designer-heading',
+  'collection-campaign-heading',
+  'collection-name-heading',
+  'collection-season-heading',
+  'collection-brand-identity-heading',
+  'collection-lead-designer-heading',
   'collection-story-heading',
   'collection-inspiration-heading',
   'collection-lookbook-heading',
   'collection-creations-heading',
-  'collection-materials-heading',
-  'collection-credits-heading',
-  'collection-passports-heading',
+  'collection-contributors-heading',
   'collection-behind-scenes-heading',
   'collection-film-heading',
-  'collection-editorial-heading',
   'collection-related-heading',
-  'collection-share-heading',
+  'collection-website-heading',
 ];
 
 function escapeHtml(value: string) {
@@ -94,6 +93,13 @@ describe('Public Collection Detail page', () => {
     expect(profile.credits).toHaveLength(4);
     expect(profile.contributors).toHaveLength(4);
     expect(profile.behindScenes).toHaveLength(3);
+    expect(profile.campaign.shots).toHaveLength(4);
+    expect(profile.campaign.shots[0]?.format).toBe('Portrait');
+    expect(profile.campaign.photographer).toBeTruthy();
+    expect(profile.campaign.stylist).toBeTruthy();
+    expect(profile.campaign.location).toBeTruthy();
+    expect(profile.nameStory).toContain('The Quiet Form');
+    expect(profile.seasonNote).toContain('Spring / Summer 2026');
     expect(profile.films).toHaveLength(2);
     expect(profile.editorial).toHaveLength(3);
     expect(profile.shareLinks).toHaveLength(3);
@@ -123,6 +129,10 @@ describe('Public Collection Detail page', () => {
       expect(built?.credits.length, collection.slug).toBe(4);
       expect(built?.contributors.length, collection.slug).toBe(4);
       expect(built?.behindScenes.length, collection.slug).toBe(3);
+      expect(built?.campaign.shots.length, collection.slug).toBe(4);
+      expect(built?.campaign.photographer, collection.slug).toBeTruthy();
+      expect(built?.nameStory, collection.slug).toBeTruthy();
+      expect(built?.seasonNote, collection.slug).toBeTruthy();
       expect(built?.films.length, collection.slug).toBe(2);
       expect(built?.editorial.length, collection.slug).toBe(3);
       expect(built?.website.startsWith('https://'), collection.slug).toBe(true);
@@ -134,7 +144,7 @@ describe('Public Collection Detail page', () => {
     expect(getCollectionProfile('not-a-collection')).toBeNull();
   });
 
-  it('renders all fifteen sections in order', () => {
+  it('renders all fourteen sections in order', () => {
     let previousIndex = -1;
     for (const id of SECTION_IDS) {
       const index = html.indexOf(`id="${id}"`);
@@ -145,20 +155,20 @@ describe('Public Collection Detail page', () => {
 
     for (const heading of [
       'Public Collection Detail',
-      'Collection Identity — Name, Season &amp; Year',
-      'Brand Identity &amp; Lead Designer',
+      'Campaign Photography',
+      'Collection Name',
+      'Season &amp; Year',
+      'Brand Identity',
+      'Lead Designer',
       'Collection Story',
-      'Creative Inspiration &amp; Concept',
-      'Collection Lookbook',
+      'Inspiration &amp; Concept',
+      'Lookbook',
       'Individual Fashion Creations',
-      'Materials &amp; Craftsmanship',
-      'Creative Contributors &amp; Design Credits',
-      'Digital Design Passports',
+      'Creative Contributors',
       'Behind the Scenes',
-      'Collection Fashion Film',
-      'Editorial Features',
+      'Fashion Film',
       'Related Collections',
-      'Share Collection &amp; Visit Official Brand Website',
+      'Official Brand Website',
     ]) {
       expect(html).toContain(heading);
     }
@@ -198,6 +208,18 @@ describe('Public Collection Detail page', () => {
       expect(html).toContain(escapeHtml(keyword));
     }
 
+    expect(html).toContain(escapeHtml(profile.nameStory));
+    expect(html).toContain(escapeHtml(profile.seasonNote));
+    expect(html).toContain(escapeHtml(profile.campaign.summary));
+    expect(html).toContain(escapeHtml(profile.campaign.theme));
+    expect(html).toContain(escapeHtml(profile.campaign.photographer));
+    expect(html).toContain(escapeHtml(profile.campaign.stylist));
+    expect(html).toContain(escapeHtml(profile.campaign.location));
+    for (const shot of profile.campaign.shots) {
+      expect(html).toContain(escapeHtml(shot.title));
+      expect(html).toContain(escapeHtml(shot.caption));
+      expect(html).toContain(escapeHtml(shot.format));
+    }
     for (const look of profile.lookbook) {
       expect(html).toContain(escapeHtml(look.title));
       expect(html).toContain(escapeHtml(look.description));
@@ -208,15 +230,9 @@ describe('Public Collection Detail page', () => {
       expect(html).toContain(escapeHtml(creation.name));
       expect(html).toContain(escapeHtml(creation.description));
       expect(html).toContain(escapeHtml(creation.materials));
-      expect(html).toContain(`href="/design-passport/${creation.passportId}"`);
-    }
-    for (const material of profile.materials) {
-      expect(html).toContain(escapeHtml(material.name));
-      expect(html).toContain(escapeHtml(material.note));
-    }
-    for (const step of profile.craftSteps) {
-      expect(html).toContain(escapeHtml(step.title));
-      expect(html).toContain(escapeHtml(step.description));
+      expect(html).toContain(
+        `href="/collections/${profile.slug}/${creation.slug}"`,
+      );
     }
     for (const credit of profile.credits) {
       expect(html).toContain(escapeHtml(credit.role));
@@ -229,12 +245,6 @@ describe('Public Collection Detail page', () => {
       expect(html).toContain(escapeHtml(contributor.role));
       expect(html).toContain(escapeHtml(contributor.craft));
     }
-    for (const passport of profile.passports) {
-      expect(html).toContain(passport.id);
-      expect(html).toContain(escapeHtml(passport.piece));
-      expect(html).toContain(escapeHtml(passport.status));
-      expect(html).toContain(`href="/design-passport/${passport.id}"`);
-    }
     for (const entry of profile.behindScenes) {
       expect(html).toContain(escapeHtml(entry.title));
       expect(html).toContain(escapeHtml(entry.description));
@@ -245,23 +255,19 @@ describe('Public Collection Detail page', () => {
       expect(html).toContain(escapeHtml(film.description));
       expect(html).toContain(escapeHtml(film.duration));
     }
-    for (const entry of profile.editorial) {
-      expect(html).toContain(escapeHtml(entry.title));
-      expect(html).toContain(escapeHtml(entry.description));
-      expect(html).toContain(`href="/editorial/${entry.slug}"`);
-    }
 
     expect(html).toContain('href="/brands/vela-studio"');
     expect(html).toContain('href="/designers/amara-okafor"');
+    expect(html).toContain('href="/brands"');
+    expect(html).toContain('href="/designers"');
     expect(html).toContain('id="collection-lookbook"');
     expect(html).toContain('id="collection-creations"');
+    expect(html).toContain('id="collection-campaign"');
+    expect(html).toContain('id="collection-website"');
     expect(html).toContain(
       'href="/collections?category=Ready-to-Wear#all-collections"',
     );
-    expect(html).toContain('href="/design-passport"');
-    expect(html).toContain('href="/verify"');
     expect(html).toContain('href="/fashion-films"');
-    expect(html).toContain('href="/editorial"');
   });
 
   it('renders designer-house collections with an independent studio identity', () => {
@@ -392,10 +398,9 @@ describe('Public Collection Detail page', () => {
   it('routes /collections/:slug to the collection detail page', () => {
     const routeHtml = renderAtPath('/collections/the-quiet-form');
     expect(routeHtml).toContain('Public Collection Detail');
-    expect(routeHtml).toContain(
-      'Collection Identity — Name, Season &amp; Year',
-    );
-    expect(routeHtml).toContain('Collection Lookbook');
+    expect(routeHtml).toContain('Campaign Photography');
+    expect(routeHtml).toContain('Collection Name');
+    expect(routeHtml).toContain('Lookbook');
     expect(routeHtml).not.toContain('All Collections Directory');
 
     const missingHtml = renderAtPath('/collections/unknown-collection');

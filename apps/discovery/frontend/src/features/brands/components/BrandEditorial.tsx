@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import {
   BRAND_COLLABORATIONS,
@@ -14,7 +14,7 @@ import {
 
 const brandsUrl = appUrls.brands;
 
-/** 09 — Latest brand collections. */
+/** 09: Latest brand collections. */
 export function LatestBrandCollectionsSection() {
   return (
     <section
@@ -27,7 +27,9 @@ export function LatestBrandCollectionsSection() {
           kicker="New From the Houses"
           title="Latest Brand Collections"
           description="The newest collections published by fashion brands on Adorzia, each with its creative credits attached."
-          action={<SectionLink href="/collections">Explore Collections</SectionLink>}
+          action={
+            <SectionLink href="/collections">Explore Collections</SectionLink>
+          }
         />
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -47,10 +49,6 @@ export function LatestBrandCollectionsSection() {
                 <span className="collection-number">
                   COLLECTION 0{index + 1}
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="absolute right-5 top-5 z-[2] size-5 text-white/80"
-                />
               </div>
               <div className="pt-4">
                 <p className="font-display text-2xl">{collection.name}</p>
@@ -69,7 +67,7 @@ export function LatestBrandCollectionsSection() {
   );
 }
 
-/** 10 — Featured brand × designer collaborations. */
+/** 10: Featured brand × designer collaborations. */
 export function BrandCollaborationsSection() {
   return (
     <section
@@ -82,7 +80,9 @@ export function BrandCollaborationsSection() {
         title="Featured Brand × Designer Collaborations"
         description="Limited capsules and ongoing partnerships pairing fashion houses with designers on Adorzia."
         action={
-          <SectionLink href="/collaborations">Explore Collaborations</SectionLink>
+          <SectionLink href="/collaborations">
+            Explore Collaborations
+          </SectionLink>
         }
       />
 
@@ -100,10 +100,6 @@ export function BrandCollaborationsSection() {
                 <span className="text-[.6rem] uppercase tracking-[.16em] text-[#e2c992]">
                   {collaboration.year} · Brand × Designer
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="size-4 text-white/60 transition group-hover:text-[#e2c992]"
-                />
               </span>
               <span className="mt-4 block font-display text-2xl leading-tight">
                 {collaboration.title}
@@ -119,10 +115,6 @@ export function BrandCollaborationsSection() {
               </span>
               <span className="mt-4 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#e2c992]">
                 View collaboration
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-3.5 transition group-hover:translate-x-0.5"
-                />
               </span>
             </span>
           </a>
@@ -132,7 +124,7 @@ export function BrandCollaborationsSection() {
   );
 }
 
-/** 11 — Brands seeking designers. */
+/** 11: Brands seeking designers. */
 export function BrandsSeekingDesignersSection() {
   return (
     <section
@@ -146,7 +138,9 @@ export function BrandsSeekingDesignersSection() {
           title="Brands Seeking Designers"
           description="Houses currently looking for creative partners across design, craft and collaboration."
           action={
-            <SectionLink href="/opportunities">Explore Opportunities</SectionLink>
+            <SectionLink href="/opportunities">
+              Explore Opportunities
+            </SectionLink>
           }
         />
 
@@ -163,10 +157,6 @@ export function BrandsSeekingDesignersSection() {
                 >
                   {brand.mark}
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                />
               </div>
               <h3 className="mt-4 font-display text-2xl">{brand.name}</h3>
               <p className="mt-1 text-sm text-stone-500">
@@ -186,7 +176,7 @@ export function BrandsSeekingDesignersSection() {
   );
 }
 
-/** 13 — Join as Brand call to action. */
+/** 13: Join as Brand call to action. */
 export function JoinBrandCta() {
   return (
     <section
@@ -217,7 +207,6 @@ export function JoinBrandCta() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a className="cta-light" href={`${brandsUrl}/join`}>
                 Join as Brand
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
               <a className="cta-outline" href="/opportunities">
                 Explore Opportunities

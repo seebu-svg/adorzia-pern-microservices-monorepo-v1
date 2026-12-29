@@ -1,6 +1,4 @@
 import {
-  ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Briefcase,
   ClipboardList,
@@ -8,7 +6,6 @@ import {
   FolderKanban,
   Inbox,
   MapPin,
-  Sparkles,
   Star,
   UserCheck,
   UsersRound,
@@ -184,7 +181,7 @@ function initialsFor(name: string): string {
     .toUpperCase();
 }
 
-/** Row 1 — full-width brand welcome header with live API status. */
+/** Row 1: full-width brand welcome header with live API status. */
 export function BrandWelcomePanel() {
   return (
     <DashboardCard span={12} className="overflow-hidden">
@@ -210,10 +207,6 @@ export function BrandWelcomePanel() {
             {BRAND_WELCOME.summary}
           </p>
           <div className="flex items-start gap-2.5 rounded-button border border-accent/30 bg-accent/10 px-3.5 py-2.5">
-            <Sparkles
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-gold-text"
-            />
             <p className="text-xs leading-relaxed text-foreground">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-text">
                 {BRAND_WELCOME.focusLabel}
@@ -232,7 +225,6 @@ export function BrandWelcomePanel() {
                 })}
               >
                 {link.label}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             ))}
             <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
@@ -254,7 +246,7 @@ export function BrandWelcomePanel() {
   );
 }
 
-/** Row 2 — four business workspace KPI cards. */
+/** Row 2: four business workspace KPI cards. */
 export function BrandMetricsRow() {
   return (
     <>
@@ -274,7 +266,6 @@ export function BrandMetricsRow() {
             footer={
               <Link to={metric.href} className={LINK_ACTION_CLASS}>
                 {metric.footerLabel}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </Link>
             }
           />
@@ -284,7 +275,7 @@ export function BrandMetricsRow() {
   );
 }
 
-/** Row 3 (left) — filterable designer recommendations with shortlist state. */
+/** Row 3 (left): filterable designer recommendations with shortlist state. */
 export function RecommendedDesignersPanel() {
   const [filter, setFilter] = useState<DesignerFilter>('all');
   const [shortlistedIds, setShortlistedIds] = useState<readonly string[]>([]);
@@ -298,14 +289,12 @@ export function RecommendedDesignersPanel() {
     );
   };
 
-  const visibleDesigners = BRAND_RECOMMENDED_DESIGNERS.filter(
-    ({ profile }) => {
-      if (filter === 'all') return true;
-      if (filter === 'available') return profile.availability === 'available';
-      if (filter === 'verified') return profile.verified;
-      return profile.rating >= 4.8;
-    },
-  );
+  const visibleDesigners = BRAND_RECOMMENDED_DESIGNERS.filter(({ profile }) => {
+    if (filter === 'all') return true;
+    if (filter === 'available') return profile.availability === 'available';
+    if (filter === 'verified') return profile.verified;
+    return profile.rating >= 4.8;
+  });
 
   const tabs = DESIGNER_TABS.map((tab) => ({
     ...tab,
@@ -332,7 +321,6 @@ export function RecommendedDesignersPanel() {
           <Badge variant="muted">{shortlistedIds.length} shortlisted</Badge>
           <Link to="/talent/profiles" className={LINK_ACTION_CLASS}>
             All designers
-            <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
       }
@@ -453,7 +441,7 @@ export function RecommendedDesignersPanel() {
   );
 }
 
-/** Row 3 (right) — upcoming project milestones. */
+/** Row 3 (right): upcoming project milestones. */
 export function UpcomingMilestonesPanel() {
   const openDetail = useBrandDetailDrawer();
 
@@ -467,7 +455,6 @@ export function UpcomingMilestonesPanel() {
       footer={
         <Link to="/projects/board" className={LINK_ACTION_CLASS}>
           Open project board
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -508,7 +495,7 @@ export function UpcomingMilestonesPanel() {
   );
 }
 
-/** Row 4 (left) — filterable list of non-launched brand projects. */
+/** Row 4 (left): filterable list of non-launched brand projects. */
 export function ActiveCreativeProjectsPanel() {
   const [filter, setFilter] = useState<ProjectFilter>('all');
   const openDetail = useBrandDetailDrawer();
@@ -523,9 +510,8 @@ export function ActiveCreativeProjectsPanel() {
     badge:
       tab.id === 'all'
         ? ACTIVE_BRAND_PROJECTS.length
-        : ACTIVE_BRAND_PROJECTS.filter(
-            (project) => project.status === tab.id,
-          ).length,
+        : ACTIVE_BRAND_PROJECTS.filter((project) => project.status === tab.id)
+            .length,
   }));
 
   return (
@@ -537,7 +523,6 @@ export function ActiveCreativeProjectsPanel() {
       actions={
         <Link to="/projects/board" className={LINK_ACTION_CLASS}>
           Project board
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -623,7 +608,6 @@ function ActiveProjectRow({
             onClick={onInspect}
           >
             Inspect
-            <ArrowUpRight aria-hidden="true" className="size-3.5" />
           </Button>
         </div>
       </div>
@@ -631,7 +615,7 @@ function ActiveProjectRow({
   );
 }
 
-/** Row 4 (right) — commercial StyleBox storyboards. */
+/** Row 4 (right): commercial StyleBox storyboards. */
 export function CommercialStyleBoxesPanel() {
   const openDetail = useBrandDetailDrawer();
 
@@ -644,7 +628,6 @@ export function CommercialStyleBoxesPanel() {
       actions={
         <Link to="/projects" className={LINK_ACTION_CLASS}>
           View projects
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -693,7 +676,6 @@ export function CommercialStyleBoxesPanel() {
                   }
                 >
                   Inspect
-                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
                 </Button>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
@@ -724,7 +706,7 @@ export function CommercialStyleBoxesPanel() {
   );
 }
 
-/** Row 5 (left) — filterable recent applications table. */
+/** Row 5 (left): filterable recent applications table. */
 export function RecentApplicationsPanel() {
   const [stageFilter, setStageFilter] = useState<'all' | ApplicationStage>(
     'all',
@@ -802,9 +784,7 @@ export function RecentApplicationsPanel() {
       key: 'applied',
       header: 'Applied',
       render: (application) => (
-        <span className="text-muted-foreground">
-          {application.appliedAt}
-        </span>
+        <span className="text-muted-foreground">{application.appliedAt}</span>
       ),
     },
     {
@@ -834,7 +814,6 @@ export function RecentApplicationsPanel() {
       actions={
         <Link to="/recruitment/applications" className={LINK_ACTION_CLASS}>
           All applications
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >
@@ -842,7 +821,9 @@ export function RecentApplicationsPanel() {
         <Tabs
           ariaLabel="Filter applications by stage"
           value={stageFilter}
-          onChange={(value) => setStageFilter(value as 'all' | ApplicationStage)}
+          onChange={(value) =>
+            setStageFilter(value as 'all' | ApplicationStage)
+          }
           items={tabs}
         />
         <DataTable
@@ -864,7 +845,7 @@ export function RecentApplicationsPanel() {
   );
 }
 
-/** Row 5 (right) — recent recruitment and project activity feed. */
+/** Row 5 (right): recent recruitment and project activity feed. */
 export function RecentActivityPanel() {
   const openDetail = useBrandDetailDrawer();
 
@@ -892,7 +873,6 @@ export function RecentActivityPanel() {
       actions={
         <Link to="/recruitment/applications" className={LINK_ACTION_CLASS}>
           Recruitment
-          <ArrowRight aria-hidden="true" className="size-3.5" />
         </Link>
       }
     >

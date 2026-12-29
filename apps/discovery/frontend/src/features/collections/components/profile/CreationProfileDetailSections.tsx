@@ -1,6 +1,4 @@
 import {
-  ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Clock,
   Frame,
@@ -16,7 +14,7 @@ import {
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 05 — Creative contributors and design credits. */
+/** 06: Creative credits. */
 export function CreationCreditsSection({
   profile,
 }: {
@@ -32,7 +30,7 @@ export function CreationCreditsSection({
         <SectionHeading
           headingId="creation-credits-heading"
           kicker="Who Made It"
-          title="Creative Contributors & Design Credits"
+          title="Creative Credits"
           description={`Every role credited to ${profile.name}, from the lead designer through to the attribution record kept on Adorzia.`}
         />
 
@@ -57,10 +55,6 @@ export function CreationCreditsSection({
                 <span className="hidden text-xs text-stone-500 sm:block">
                   {credit.note}
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-stone-400"
-                />
               </span>
             </li>
           ))}
@@ -100,7 +94,7 @@ export function CreationCreditsSection({
   );
 }
 
-/** 06 — Design story and inspiration. */
+/** 06: Design story and inspiration. */
 export function CreationStorySection({
   profile,
 }: {
@@ -139,7 +133,7 @@ export function CreationStorySection({
               “{profile.story.quote}”
             </p>
             <footer className="mt-2 text-xs uppercase tracking-[.16em] text-stone-500">
-              — {profile.designer.name}, {profile.designer.role}
+              {profile.designer.name}, {profile.designer.role}
             </footer>
           </blockquote>
         </div>
@@ -216,7 +210,7 @@ export function CreationStorySection({
   );
 }
 
-/** 07 — Design details and specifications. */
+/** 07: Design details. */
 export function CreationSpecsSection({
   profile,
 }: {
@@ -232,8 +226,8 @@ export function CreationSpecsSection({
         <SectionHeading
           headingId="creation-specs-heading"
           kicker="The Fine Print"
-          title="Design Details & Specifications"
-          description={`Cloth, structure, finish and provenance — the working specification recorded for ${profile.name}.`}
+          title="Design Details"
+          description={`Cloth, structure, finish and provenance: the working specification recorded for ${profile.name}.`}
         />
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_.85fr]">
@@ -310,7 +304,6 @@ export function CreationSpecsSection({
 
             <a href="#creation-gallery" className="section-link mt-6">
               Back to the image gallery
-              <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
           </aside>
         </div>
@@ -319,7 +312,7 @@ export function CreationSpecsSection({
   );
 }
 
-/** 08 — Materials, techniques and craftsmanship. */
+/** 08: Materials & techniques. */
 export function CreationCraftSection({
   profile,
 }: {
@@ -330,7 +323,7 @@ export function CreationCraftSection({
       <SectionHeading
         headingId="creation-craft-heading"
         kicker="Cloth & Handwork"
-        title="Materials, Techniques & Craftsmanship"
+        title="Materials & Techniques"
         description={`What ${profile.name} is made from, how it was worked and the order the studio followed to finish it.`}
       />
 
@@ -406,7 +399,6 @@ export function CreationCraftSection({
       <div className="mt-10 flex flex-wrap gap-3">
         <a href="#creation-passport" className="cta-primary">
           See the design passport
-          <ArrowRight aria-hidden="true" className="size-4" />
         </a>
         <SectionLink href={profile.collection.href}>
           View the full collection

@@ -25,7 +25,7 @@ interface SpotlightRoute {
   render: () => ReactNode;
 }
 
-/** Spotlight route table — event overview, event profile and competition stages. */
+/** Spotlight route table: event overview, event profile and competition stages. */
 const SPOTLIGHT_ROUTES: readonly SpotlightRoute[] = [
   {
     path: '/overview',

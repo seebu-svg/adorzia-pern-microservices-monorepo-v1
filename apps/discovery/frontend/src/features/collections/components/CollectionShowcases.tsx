@@ -1,5 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
-
 import {
   BRIDAL_COLLECTIONS,
   COUTURE_COLLECTIONS,
@@ -41,10 +39,6 @@ export function CollectionCard({ collection, index = 0 }: CollectionCardProps) {
           {collection.category}
         </span>
         <span className="collection-number">COLLECTION 0{index + 1}</span>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="absolute right-5 top-5 z-[2] size-5 text-white/80"
-        />
       </div>
       <div className="pt-4">
         <p className="font-display text-2xl">{collection.name}</p>
@@ -71,10 +65,10 @@ export function CollectionCard({ collection, index = 0 }: CollectionCardProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 03–06 — Curated showcases                                                  */
+/* 03–06: Curated showcases                                                  */
 /* -------------------------------------------------------------------------- */
 
-/** 03 — Featured collections. */
+/** 03: Featured collections. */
 export function FeaturedCollectionsSection() {
   return (
     <section
@@ -85,7 +79,7 @@ export function FeaturedCollectionsSection() {
         headingId="featured-collections-heading"
         kicker="Curated Highlights"
         title="Featured Collections"
-        description="Standout collections selected by the Adorzia editorial team — from hand-finished couture to independent ready-to-wear and textile experiments."
+        description="Standout collections selected by the Adorzia editorial team, from hand-finished couture to independent ready-to-wear and textile experiments."
         action={
           <SectionLink href="#all-collections">
             Explore All Collections
@@ -106,7 +100,7 @@ export function FeaturedCollectionsSection() {
   );
 }
 
-/** 04 — Latest collections. */
+/** 04: Latest collections. */
 export function LatestCollectionsSection() {
   return (
     <section
@@ -118,7 +112,7 @@ export function LatestCollectionsSection() {
           headingId="latest-collections-heading"
           kicker="Fresh From the Atelier"
           title="Latest Collections"
-          description="The newest collections published by fashion houses and independent designers on Adorzia — each with its creative credits attached."
+          description="The newest collections published by fashion houses and independent designers on Adorzia, each with its creative credits attached."
           action={
             <SectionLink href="/collections?sort=newest#all-collections">
               Browse Newest First
@@ -140,7 +134,7 @@ export function LatestCollectionsSection() {
   );
 }
 
-/** 05 — Trending collections. */
+/** 05: Trending collections. */
 export function TrendingCollectionsSection() {
   return (
     <section
@@ -151,7 +145,7 @@ export function TrendingCollectionsSection() {
         headingId="trending-collections-heading"
         kicker="Making Waves"
         title="Trending Collections"
-        description="Collections gathering attention across the community — saved, shared and studied by designers, stylists and fashion lovers."
+        description="Collections gathering attention across the community: saved, shared and studied by designers, stylists and fashion lovers."
         action={
           <SectionLink href="/collections?sort=looks#all-collections">
             View Most Looks
@@ -172,7 +166,7 @@ export function TrendingCollectionsSection() {
   );
 }
 
-/** 06 — Seasonal collections. */
+/** 06: Seasonal collections. */
 export function SeasonalCollectionsSection() {
   return (
     <section
@@ -184,7 +178,7 @@ export function SeasonalCollectionsSection() {
           headingId="seasonal-collections-heading"
           kicker="This Season"
           title="Seasonal Collections"
-          description="Spring / Summer 2026 and Resort 2026 releases — the current season as imagined by fashion houses and independent studios."
+          description="Spring / Summer 2026 and Resort 2026 releases: the current season as imagined by fashion houses and independent studios."
           action={
             <SectionLink href="#all-collections">
               Browse All Seasons
@@ -207,7 +201,7 @@ export function SeasonalCollectionsSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 07–12 — Collections by discipline                                          */
+/* 07–12: Collections by discipline                                          */
 /* -------------------------------------------------------------------------- */
 
 interface CategoryCollectionSectionProps {
@@ -268,28 +262,28 @@ function CategoryCollectionSection({
   );
 }
 
-/** 07 — Bridal collections. */
+/** 07: Bridal collections. */
 export function BridalCollectionsSection() {
   return (
     <CategoryCollectionSection
       headingId="bridal-collections-heading"
       kicker="Walk Down the Aisle"
       title="Bridal Collections"
-      description="Ceremonial and wedding collections with a contemporary signature — from hand-embroidered veils to sculpted gowns."
+      description="Ceremonial and wedding collections with a contemporary signature, from hand-embroidered veils to sculpted gowns."
       category="Bridal"
       collections={BRIDAL_COLLECTIONS}
     />
   );
 }
 
-/** 08 — Couture collections. */
+/** 08: Couture collections. */
 export function CoutureCollectionsSection() {
   return (
     <CategoryCollectionSection
       headingId="couture-collections-heading"
       kicker="The Highest Craft"
       title="Couture Collections"
-      description="Hand-finished, made-to-measure pieces built around the individual — the pinnacle of atelier craft on Adorzia."
+      description="Hand-finished, made-to-measure pieces built around the individual: the pinnacle of atelier craft on Adorzia."
       category="Couture"
       collections={COUTURE_COLLECTIONS}
       muted
@@ -297,28 +291,28 @@ export function CoutureCollectionsSection() {
   );
 }
 
-/** 09 — Luxury pret collections. */
+/** 09: Luxury pret collections. */
 export function LuxuryPretCollectionsSection() {
   return (
     <CategoryCollectionSection
       headingId="luxury-pret-collections-heading"
       kicker="Everyday Occasion"
       title="Luxury Pret Collections"
-      description="Elevated occasion and everyday dressing in limited runs — embroidery, drape and modern modest luxury."
+      description="Elevated occasion and everyday dressing in limited runs: embroidery, drape and modern modest luxury."
       category="Luxury Pret"
       collections={LUXURY_PRET_COLLECTIONS}
     />
   );
 }
 
-/** 10 — Ready-to-wear collections. */
+/** 10: Ready-to-wear collections. */
 export function ReadyToWearCollectionsSection() {
   return (
     <CategoryCollectionSection
       headingId="ready-to-wear-collections-heading"
       kicker="Made for Every Day"
       title="Ready-to-Wear Collections"
-      description="Considered wardrobes for the rhythm of real life — tailoring, separates and quiet essentials from houses and independent studios."
+      description="Considered wardrobes for the rhythm of real life: tailoring, separates and quiet essentials from houses and independent studios."
       category="Ready-to-Wear"
       collections={READY_TO_WEAR_COLLECTIONS}
       muted
@@ -326,21 +320,21 @@ export function ReadyToWearCollectionsSection() {
   );
 }
 
-/** 11 — Menswear collections. */
+/** 11: Menswear collections. */
 export function MenswearCollectionsSection() {
   return (
     <CategoryCollectionSection
       headingId="menswear-collections-heading"
       kicker="The Modern Wardrobe"
       title="Menswear Collections"
-      description="Tailoring, modern silhouettes and a distinct house signature — from structured suiting to experimental proportion studies."
+      description="Tailoring, modern silhouettes and a distinct house signature, from structured suiting to experimental proportion studies."
       category="Menswear"
       collections={MENSWEAR_COLLECTIONS}
     />
   );
 }
 
-/** 12 — Textile design collections. */
+/** 12: Textile design collections. */
 export function TextileDesignCollectionsSection() {
   return (
     <CategoryCollectionSection

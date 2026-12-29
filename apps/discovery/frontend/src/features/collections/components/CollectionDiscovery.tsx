@@ -27,7 +27,7 @@ export interface CollectionSearchControlsProps {
   totalCount: number;
 }
 
-/** 02 — Collection search, filters and sorting. */
+/** 02: Collection search, filters and sorting. */
 export function CollectionSearchControls({
   filters,
   onChange,
@@ -222,7 +222,7 @@ export interface AllCollectionsDirectoryProps {
   onReset: () => void;
 }
 
-/** 16 — All collections directory, driven by the search and filter controls. */
+/** 16: All collections directory, driven by the search and filter controls. */
 export function AllCollectionsDirectory({
   collections,
   totalCount,
@@ -239,7 +239,7 @@ export function AllCollectionsDirectory({
           headingId="all-collections-heading"
           kicker="The Complete Directory"
           title="All Collections Directory"
-          description="Every collection on Adorzia — couture, bridal, luxury pret, ready-to-wear, menswear and textile design — from established houses and independent designers alike. Use the search and filters above to refine the list."
+          description="Every collection on Adorzia: couture, bridal, luxury pret, ready-to-wear, menswear and textile design, from established houses and independent designers alike. Use the search and filters above to refine the list."
           action={
             <SectionLink href="/collections?independent=1#all-collections">
               Independent Designer Collections
@@ -265,7 +265,7 @@ export function AllCollectionsDirectory({
               No collections match your search.
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-stone-500">
-              Try a different name, category or season — or reset the filters to
+              Try a different name, category or season, or reset the filters to
               see every collection in the directory.
             </p>
             <button

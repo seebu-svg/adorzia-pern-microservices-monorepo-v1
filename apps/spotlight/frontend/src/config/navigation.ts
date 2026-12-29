@@ -23,7 +23,7 @@ export const SPOTLIGHT_IDENTITY: AppIdentity = {
   homePath: '/overview',
 };
 
-/** Spotlight sidebar hierarchy — event-centric, organised around competition stages. */
+/** Spotlight sidebar hierarchy: event-centric, organised around competition stages. */
 export const SPOTLIGHT_NAVIGATION: AppNavigation = {
   defaultPath: '/overview',
   sections: [

@@ -4,43 +4,43 @@ import {
 } from '../data/collectionProfiles';
 import {
   CollectionNotFound,
+  CollectionOfficialWebsiteSection,
   RelatedCollectionsSection,
-  ShareCollectionSection,
 } from '../features/collections/components/profile/CollectionProfileConnectSections';
 import {
-  CollectionBrandDesignerSection,
+  CollectionBrandIdentitySection,
+  CollectionCampaignPhotographySection,
   CollectionHero,
-  CollectionIdentitySection,
   CollectionInspirationSection,
+  CollectionLeadDesignerSection,
+  CollectionNameSection,
+  CollectionSeasonYearSection,
   CollectionStorySection,
 } from '../features/collections/components/profile/CollectionProfileHeroSections';
 import {
   CollectionBehindScenesSection,
-  CollectionEditorialSection,
   CollectionFilmSection,
-  CollectionPassportsSection,
 } from '../features/collections/components/profile/CollectionProfileMediaSections';
 import {
   CollectionCreationsSection,
   CollectionCreditsSection,
   CollectionLookbookSection,
-  CollectionMaterialsSection,
 } from '../features/collections/components/profile/CollectionProfileWorkSections';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
 
-/** Public Collection Detail page — /collections/:slug. */
+/** Public Collection Detail page: /collections/:slug. */
 export function CollectionProfilePage({ slug }: { slug: string }) {
   const profile = getCollectionProfile(slug);
 
   useDocumentTitle(
-    profile ? `${profile.name} — Adorzia` : 'Collection not found — Adorzia',
+    profile ? `${profile.name} · Adorzia` : 'Collection not found · Adorzia',
   );
 
   if (!profile) {
     return (
       <AppShell>
-        <div className="-mt-5">
+        <div>
           <CollectionNotFound slug={slug} />
         </div>
       </AppShell>
@@ -51,22 +51,22 @@ export function CollectionProfilePage({ slug }: { slug: string }) {
 
   return (
     <AppShell>
-      <div className="-mt-5">
+      <div>
         <CollectionHero profile={profile} />
-        <CollectionIdentitySection profile={profile} />
-        <CollectionBrandDesignerSection profile={profile} />
+        <CollectionCampaignPhotographySection profile={profile} />
+        <CollectionNameSection profile={profile} />
+        <CollectionSeasonYearSection profile={profile} />
+        <CollectionBrandIdentitySection profile={profile} />
+        <CollectionLeadDesignerSection profile={profile} />
         <CollectionStorySection profile={profile} />
         <CollectionInspirationSection profile={profile} />
         <CollectionLookbookSection profile={profile} />
         <CollectionCreationsSection profile={profile} />
-        <CollectionMaterialsSection profile={profile} />
         <CollectionCreditsSection profile={profile} />
-        <CollectionPassportsSection profile={profile} />
         <CollectionBehindScenesSection profile={profile} />
         <CollectionFilmSection profile={profile} />
-        <CollectionEditorialSection profile={profile} />
         <RelatedCollectionsSection collections={relatedCollections} />
-        <ShareCollectionSection profile={profile} />
+        <CollectionOfficialWebsiteSection profile={profile} />
       </div>
     </AppShell>
   );

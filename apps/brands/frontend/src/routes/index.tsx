@@ -40,10 +40,7 @@ import { BrandBoardPage } from '../pages/BrandBoardPage';
 import { BrandInfoPage } from '../pages/BrandInfoPage';
 import { BrandOverviewPage } from '../pages/BrandOverviewPage';
 import { BrandProfilesPage } from '../pages/BrandProfilesPage';
-import {
-  BrandTablePage,
-  type BrandTableColumn,
-} from '../pages/BrandTablePage';
+import { BrandTablePage, type BrandTableColumn } from '../pages/BrandTablePage';
 
 const PROJECT_STATUS_BADGE: Record<
   ProjectStatus,
@@ -274,9 +271,7 @@ const APPLICATION_COLUMNS: readonly BrandTableColumn<BrandApplication>[] = [
     key: 'brief',
     header: 'Brief',
     render: (application) => (
-      <span className="text-sm text-muted-foreground">
-        {application.brief}
-      </span>
+      <span className="text-sm text-muted-foreground">{application.brief}</span>
     ),
   },
   {
@@ -302,7 +297,7 @@ interface BrandsRoute {
   render: () => ReactNode;
 }
 
-/** Brands route table — each module renders a table, board or card scaffold. */
+/** Brands route table: each module renders a table, board or card scaffold. */
 const BRAND_ROUTES: readonly BrandsRoute[] = [
   {
     path: '/overview',

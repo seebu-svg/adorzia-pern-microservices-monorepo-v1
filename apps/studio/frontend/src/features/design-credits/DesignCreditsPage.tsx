@@ -1,7 +1,5 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import {
-  ArrowLeft,
-  ArrowUpRight,
   BadgeCheck,
   BookOpen,
   Check,
@@ -401,7 +399,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
             onClick={() => navigate('/me/design-credits')}
             className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground"
           >
-            <ArrowLeft className="size-3.5" /> Back to credits
+            Back to credits
           </button>
           <Section
             title="Create a credit request"
@@ -626,7 +624,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
             onClick={() => navigate('/me/design-credits/requests')}
             className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground"
           >
-            <ArrowLeft className="size-3.5" /> All requests
+            All requests
           </button>
           <Section
             title="Request status"
@@ -789,7 +787,9 @@ export function DesignCreditsPage({ path }: { path: string }) {
                 .map((item) => (
                   <button
                     key={item.id}
-                    onClick={() => navigate(`/me/design-credits/requests/${item.id}`)}
+                    onClick={() =>
+                      navigate(`/me/design-credits/requests/${item.id}`)
+                    }
                     className={cls(
                       card,
                       'flex w-full items-center gap-3 p-3 text-left transition hover:border-accent/50 sm:p-4',
@@ -840,7 +840,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
             onClick={() => navigate('/me/design-credits')}
             className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground"
           >
-            <ArrowLeft className="size-3.5" /> All credits
+            All credits
           </button>
           <div className="grid gap-4 xl:grid-cols-[1.25fr_0.75fr]">
             <div className="space-y-4">
@@ -1033,7 +1033,6 @@ export function DesignCreditsPage({ path }: { path: string }) {
                     className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent"
                   >
                     View Digital Design Passport{' '}
-                    <ArrowUpRight className="size-3.5" />
                   </button>
                 </div>
               </Section>
@@ -1320,9 +1319,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                       onClick={() => navigate(`/me/design-credits/${item.id}`)}
                       aria-label={`View ${item.title}`}
                       className="rounded-lg p-2 hover:bg-muted"
-                    >
-                      <ArrowUpRight className="size-4" />
-                    </button>
+                    ></button>
                   </article>
                 ) : (
                   <article
@@ -1385,9 +1382,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                             }
                             aria-label={`View ${item.title}`}
                             className="rounded-md p-1.5 hover:bg-muted"
-                          >
-                            <ArrowUpRight className="size-3.5" />
-                          </button>
+                          ></button>
                           <button
                             onClick={() => openShare(item)}
                             aria-label={`Share ${item.title}`}
@@ -1463,7 +1458,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                 to="/me/design-credits/requests"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-accent"
               >
-                Open requests <ArrowUpRight className="size-3.5" />
+                Open requests
               </Link>
             </div>
           </Section>

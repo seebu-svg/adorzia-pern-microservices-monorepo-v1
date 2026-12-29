@@ -17,6 +17,18 @@ export interface SiteNavLink {
   href: string;
 }
 
+export interface NavMenuItem extends SiteNavLink {
+  description: string;
+}
+
+export interface SiteNavItem extends SiteNavLink {
+  menu?: readonly NavMenuItem[];
+}
+
+export interface EcosystemLink extends SiteNavLink {
+  external: boolean;
+}
+
 export interface AuthMenuLink {
   label: string;
   href: string;
@@ -24,14 +36,187 @@ export interface AuthMenuLink {
   icon: LucideIcon;
 }
 
-export const PRIMARY_NAV: readonly SiteNavLink[] = [
+export const ECOSYSTEM_LINKS: readonly EcosystemLink[] = [
+  {
+    label: 'Studio',
+    href: studioUrl,
+    external: /^https?:\/\//i.test(studioUrl),
+  },
+  {
+    label: 'Brand',
+    href: brandsUrl,
+    external: /^https?:\/\//i.test(brandsUrl),
+  },
+  {
+    label: 'Styleathon',
+    href: styleathonUrl,
+    external: /^https?:\/\//i.test(styleathonUrl),
+  },
+];
+
+export const PRIMARY_NAV: readonly SiteNavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Designers', href: '/designers' },
-  { label: 'Brands', href: '/brands' },
-  { label: 'Collections', href: '/collections' },
-  { label: 'Collaborations', href: '/collaborations' },
-  { label: 'Spotlight', href: '/spotlight' },
-  { label: 'Editorial', href: '/editorial' },
+  {
+    label: 'Designers',
+    href: '/designers',
+    menu: [
+      {
+        label: 'All Designers',
+        href: '/designers',
+        description: 'Explore the full directory of creative talent',
+      },
+      {
+        label: 'Emerging Talent',
+        href: '/designers/emerging-talent',
+        description: 'Rising voices, students and recent graduates',
+      },
+      {
+        label: 'Verified Designers',
+        href: '/designers?verified=1',
+        description: 'Portfolios reviewed and verified by Adorzia',
+      },
+      {
+        label: 'Available for Collaboration',
+        href: '/designers?available=1',
+        description: 'Designers open to new brand partnerships',
+      },
+    ],
+  },
+  {
+    label: 'Brands',
+    href: '/brands',
+    menu: [
+      {
+        label: 'All Brands',
+        href: '/brands',
+        description: 'Discover fashion houses and independent labels',
+      },
+      {
+        label: 'Verified Brands',
+        href: '/brands?verified=1',
+        description: 'Brands with confirmed identity and credentials',
+      },
+      {
+        label: 'Seeking Designers',
+        href: '/brands?seeking=1',
+        description: 'Brands actively looking for creative partners',
+      },
+      {
+        label: 'Latest Collections',
+        href: '/collections',
+        description: 'Recent work from brands across the ecosystem',
+      },
+    ],
+  },
+  {
+    label: 'Collections',
+    href: '/collections',
+    menu: [
+      {
+        label: 'All Collections',
+        href: '/collections',
+        description: 'Browse couture, ready-to-wear and textile work',
+      },
+      {
+        label: 'Couture',
+        href: '/collections?category=Couture',
+        description: 'Statement craftsmanship and eveningwear',
+      },
+      {
+        label: 'Bridal',
+        href: '/collections?category=Bridal',
+        description: 'Ceremony and celebration collections',
+      },
+      {
+        label: 'Ready-to-Wear',
+        href: '/collections?category=Ready-to-Wear',
+        description: 'Contemporary wardrobes and seasonal lines',
+      },
+      {
+        label: 'Digital Design Passports',
+        href: '/design-passport',
+        description: 'Verified records of creative authorship',
+      },
+    ],
+  },
+  {
+    label: 'Collaborations',
+    href: '/collaborations',
+    menu: [
+      {
+        label: 'Overview',
+        href: '/collaborations',
+        description: 'Creative partnerships across the Adorzia ecosystem',
+      },
+      {
+        label: 'Open Opportunities',
+        href: '/opportunities',
+        description: 'Briefs seeking designers and creative partners',
+      },
+      {
+        label: 'Design Passports',
+        href: '/design-passport',
+        description: 'Verified attribution for collaborative work',
+      },
+      {
+        label: 'StyleBoxes',
+        href: '/styleboxes',
+        description: 'Curated creative direction and references',
+      },
+    ],
+  },
+  {
+    label: 'Spotlight',
+    href: '/spotlight',
+    menu: [
+      {
+        label: 'Adorzia Spotlight',
+        href: '/spotlight',
+        description: 'Standout talent selected by the community',
+      },
+      {
+        label: 'Emerging Talent',
+        href: '/designers/emerging-talent',
+        description: 'Meet the next generation of fashion voices',
+      },
+      {
+        label: 'Styleathon',
+        href: styleathonUrl,
+        description: 'A platform for rising designers to be seen',
+      },
+      {
+        label: 'Fashion Films',
+        href: '/fashion-films',
+        description: 'Moving image and behind-the-scenes stories',
+      },
+    ],
+  },
+  {
+    label: 'Editorial',
+    href: '/editorial',
+    menu: [
+      {
+        label: 'The Journal',
+        href: '/editorial',
+        description: 'Fashion, craft and the people moving it forward',
+      },
+      {
+        label: 'The Rise of Digital Design Passports',
+        href: '/editorial/digital-design-passports',
+        description: 'How verified authorship is reshaping fashion',
+      },
+      {
+        label: 'Inside Styleathon 2026',
+        href: '/editorial/styleathon-2026',
+        description: 'A closer look at the emerging talent platform',
+      },
+      {
+        label: 'Meet the Emerging Talent Fellows',
+        href: '/editorial/emerging-talent-fellows',
+        description: 'Introducing the voices shaping what comes next',
+      },
+    ],
+  },
 ];
 
 export const SIGN_IN_LINKS: readonly AuthMenuLink[] = [
@@ -49,18 +234,22 @@ export const SIGN_IN_LINKS: readonly AuthMenuLink[] = [
   },
 ];
 
+/**
+ * Header join actions in display order: outlined brand first, then the
+ * burgundy designer call to action.
+ */
 export const JOIN_LINKS: readonly AuthMenuLink[] = [
-  {
-    label: 'Join as Designer',
-    href: `${studioUrl}/join`,
-    description: 'Showcase your work and get discovered',
-    icon: Palette,
-  },
   {
     label: 'Join as Brand',
     href: `${brandsUrl}/join`,
     description: 'Find standout design partners',
     icon: Store,
+  },
+  {
+    label: 'Join as Designer',
+    href: `${studioUrl}/join`,
+    description: 'Showcase your work and get discovered',
+    icon: Palette,
   },
 ];
 
@@ -209,7 +398,7 @@ export const SITE_SEARCH_ITEMS: readonly SiteSearchItem[] = [
   },
   {
     id: 'collection-velvet-noir',
-    label: 'Velvet Noir — Look 04',
+    label: 'Velvet Noir · Look 04',
     description: 'Eveningwear · 12 looks',
     href: '/collections/velvet-noir',
     category: 'Collections',

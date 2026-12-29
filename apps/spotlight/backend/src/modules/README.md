@@ -1,6 +1,6 @@
 # Backend Modules
 
-This directory hosts domain modules. No business modules exist yet — only the
+This directory hosts domain modules. No business modules exist yet, only the
 `auth` probe module that exercises Keycloak token verification.
 
 ## Domain-Driven module layout

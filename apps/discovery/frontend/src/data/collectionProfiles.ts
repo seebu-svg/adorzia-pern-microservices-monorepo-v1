@@ -124,6 +124,23 @@ export interface CollectionBehindScenes {
   tone: string;
 }
 
+export interface CollectionCampaignShot {
+  number: string;
+  title: string;
+  caption: string;
+  format: string;
+  tone: string;
+}
+
+export interface CollectionCampaign {
+  theme: string;
+  photographer: string;
+  stylist: string;
+  location: string;
+  summary: string;
+  shots: readonly CollectionCampaignShot[];
+}
+
 export interface CollectionFilm {
   title: string;
   category: string;
@@ -157,6 +174,9 @@ export interface CollectionProfile extends DirectoryCollection {
   contributors: readonly CollectionContributor[];
   passports: readonly CollectionPassport[];
   behindScenes: readonly CollectionBehindScenes[];
+  campaign: CollectionCampaign;
+  nameStory: string;
+  seasonNote: string;
   films: readonly CollectionFilm[];
   editorial: readonly CollectionEditorialFeature[];
   website: string;
@@ -199,15 +219,15 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
     startingPoint: 'Cathedral light at late afternoon',
     mood: 'Ceremonial, quiet and deliberately slow.',
     inspiration: [
-      'The collection began with a single photograph of light falling across stone — a study in contrast that guided every silhouette.',
+      'The collection began with a single photograph of light falling across stone: a study in contrast that guided every silhouette.',
       'Architectural pleating and long, clean lines carry that light through the line-up, while hand embroidery adds depth only up close.',
     ],
     keywords: ['Light', 'Sculpture', 'Handwork', 'Ceremony'],
     story: [
       'Each piece was developed over months of toile fittings, with the atelier refining proportion until the silhouette sat exactly right.',
-      'Hand finishing runs through every look — from rolled hems to embroidered motifs stitched slowly, one thread at a time.',
+      'Hand finishing runs through every look, from rolled hems to embroidered motifs stitched slowly, one thread at a time.',
     ],
-    quote: 'Light is the first material — everything else follows.',
+    quote: 'Light is the first material: everything else follows.',
     lookTitles: [
       'Opening Column',
       'Gilded Cape',
@@ -239,7 +259,7 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
     startingPoint: 'A veil caught in the wind',
     mood: 'Luminous, tender and composed.',
     inspiration: [
-      'The starting point was a single veil moving in the wind — light fabric that keeps its shape only in motion.',
+      'The starting point was a single veil moving in the wind: light fabric that keeps its shape only in motion.',
       'Corsetry and tulle are worked together so structure disappears into softness, with pearl and lace details placed by hand.',
     ],
     keywords: ['Veil', 'Pearl', 'Tulle', 'Vow'],
@@ -248,7 +268,7 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
       'Lace is appliquéd by hand and each hem is rolled and stitched slowly, so the dress feels light on the day and keeps well beyond it.',
     ],
     quote:
-      'A wedding dress should carry the person wearing it — not the other way around.',
+      'A wedding dress should carry the person wearing it, not the other way around.',
     lookTitles: [
       'First Veil',
       'Pearl Corset',
@@ -272,7 +292,7 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
     startingPoint: 'The shimmer of evening light on water',
     mood: 'Festive, fluid and effortless.',
     inspiration: [
-      'The collection draws on the way evening light moves on water — colour layered over colour with a quiet shimmer.',
+      'The collection draws on the way evening light moves on water: colour layered over colour with a quiet shimmer.',
       'Fluid georgette carries zardozi motifs placed by hand at the shoulder, cuff and hem, balancing richness with ease.',
     ],
     keywords: ['Zardozi', 'Drape', 'Festive', 'Gold'],
@@ -281,7 +301,7 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
       'Each drop is produced in small runs, with artisan partners credited for every embroidered panel.',
     ],
     quote:
-      'Everyday luxury should feel effortless — craft you reach for again and again.',
+      'Everyday luxury should feel effortless: craft you reach for again and again.',
     lookTitles: [
       'Emerald Kaftan',
       'Gold Zardozi Tunic',
@@ -315,10 +335,10 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
     keywords: ['Everyday', 'Tailoring', 'Softness', 'Structure'],
     story: [
       'Patterns are developed in-house and tested through fittings, balancing structure with an easy, lived-in hand.',
-      'Fabric studies come first — weight, wash and drape — before a single garment is cut in the studio.',
+      'Fabric studies come first, covering weight, wash and drape, before a single garment is cut in the studio.',
     ],
     quote:
-      'Good design belongs in real life — clothes worn often and remembered for how they feel.',
+      'Good design belongs in real life: clothes worn often and remembered for how they feel.',
     lookTitles: [
       'The Everyday Coat',
       'Washed Silk Shirt',
@@ -346,7 +366,7 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
     startingPoint: 'The line of a bench-cut shoulder',
     mood: 'Assured, modern and understated.',
     inspiration: [
-      'The collection was shaped around a single tailoring detail — the line of a shoulder cut away from the body.',
+      'The collection was shaped around a single tailoring detail: the line of a shoulder cut away from the body.',
       'Eased construction and lighter canvases carry that idea into every jacket, with cloth chosen for movement and drape.',
     ],
     keywords: ['Tailoring', 'Ease', 'Structure', 'Cloth'],
@@ -355,7 +375,7 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
       'Each jacket is cut, canvassed and pressed slowly, with fittings used to refine balance and proportion.',
     ],
     quote:
-      'Tailoring is a conversation between structure and ease — confidence without noise.',
+      'Tailoring is a conversation between structure and ease: confidence without noise.',
     lookTitles: [
       'The Unstructured Jacket',
       'Ease Suit',
@@ -379,7 +399,7 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
     startingPoint: 'A single loom and a bundle of raw cotton',
     mood: 'Earthy, tactile and deeply human.',
     inspiration: [
-      'The collection began at the loom — a study of plain weave, natural dye and the quiet rhythm of the shuttle.',
+      'The collection began at the loom: a study of plain weave, natural dye and the quiet rhythm of the shuttle.',
       'Undyed cotton and indigo are worked together in panels and drapes, letting the hand of the maker stay visible.',
     ],
     keywords: ['Loom', 'Indigo', 'Natural dye', 'Thread'],
@@ -388,7 +408,7 @@ const COLLECTION_VOICES: Record<CollectionCategory, CollectionVoice> = {
       'Patterns follow the loom rather than forcing it, so selvedges, fringes and irregularities remain part of the design.',
     ],
     quote:
-      'Every thread carries a story — design should honour the hands behind the cloth.',
+      'Every thread carries a story: design should honour the hands behind the cloth.',
     lookTitles: [
       'Raw Selvedge Drape',
       'Indigo Wrap',
@@ -486,8 +506,12 @@ function findBrand(slug: string): DirectoryBrand | null {
   return BRAND_DIRECTORY.find((brand) => brand.slug === slug) ?? null;
 }
 
-function collectionPassportId(collection: DirectoryCollection, offset: number) {
-  const seed = 613 + collection.name.length * 41 + offset * 173;
+function collectionPassportId(
+  collection: DirectoryCollection,
+  index: number,
+  offset: number,
+) {
+  const seed = 1000 + index * 10 + offset;
   return `ADZ-${collection.year}-${String(seed).padStart(4, '0')}`;
 }
 
@@ -633,7 +657,7 @@ function buildCollectionProfile(
 
   const passports: CollectionPassport[] = voice.signatures.map(
     (piece, passportIndex) => ({
-      id: collectionPassportId(collection, passportIndex),
+      id: collectionPassportId(collection, index, passportIndex),
       piece,
       collection: collection.name,
       issued: `${PASSPORT_ISSUED_DAYS[passportIndex % PASSPORT_ISSUED_DAYS.length] ?? PASSPORT_ISSUED_DAYS[0]} ${collection.year}`,
@@ -655,7 +679,7 @@ function buildCollectionProfile(
         creationIndex === 0
           ? collection.tone
           : studioTone(index + creationIndex + 1, collection.tone),
-      passportId: collectionPassportId(collection, creationIndex),
+      passportId: collectionPassportId(collection, index, creationIndex),
     }),
   );
 
@@ -688,10 +712,10 @@ function buildCollectionProfile(
       role: MATERIAL_ROLES[materialIndex] ?? MATERIAL_ROLES[0],
       note:
         materialIndex === 0
-          ? `${name} leads the line-up — chosen for a ${moodLead} hand and a ${paletteLead} palette.`
+          ? `${name} leads the line-up, chosen for a ${moodLead} hand and a ${paletteLead} palette.`
           : materialIndex === 1
             ? `${name} gives the silhouettes their shape, built up through toile fittings in the ${house.city} atelier.`
-            : `${name} finishes every look — ${(voice.finishes[0] ?? '').toLowerCase()} and other details applied by hand.`,
+            : `${name} finishes every look: ${(voice.finishes[0] ?? '').toLowerCase()} and other details applied by hand.`,
       tone:
         materialIndex === 0
           ? collection.tone
@@ -719,7 +743,7 @@ function buildCollectionProfile(
     {
       step: '04',
       title: 'Finishing & fittings',
-      description: `Final fittings and hand finishes — ${voice.craft} — complete each look in the ${house.city} atelier.`,
+      description: `Final fittings and hand finishes, including ${voice.craft}, complete each look in the ${house.city} atelier.`,
     },
   ];
 
@@ -767,6 +791,41 @@ function buildCollectionProfile(
     },
   );
 
+  const campaignPhotographer =
+    contributors.find((entry) => entry.role === 'Campaign Photographer')
+      ?.name ?? CONTRIBUTOR_NAMES[1];
+  const campaignStylist =
+    contributors.find((entry) => entry.role === 'Fashion Stylist')?.name ??
+    CONTRIBUTOR_NAMES[0];
+  const campaignFormats = ['Landscape', 'Still life', 'Contact sheet'] as const;
+  const campaignShots: CollectionCampaignShot[] = [
+    {
+      number: '01',
+      title: `${collection.name} · Campaign Key Visual`,
+      caption: `${campaignPhotographer} frames ${collection.name} around ${voice.startingPoint.toLowerCase()}, with styling led by ${campaignStylist}.`,
+      format: 'Portrait',
+      tone: collection.tone,
+    },
+    ...voice.signatures.map((piece, shotIndex) => ({
+      number: String(shotIndex + 2).padStart(2, '0'),
+      title: `${piece} on location`,
+      caption: `A ${(campaignFormats[shotIndex] ?? 'Portrait').toLowerCase()} study of ${piece}, shot in ${house.city} for the ${collection.season} campaign.`,
+      format: campaignFormats[shotIndex] ?? 'Portrait',
+      tone: studioTone(index + shotIndex + 3, collection.tone),
+    })),
+  ];
+  const conceptLine = voice.concept.replace(/\.$/, '').toLowerCase();
+  const campaign: CollectionCampaign = {
+    theme: `${voice.mood} Framed around ${voice.startingPoint.toLowerCase()}.`,
+    photographer: campaignPhotographer,
+    stylist: campaignStylist,
+    location: house.country ? `${house.city}, ${house.country}` : house.city,
+    summary: `Campaign photography for ${collection.name}, shot in ${house.city} and built around the concept that shaped the collection: ${conceptLine}.`,
+    shots: campaignShots,
+  };
+  const nameStory = `${collection.name} takes its name from ${voice.startingPoint.toLowerCase()}: the starting point that guided the ${collection.category.toLowerCase()} line-up for ${collection.season}.`;
+  const seasonNote = `${collection.name} was released by ${house.name} for ${collection.season} in ${collection.year}, presented as ${collection.archive ? 'a released archive chapter' : 'a current collection'} with ${collection.lookCount} looks.`;
+
   const behindScenes: CollectionBehindScenes[] = [
     {
       title: `Inside the ${house.name} studio`,
@@ -778,7 +837,7 @@ function buildCollectionProfile(
     {
       title: 'Pattern room notes',
       stage: 'Work in progress',
-      description: `Toiles, chalk lines and fittings — the slow work of getting ${voice.concept.toLowerCase()} right.`,
+      description: `Toiles, chalk lines and fittings: the slow work of getting ${voice.concept.toLowerCase()} right.`,
       medium: 'Archive prints',
       tone: studioTone(index + 2, collection.tone),
     },
@@ -793,7 +852,7 @@ function buildCollectionProfile(
 
   const films: CollectionFilm[] = [
     {
-      title: `${collection.name} — ${collection.season} Campaign Film`,
+      title: `${collection.name} · ${collection.season} Campaign Film`,
       category: 'Campaign film',
       duration: '02:18',
       description: `The campaign film for ${collection.name}, shot on location in ${house.city} and built around the mood of the collection: ${moodLead}.`,
@@ -802,7 +861,7 @@ function buildCollectionProfile(
       title: `Inside the Atelier: The Making of ${collection.name}`,
       category: 'Behind the scenes',
       duration: '05:36',
-      description: `From first sketch to final fitting — a quiet look inside the ${house.city} atelier and the hands behind ${collection.name}.`,
+      description: `From first sketch to final fitting: a quiet look inside the ${house.city} atelier and the hands behind ${collection.name}.`,
     },
   ];
 
@@ -824,7 +883,7 @@ function buildCollectionProfile(
     {
       type: 'Lookbook feature',
       title: `${collection.name} up close`,
-      description: `A close reading of the ${collection.season} line-up — silhouette notes, materials and the credits behind every look.`,
+      description: `A close reading of the ${collection.season} line-up: silhouette notes, materials and the credits behind every look.`,
       slug: `${collection.slug}-lookbook`,
       date: '21 Nov 2025',
     },
@@ -841,7 +900,7 @@ function buildCollectionProfile(
 
   const shareUrl = `https://adorzia.com/collections/${collection.slug}`;
   const shareTitle = encodeURIComponent(
-    `${collection.name} — ${collection.season} · ${house.name}`,
+    `${collection.name} · ${collection.season} · ${house.name}`,
   );
   const shareLinks: CollectionShareLink[] = [
     {
@@ -897,6 +956,9 @@ function buildCollectionProfile(
     contributors,
     passports,
     behindScenes,
+    campaign,
+    nameStory,
+    seasonNote,
     films,
     editorial,
     website,

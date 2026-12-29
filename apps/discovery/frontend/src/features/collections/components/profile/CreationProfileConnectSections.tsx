@@ -1,16 +1,12 @@
 import { useState } from 'react';
 import {
-  ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Check,
   Copy,
-  ExternalLink,
   Frame,
   Layers,
   Share2,
   ShoppingBag,
-  Sparkles,
   Star,
 } from 'lucide-react';
 
@@ -27,7 +23,7 @@ function relatedHref(creation: RelatedCreation) {
   return `/collections/${creation.collectionSlug}/${creation.slug}`;
 }
 
-/** 11 — Related creations. */
+/** 10: Related creations. */
 export function RelatedCreationsSection({
   creations,
 }: {
@@ -73,10 +69,6 @@ export function RelatedCreationsSection({
                 <h3 className="font-display text-2xl leading-snug">
                   {creation.name}
                 </h3>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="mt-1 size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                />
               </div>
               <p className="mt-2 text-[.64rem] font-semibold uppercase tracking-[.14em] text-stone-400">
                 {creation.collectionName} · {creation.houseName}
@@ -86,10 +78,6 @@ export function RelatedCreationsSection({
               </p>
               <span className="mt-4 inline-flex items-center gap-1 border-t border-stone-100 pt-3 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
                 View creation
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-3.5 transition group-hover:translate-x-0.5"
-                />
               </span>
             </div>
           </a>
@@ -99,8 +87,8 @@ export function RelatedCreationsSection({
   );
 }
 
-/** 12 — Explore the full collection. */
-export function ExploreCollectionSection({
+/** 03: Collection information. */
+export function CreationCollectionInfoSection({
   profile,
 }: {
   profile: CreationProfile;
@@ -116,14 +104,14 @@ export function ExploreCollectionSection({
     <section
       id="creation-collection"
       className="section-space scroll-mt-24 border-y border-stone-200 bg-[#f7f4ef]"
-      aria-labelledby="creation-collection-heading"
+      aria-labelledby="creation-collection-info-heading"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          headingId="creation-collection-heading"
+          headingId="creation-collection-info-heading"
           kicker="Where It Sits"
-          title="Explore Full Collection"
-          description={`${profile.name} is one piece of a wider line-up. Open ${collection.name} for the lookbook, story and every credited creation.`}
+          title="Collection Information"
+          description={`${profile.name} is one piece of a wider line-up: ${collection.name}, released for ${collection.season}.`}
         />
 
         <article className="mt-8 overflow-hidden rounded-[1.75rem] border border-stone-200 bg-white">
@@ -183,7 +171,6 @@ export function ExploreCollectionSection({
                 ) : null}
                 {collection.trending ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#f7f4ef] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-stone-600">
-                    <Sparkles aria-hidden="true" className="size-3.5" />
                     Trending collection
                   </span>
                 ) : null}
@@ -195,7 +182,6 @@ export function ExploreCollectionSection({
                 ) : null}
                 {collection.collaborative ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4ece2] px-3 py-1 text-[.62rem] font-semibold uppercase tracking-[.14em] text-[#800020]">
-                    <Sparkles aria-hidden="true" className="size-3.5" />
                     Brand × Designer collaboration
                   </span>
                 ) : null}
@@ -209,11 +195,9 @@ export function ExploreCollectionSection({
               <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
                 <a href={collection.href} className="cta-primary">
                   Explore Full Collection
-                  <ArrowRight aria-hidden="true" className="size-4" />
                 </a>
                 <a href={collection.categoryHref} className="section-link">
                   All {collection.category} collections
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
                 </a>
               </div>
             </div>
@@ -230,8 +214,8 @@ export function ExploreCollectionSection({
   );
 }
 
-/** 13 — Share creation and visit the official brand product page. */
-export function ShareCreationSection({
+/** 11: Official brand product link and sharing. */
+export function CreationProductLinkSection({
   profile,
 }: {
   profile: CreationProfile;
@@ -249,19 +233,71 @@ export function ShareCreationSection({
 
   return (
     <section
-      id="share-creation"
+      id="creation-product"
       className="section-space scroll-mt-24"
-      aria-labelledby="creation-share-heading"
+      aria-labelledby="creation-product-heading"
     >
       <SectionHeading
-        headingId="creation-share-heading"
-        kicker="Pass It On"
-        title="Share Creation & Visit Official Brand Product Page"
-        description={`Send ${profile.name} to your circle, or continue to ${profile.houseIdentity.name} to see the piece on the official product page.`}
+        headingId="creation-product-heading"
+        kicker="Official Channel"
+        title="Official Brand Product Link"
+        description={`Continue to ${profile.houseIdentity.name} to see ${profile.name} on the official brand product page, or share it with your circle.`}
       />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <article className="flex flex-col rounded-[1.75rem] border border-stone-200 bg-white p-6 sm:p-8">
+          <div className="flex items-center gap-4">
+            <span className="grid size-12 flex-none place-items-center rounded-full bg-[#f4ece2] text-[#800020]">
+              <ShoppingBag aria-hidden="true" className="size-5" />
+            </span>
+            <div>
+              <p className="eyebrow">Official Brand Product Page</p>
+              <p className="mt-0.5 text-sm text-stone-500">
+                {profile.verified
+                  ? 'Verified official channel'
+                  : 'House product listing'}
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-6 break-words font-display text-3xl leading-tight text-stone-900">
+            {profile.productHost}
+          </p>
+          <p className="mt-3 text-sm leading-7 text-stone-600">
+            Availability, sizing and appointments for {profile.name} are handled
+            by {profile.houseIdentity.name} on the official brand product page.
+          </p>
+
+          <div className="mt-auto flex flex-wrap gap-3 pt-6">
+            <a
+              href={profile.productUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="cta-primary"
+            >
+              Visit Official Brand Product Page
+            </a>
+            <a href={profile.collection.href} className="cta-secondary">
+              Explore Full Collection
+            </a>
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-6 border-t border-stone-100 pt-5">
+            <a href={profile.website} target="_blank" rel="noreferrer">
+              <span className="section-link">
+                {profile.houseIdentity.name} website
+              </span>
+            </a>
+            <a href="/collections" className="section-link">
+              Browse collections
+            </a>
+          </div>
+        </article>
+
+        <article
+          id="share-creation"
+          className="flex flex-col rounded-[1.75rem] border border-stone-200 bg-white p-6 sm:p-8"
+        >
           <div className="flex items-center gap-4">
             <span
               className={`grid size-14 flex-none place-items-center rounded-full bg-gradient-to-br font-display text-xl text-white ${profile.tone}`}
@@ -285,7 +321,7 @@ export function ShareCreationSection({
           </div>
 
           <p className="mt-5 text-sm leading-7 text-stone-600">
-            Share {profile.name} with your circle — a direct link to the
+            Share {profile.name} with your circle: a direct link to the
             creation, its gallery and its design passport on Adorzia.
           </p>
 
@@ -342,66 +378,10 @@ export function ShareCreationSection({
                     />
                     {link.label}
                   </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                  />
                 </a>
               </li>
             ))}
           </ul>
-        </article>
-
-        <article className="flex flex-col rounded-[1.75rem] border border-stone-200 bg-white p-6 sm:p-8">
-          <div className="flex items-center gap-4">
-            <span className="grid size-12 flex-none place-items-center rounded-full bg-[#f4ece2] text-[#800020]">
-              <ShoppingBag aria-hidden="true" className="size-5" />
-            </span>
-            <div>
-              <p className="eyebrow">Official Brand Product Page</p>
-              <p className="mt-0.5 text-sm text-stone-500">
-                {profile.verified
-                  ? 'Verified official channel'
-                  : 'House product listing'}
-              </p>
-            </div>
-          </div>
-
-          <p className="mt-6 break-words font-display text-3xl leading-tight text-stone-900">
-            {profile.productHost}
-          </p>
-          <p className="mt-3 text-sm leading-7 text-stone-600">
-            Availability, sizing and appointments for {profile.name} are handled
-            by {profile.houseIdentity.name} on the official brand product page.
-          </p>
-
-          <div className="mt-auto flex flex-wrap gap-3 pt-6">
-            <a
-              href={profile.productUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="cta-primary"
-            >
-              Visit Official Brand Product Page
-              <ExternalLink aria-hidden="true" className="size-4" />
-            </a>
-            <a href={profile.collection.href} className="cta-secondary">
-              Explore Full Collection
-            </a>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-6 border-t border-stone-100 pt-5">
-            <a href={profile.website} target="_blank" rel="noreferrer">
-              <span className="section-link">
-                {profile.houseIdentity.name} website
-                <ArrowUpRight aria-hidden="true" className="size-4" />
-              </span>
-            </a>
-            <a href="/collections" className="section-link">
-              Browse collections
-              <ArrowUpRight aria-hidden="true" className="size-4" />
-            </a>
-          </div>
         </article>
       </div>
     </section>
@@ -437,7 +417,6 @@ export function CreationNotFound({
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href={`/collections/${collectionSlug}`} className="cta-primary">
             View the Collection
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
           <a href="/collections" className="cta-secondary">
             Explore All Collections

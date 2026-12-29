@@ -159,7 +159,7 @@ const SPECIALISATION_VOICES: Record<
       'Hand-finished silks, structured crinoline and heirloom embroidery.',
     palette: 'Ivory, oxblood and warm antique gold.',
     philosophy:
-      'Clothing should feel like a kept promise — precise, personal and made to last beyond the season.',
+      'Clothing should feel like a kept promise: precise, personal and made to last beyond the season.',
     pieces: [
       'First Light Gown',
       'Oxblood Column',
@@ -175,7 +175,7 @@ const SPECIALISATION_VOICES: Record<
     materials: 'Hand-embroidered tulle, tissue silk and pearl detailing.',
     palette: 'Champagne, blush ivory and soft rose gold.',
     philosophy:
-      'A wedding dress should carry the person wearing it — not the other way around.',
+      'A wedding dress should carry the person wearing it, not the other way around.',
     pieces: ['Vow', 'Luminous Veil', 'Pearl Corset', 'Rose Court'],
     collections: ['Letters to the Bride', 'Soft Vows', 'Heirloom Romance'],
   },
@@ -186,7 +186,7 @@ const SPECIALISATION_VOICES: Record<
     materials: 'Washed cotton, summer wool and recycled silk blends.',
     palette: 'Stone, ink and muted olive.',
     philosophy:
-      'Good design belongs in real life — clothes that are worn often and remembered for how they feel.',
+      'Good design belongs in real life: clothes that are worn often and remembered for how they feel.',
     pieces: ['The Quiet Form', 'Everyday Coat', 'Study in Grey', 'Second Skin'],
     collections: [
       'Notes on Daily Dressing',
@@ -201,7 +201,7 @@ const SPECIALISATION_VOICES: Record<
     materials: 'Wool suiting, textured linen and hand-finished leather.',
     palette: 'Charcoal, sand and deep forest green.',
     philosophy:
-      'Tailoring is a conversation between structure and ease — confidence without noise.',
+      'Tailoring is a conversation between structure and ease: confidence without noise.',
     pieces: [
       'The Unstructured Jacket',
       'After Hours Suit',
@@ -217,7 +217,7 @@ const SPECIALISATION_VOICES: Record<
     materials: 'Hand-loomed silk, zardozi embroidery and fluid georgette.',
     palette: 'Emerald, deep burgundy and muted gold.',
     philosophy:
-      'Everyday luxury should feel effortless — craftsmanship embedded into pieces you reach for again and again.',
+      'Everyday luxury should feel effortless: craftsmanship embedded into pieces you reach for again and again.',
     pieces: [
       'Silk Route Tunic',
       'Gold Thread Kaftan',
@@ -233,7 +233,7 @@ const SPECIALISATION_VOICES: Record<
     materials: 'Indigo-dyed cotton, natural fibres and hand-loomed textiles.',
     palette: 'Indigo, terracotta and raw unbleached cream.',
     philosophy:
-      'Every thread carries a story — design should honour the hands and traditions behind the cloth.',
+      'Every thread carries a story: design should honour the hands and traditions behind the cloth.',
     pieces: ['Woven Memory', 'Indigo Study', 'Terracotta Drape', 'Loom Song'],
     collections: [
       'Heritage, Rewoven',
@@ -248,7 +248,7 @@ const SPECIALISATION_VOICES: Record<
     materials: 'Deadstock fabric, regenerative fibres and plant-based dyes.',
     palette: 'Moss, clay and undyed ecru.',
     philosophy:
-      'The most sustainable garment is the one you keep wearing — beauty with responsibility built in.',
+      'The most sustainable garment is the one you keep wearing: beauty with responsibility built in.',
     pieces: [
       'Circular Coat',
       'Regenerative Linen Dress',
@@ -265,7 +265,7 @@ const SPECIALISATION_VOICES: Record<
       'Vegetable-tanned leather, recycled brass and hand-turned resin.',
     palette: 'Onyx, pearl white and burnished bronze.',
     philosophy:
-      'Accessories are the punctuation of a look — small objects that carry immense character.',
+      'Accessories are the punctuation of a look: small objects that carry immense character.',
     pieces: ['Sculpted Bag 01', 'Ear Study', 'Bronze Cuff', 'Pearl Clasp'],
     collections: ['Form & Silence', 'Small Objects', 'Modern Artefacts'],
   },
@@ -374,8 +374,12 @@ function slugify(value: string) {
     .replace(/(^-|-$)/g, '');
 }
 
-function passportId(designer: DirectoryDesigner, index: number) {
-  const seed = 417 + designer.name.length * 31 + index * 137;
+function passportId(
+  designer: DirectoryDesigner,
+  rosterIndex: number,
+  offset: number,
+) {
+  const seed = 6000 + rosterIndex * 10 + offset;
   return `ADZ-${designer.joinedYear}-${String(seed).padStart(4, '0')}`;
 }
 
@@ -402,8 +406,8 @@ function buildProfile(
       role: brandIndex === 0 ? 'Design collaborator' : 'Guest designer',
       period:
         brandIndex === 0
-          ? `${designer.joinedYear} — Present`
-          : `${designer.joinedYear - 1} — ${designer.joinedYear}`,
+          ? `${designer.joinedYear}–Present`
+          : `${designer.joinedYear - 1}–${designer.joinedYear}`,
     }));
 
   const portfolio: PortfolioPiece[] = voice.pieces.map((title, pieceIndex) => ({
@@ -441,7 +445,7 @@ function buildProfile(
         brandsWorkedWith[creditIndex % brandsWorkedWith.length]?.name ??
         `${designer.name} Studio`,
       year: String(designer.joinedYear + (creditIndex % 2)),
-      passportId: passportId(designer, creditIndex),
+      passportId: passportId(designer, index, creditIndex),
     }));
 
   const passports: PassportRecord[] = credits.map((credit, passportIndex) => ({
@@ -493,12 +497,12 @@ function buildProfile(
     {
       qualification: 'BA (Hons) Fashion Design',
       institution: `${designer.city} School of Fashion & Textile Design`,
-      period: `${designer.joinedYear - 5} — ${designer.joinedYear - 2}`,
+      period: `${designer.joinedYear - 5}–${designer.joinedYear - 2}`,
     },
     {
       qualification: 'Foundation Diploma in Art & Design',
       institution: `${designer.country} Institute of Creative Arts`,
-      period: `${designer.joinedYear - 6} — ${designer.joinedYear - 5}`,
+      period: `${designer.joinedYear - 6}–${designer.joinedYear - 5}`,
     },
   ];
 
@@ -506,24 +510,24 @@ function buildProfile(
     {
       role: 'Founder & Creative Director',
       company: `${designer.name} Studio`,
-      period: `${Math.max(designer.joinedYear - 1, 2018)} — Present`,
+      period: `${Math.max(designer.joinedYear - 1, 2018)}–Present`,
     },
     {
       role: `Senior ${designer.specialisation} Designer`,
       company: brandsWorkedWith[0]?.name ?? 'Independent Studio',
-      period: `${designer.joinedYear - 3} — ${designer.joinedYear - 1}`,
+      period: `${designer.joinedYear - 3}–${designer.joinedYear - 1}`,
     },
     {
       role: 'Design Assistant',
       company: brandsWorkedWith[1]?.name ?? 'Independent Atelier',
-      period: `${designer.joinedYear - 5} — ${designer.joinedYear - 3}`,
+      period: `${designer.joinedYear - 5}–${designer.joinedYear - 3}`,
     },
   ];
 
   const awards: AwardEntry[] = [
     {
       year: '2026',
-      title: 'Adorzia Spotlight — Designer to Watch',
+      title: 'Adorzia Spotlight · Designer to Watch',
       organisation: 'Adorzia',
     },
     {
@@ -534,7 +538,7 @@ function buildProfile(
     designer.emerging
       ? {
           year: '2025',
-          title: 'Emerging Talent Showcase — Selected Designer',
+          title: 'Emerging Talent Showcase · Selected Designer',
           organisation: 'Adorzia',
         }
       : {
@@ -579,7 +583,7 @@ function buildProfile(
       title: `Inside ${designer.name}'s Studio`,
       category: 'Behind the scenes',
       duration: '05:48',
-      description: `A quiet portrait of the ${designer.city} studio — sketchbooks, fittings and the hands behind the work.`,
+      description: `A quiet portrait of the ${designer.city} studio: sketchbooks, fittings and the hands behind the work.`,
     },
     {
       title: `The Making of ${voice.collections[0] ?? 'the Collection'}`,

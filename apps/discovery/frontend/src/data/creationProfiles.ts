@@ -129,7 +129,7 @@ export interface CreationProfile {
 }
 
 const CARE_NOTES: Record<CollectionCategory, string> = {
-  Couture: 'Dry clean only — hand finishes are protected in cleaning.',
+  Couture: 'Dry clean only: hand finishes are protected in cleaning.',
   Bridal: 'Dry clean only, then stored flat away from strong light.',
   'Luxury Pret': 'Dry clean recommended to preserve hand embroidery.',
   'Ready-to-Wear': 'Cold gentle wash or dry clean, then dried flat.',
@@ -168,9 +168,9 @@ function buildGallery(
   const type = creation.type.toLowerCase();
 
   const captions: Record<(typeof GALLERY_VIEWS)[number], string> = {
-    'Front view': `${creation.name} from the front — the full ${type} silhouette as photographed for ${collection.name}.`,
+    'Front view': `${creation.name} from the front: the full ${type} silhouette as photographed for ${collection.name}.`,
     'Back view': `The reverse of ${creation.name}, showing how ${fabric.toLowerCase()} falls from the shoulder.`,
-    'Fabric detail': `A close study of ${fabric.toLowerCase()} — ${finish.toLowerCase()} worked by hand in the ${city} atelier.`,
+    'Fabric detail': `A close study of ${fabric.toLowerCase()}: ${finish.toLowerCase()} worked by hand in the ${city} atelier.`,
     'Construction study': `Seams, lining and internal finishing mapped across ${creation.name}, panel by panel.`,
     'In motion': `${creation.name} moving on the body, cut for the ${collection.season.toLowerCase()} line-up.`,
     'Styling look': `${creation.name} styled within the ${collection.name} line-up by the ${collection.houseIdentity.name} studio.`,
@@ -204,7 +204,7 @@ function buildTechniques(
         ? `${finish} is applied by hand across every ${creation.name.toLowerCase()} and checked against the toile.`
         : index === 1
           ? `${finish} carries ${materialAt(collection, 1, 'the cloth').toLowerCase()} through the construction, holding shape without stiffening it.`
-          : `${finish} finishes the piece — seams, edges and ${materialAt(collection, 2, 'surface detail').toLowerCase()} detailed in the ${collection.houseIdentity.city} atelier.`,
+          : `${finish} finishes the piece: seams, edges and ${materialAt(collection, 2, 'surface detail').toLowerCase()} detailed in the ${collection.houseIdentity.city} atelier.`,
   }));
 }
 
@@ -402,7 +402,7 @@ function buildCreationProfile(
 
   const inspiration: CreationInspiration = {
     concept: collection.inspiration.concept,
-    statement: `${collection.inspiration.statement} ${creation.name} was developed from that research — ${creation.materials.toLowerCase()} shaped around the ${collection.category.toLowerCase()} silhouette of the wider line-up.`,
+    statement: `${collection.inspiration.statement} ${creation.name} was developed from that research: ${creation.materials.toLowerCase()} shaped around the ${collection.category.toLowerCase()} silhouette of the wider line-up.`,
     notes: collection.inspiration.notes,
     keywords: collection.inspiration.keywords.slice(0, 6),
   };
@@ -435,7 +435,7 @@ function buildCreationProfile(
   const productUrl = `${website}${productPath}`;
   const shareUrl = `https://adorzia.com${productPath}`;
   const shareTitle = encodeURIComponent(
-    `${creation.name} — ${collection.name} · ${house.name}`,
+    `${creation.name} · ${collection.name} · ${house.name}`,
   );
   const shareLinks: CreationShareLink[] = [
     {

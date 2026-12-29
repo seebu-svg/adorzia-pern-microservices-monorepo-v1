@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import type { DesignerProfile } from '../../../../data/designerProfiles';
 import {
@@ -6,7 +6,7 @@ import {
   SectionLink,
 } from '../../../landing/components/SectionHeading';
 
-/** 03 — Design specialisations and signature style. */
+/** 03: Design specialisations and signature style. */
 export function SignatureStyleSection({
   profile,
 }: {
@@ -62,7 +62,7 @@ export function SignatureStyleSection({
   );
 }
 
-/** 04 — Public portfolio of design pieces. */
+/** 04: Public portfolio of design pieces. */
 export function PublicPortfolioSection({
   profile,
 }: {
@@ -78,7 +78,9 @@ export function PublicPortfolioSection({
         kicker="Selected Work"
         title="Public Portfolio"
         description={`A selection of original pieces from ${profile.name}'s studio practice.`}
-        action={<SectionLink href="/designs">Explore the Design Gallery</SectionLink>}
+        action={
+          <SectionLink href="/designs">Explore the Design Gallery</SectionLink>
+        }
       />
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -93,10 +95,6 @@ export function PublicPortfolioSection({
             >
               <span className="collection-shape" />
               <span className="collection-number">0{index + 1}</span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="absolute right-5 top-5 z-[2] size-5 text-white/80"
-              />
             </div>
             <div className="pt-4">
               <p className="font-display text-2xl">{piece.title}</p>
@@ -114,7 +112,7 @@ export function PublicPortfolioSection({
   );
 }
 
-/** 05 — Published collections. */
+/** 05: Published collections. */
 export function PublishedCollectionsSection({
   profile,
 }: {
@@ -131,7 +129,9 @@ export function PublishedCollectionsSection({
           kicker="Full Collections"
           title="Published Collections"
           description={`Complete collections published by ${profile.name}, each with its credits and lookbook.`}
-          action={<SectionLink href="/collections">Explore Collections</SectionLink>}
+          action={
+            <SectionLink href="/collections">Explore Collections</SectionLink>
+          }
         />
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -151,10 +151,6 @@ export function PublishedCollectionsSection({
                 <span className="collection-number">
                   COLLECTION 0{index + 1}
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="absolute right-5 top-5 z-[2] size-5 text-white/80"
-                />
               </div>
               <div className="pt-4">
                 <p className="font-display text-2xl">{collection.name}</p>
@@ -173,7 +169,7 @@ export function PublishedCollectionsSection({
   );
 }
 
-/** 06 — Verified design credits. */
+/** 06: Verified design credits. */
 export function VerifiedCreditsSection({
   profile,
 }: {
@@ -212,7 +208,6 @@ export function VerifiedCreditsSection({
               className="mt-5 inline-flex items-center gap-1.5 self-start rounded-full bg-[#f7f4ef] px-3 py-1 font-mono text-[.66rem] uppercase tracking-[.08em] text-stone-600 transition hover:text-[#800020]"
             >
               {credit.passportId}
-              <ArrowRight aria-hidden="true" className="size-3" />
             </a>
           </article>
         ))}
@@ -221,7 +216,7 @@ export function VerifiedCreditsSection({
   );
 }
 
-/** 07 — Digital design passports. */
+/** 07: Digital design passports. */
 export function DigitalPassportsSection({
   profile,
 }: {
@@ -294,7 +289,6 @@ export function DigitalPassportsSection({
               </dl>
               <a href="/verify" className="section-link mt-6">
                 Verify this Design
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
               <span className="passport-stamp" aria-hidden="true">
                 ADZ
@@ -307,7 +301,6 @@ export function DigitalPassportsSection({
         <div className="mt-8">
           <a href="/verify" className="cta-outline">
             Verify a Design
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>
       </div>
@@ -315,7 +308,7 @@ export function DigitalPassportsSection({
   );
 }
 
-/** 08 — Brands worked with. */
+/** 08: Brands worked with. */
 export function BrandsWorkedWithSection({
   profile,
 }: {
@@ -349,10 +342,6 @@ export function BrandsWorkedWithSection({
                 {brand.role} · {brand.period}
               </span>
             </span>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-            />
           </a>
         ))}
       </div>
@@ -360,7 +349,7 @@ export function BrandsWorkedWithSection({
   );
 }
 
-/** 09 — Brand × designer collaborations. */
+/** 09: Brand × designer collaborations. */
 export function BrandCollaborationsSection({
   profile,
 }: {
@@ -398,10 +387,6 @@ export function BrandCollaborationsSection({
                   <span className="text-[.6rem] uppercase tracking-[.16em] text-[#e2c992]">
                     {collaboration.year} · Brand × Designer
                   </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 text-white/60 transition group-hover:text-[#e2c992]"
-                  />
                 </span>
                 <span className="mt-4 block font-display text-2xl leading-tight">
                   {collaboration.title}
@@ -417,10 +402,6 @@ export function BrandCollaborationsSection({
                 </span>
                 <span className="mt-4 inline-flex items-center gap-1 text-[.64rem] font-semibold uppercase tracking-[.14em] text-[#e2c992]">
                   View collaboration
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-3.5 transition group-hover:translate-x-0.5"
-                  />
                 </span>
               </span>
             </a>

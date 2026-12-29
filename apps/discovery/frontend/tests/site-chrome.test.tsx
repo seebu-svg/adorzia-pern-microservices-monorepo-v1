@@ -13,10 +13,15 @@ import {
 } from '../src/components/layout/siteNavigation';
 
 describe('Adorzia.com header', () => {
-  it('renders the brand logo, global navigation and community actions', () => {
+  it('renders the utility bar, brand logo, search and join actions', () => {
     const html = renderToStaticMarkup(<SiteHeader />);
 
     expect(html).toContain('<header');
+    expect(html).toContain('Where Visionaries Rise.');
+    expect(html).toContain('aria-label="Adorzia ecosystem"');
+    for (const label of ['Studio', 'Brand', 'Styleathon']) {
+      expect(html).toContain(`>${label}</a>`);
+    }
     expect(html).toContain('aria-label="Adorzia home"');
     expect(html).toContain('ADORZIA');
     expect(html).toContain('aria-label="Primary navigation"');
@@ -33,26 +38,44 @@ describe('Adorzia.com header', () => {
       expect(html).toContain(`href="${link.href}"`);
       expect(html).toContain(link.label);
     }
-    expect(html).toContain('aria-label="Global search');
-    expect(html).toContain('Verify a Design');
-    expect(html).toContain('href="/verify"');
-    expect(html).toContain('Join as Designer');
+    expect(html).toContain('role="search"');
+    expect(html).toContain('action="/search"');
+    expect(html).toContain('name="q"');
+    expect(html).toContain('aria-label="Search Adorzia"');
+    expect(html).toContain('placeholder="Discover fashion..."');
+    expect(html).not.toContain('Verify a Design');
+    expect(html).not.toContain('href="/verify"');
     expect(html).toContain('Join as Brand');
+    expect(html).toContain('Join as Designer');
     expect(html).toContain('http://localhost:3001/join');
     expect(html).toContain('http://localhost:3002/join');
+    expect(html.indexOf('Join as Brand')).toBeLessThan(
+      html.indexOf('Join as Designer'),
+    );
   });
 
-  it('renders the mobile header with hamburger, logo and search icon', () => {
+  it('uses the specified tier heights and normal document flow', () => {
+    const html = renderToStaticMarkup(<SiteHeader />);
+
+    expect(html).toContain('h-7');
+    expect(html).toContain('h-[72px]');
+    expect(html).toContain('h-11');
+    expect(html).toContain('max-w-[90rem]');
+    expect(html).toContain('size-[38px]');
+    expect(html).not.toContain('sticky');
+  });
+
+  it('renders the mobile header with logo, hamburger menu and search field underneath', () => {
     const html = renderToStaticMarkup(<SiteHeader />);
 
     expect(html).toContain('aria-label="Open navigation menu"');
     expect(html).toContain('aria-controls="site-mobile-menu"');
-    expect(html).toContain('aria-label="Global search"');
     expect(html).toContain('xl:hidden');
-    expect(html).toContain('xl:flex');
+    expect(html.match(/placeholder="Discover fashion\.\.\."/g)).toHaveLength(2);
+    expect(html).not.toContain('aria-haspopup="dialog"');
   });
 
-  it('renders the mobile drawer with navigation, verification and join actions', () => {
+  it('renders the mobile drawer with navigation and join actions', () => {
     const html = renderToStaticMarkup(
       <MobileMenu open onClose={() => {}} pathname="/" />,
     );
@@ -63,11 +86,18 @@ describe('Adorzia.com header', () => {
     for (const link of PRIMARY_NAV) {
       expect(html).toContain(link.label);
     }
-    expect(html).toContain('Verify a Design');
+    for (const label of ['Studio', 'Brand', 'Styleathon']) {
+      expect(html).toContain(`>${label}</a>`);
+    }
+    expect(html).not.toContain('Verify a Design');
+    expect(html).not.toContain('href="/verify"');
     expect(html).toContain('Designer Studio');
     expect(html).toContain('Brand Portal');
-    expect(html).toContain('Join as Designer');
     expect(html).toContain('Join as Brand');
+    expect(html).toContain('Join as Designer');
+    expect(html.indexOf('Join as Brand')).toBeLessThan(
+      html.indexOf('Join as Designer'),
+    );
   });
 
   it('marks navigation links active for their route trees', () => {

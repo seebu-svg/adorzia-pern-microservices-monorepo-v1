@@ -1,8 +1,4 @@
-import type {
-  DashboardSpan,
-  DashboardTone,
-  DashboardTrend,
-} from '@adorzia/ui';
+import type { DashboardSpan, DashboardTone, DashboardTrend } from '@adorzia/ui';
 
 import { BRANDS_IDENTITY } from '../config/navigation';
 import {
@@ -40,7 +36,8 @@ export const BRAND_WELCOME = {
   summary:
     'Five creative projects are in flight and the Resort capsule 2027 brief closes on 12 Jan with 18 applicants. Review recommended designers and keep the runway sampling review on track for 09 Jan.',
   focusLabel: "Today's focus",
-  focus: 'Review 3 recommended designers and confirm the 09 Jan runway sampling review',
+  focus:
+    'Review 3 recommended designers and confirm the 09 Jan runway sampling review',
   quickLinks: [
     {
       id: 'project-board',
@@ -158,7 +155,8 @@ export const BRAND_RECOMMENDED_DESIGNERS: readonly BrandRecommendedDesigner[] =
   BRAND_TALENT.map((profile) => ({
     profile,
     matchScore: DESIGNER_MATCH[profile.id]?.score ?? 80,
-    matchReason: DESIGNER_MATCH[profile.id]?.reason ?? 'Relevant studio experience',
+    matchReason:
+      DESIGNER_MATCH[profile.id]?.reason ?? 'Relevant studio experience',
   }));
 
 export type BrandMilestoneType = 'review' | 'delivery' | 'brief' | 'launch';
@@ -233,7 +231,9 @@ export const BRAND_MILESTONES: readonly BrandMilestone[] = [
 export function milestoneDrawerRecord(
   milestone: BrandMilestone,
 ): BrandDrawerRecord {
-  const project = BRAND_PROJECTS.find((item) => item.id === milestone.projectId);
+  const project = BRAND_PROJECTS.find(
+    (item) => item.id === milestone.projectId,
+  );
   const base = project
     ? projectDrawerRecord(project)
     : {
@@ -248,11 +248,14 @@ export function milestoneDrawerRecord(
     description: milestone.description,
     meta: [
       { label: 'Project', value: milestone.projectName },
-      { label: 'Milestone', value: BRAND_MILESTONE_TYPE_LABELS[milestone.type] },
+      {
+        label: 'Milestone',
+        value: BRAND_MILESTONE_TYPE_LABELS[milestone.type],
+      },
       { label: 'Date', value: milestone.date },
       {
         label: 'Stage',
-        value: project ? PROJECT_STAGE_LABELS[project.stage] : '—',
+        value: project ? PROJECT_STAGE_LABELS[project.stage] : 'Not available',
       },
     ],
     tags: project ? [project.category, 'Milestone'] : ['Milestone'],
@@ -270,15 +273,13 @@ export type BrandStyleBoxStatus =
   | 'draft'
   | 'published';
 
-export const BRAND_STYLEBOX_STATUS_LABELS: Record<
-  BrandStyleBoxStatus,
-  string
-> = {
-  'in-production': 'In production',
-  'in-review': 'In review',
-  draft: 'Draft',
-  published: 'Published',
-};
+export const BRAND_STYLEBOX_STATUS_LABELS: Record<BrandStyleBoxStatus, string> =
+  {
+    'in-production': 'In production',
+    'in-review': 'In review',
+    draft: 'Draft',
+    published: 'Published',
+  };
 
 export const BRAND_STYLEBOX_STATUS_TONES: Record<
   BrandStyleBoxStatus,
@@ -395,11 +396,7 @@ export function brandStyleBoxDrawerRecord(
   };
 }
 
-export type BrandActivityKind =
-  | 'application'
-  | 'project'
-  | 'brief'
-  | 'talent';
+export type BrandActivityKind = 'application' | 'project' | 'brief' | 'talent';
 
 export interface BrandActivityEntry {
   id: string;
@@ -417,8 +414,7 @@ export const BRAND_RECENT_ACTIVITY: readonly BrandActivityEntry[] = [
     id: 'activity-amara-shortlisted',
     kind: 'application',
     title: 'Amara Okafor shortlisted',
-    description:
-      'Shortlisted for Resort capsule 2027 with a 94% fit score.',
+    description: 'Shortlisted for Resort capsule 2027 with a 94% fit score.',
     actor: 'Recruitment workspace',
     timestamp: '2h ago',
     tone: 'accent',
@@ -450,8 +446,7 @@ export const BRAND_RECENT_ACTIVITY: readonly BrandActivityEntry[] = [
     id: 'activity-mei-offer',
     kind: 'talent',
     title: 'Offer extended to Mei Tanaka',
-    description:
-      'Knitwear drop offer extended pending budget sign-off.',
+    description: 'Knitwear drop offer extended pending budget sign-off.',
     actor: brandLead.name,
     timestamp: '2 days ago',
     tone: 'success',

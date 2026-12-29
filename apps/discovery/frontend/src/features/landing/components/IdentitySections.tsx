@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
 import { SectionHeading, SectionLink } from './SectionHeading';
 
@@ -9,7 +9,7 @@ const PASSPORT_FIELDS = [
   { label: 'Passport ID', value: 'ADZ-2026-0417' },
 ] as const;
 
-/** 08 — Digital Design Passport. */
+/** 08: Digital Design Passport. */
 export function DesignPassportSection() {
   return (
     <section
@@ -43,7 +43,6 @@ export function DesignPassportSection() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a className="cta-primary" href="/design-passport">
                 Explore Digital Design Passports
-                <ArrowRight aria-hidden="true" className="size-4" />
               </a>
               <a className="cta-secondary" href="/verify">
                 <BadgeCheck
@@ -98,7 +97,7 @@ export function DesignPassportSection() {
   );
 }
 
-/** 11 — Adorzia Spotlight. */
+/** 11: Adorzia Spotlight. */
 export function SpotlightSection() {
   return (
     <section
@@ -132,7 +131,6 @@ export function SpotlightSection() {
           </p>
           <a href="/spotlight/current" className="cta-light mt-6">
             Discover this year's talent
-            <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>
       </div>

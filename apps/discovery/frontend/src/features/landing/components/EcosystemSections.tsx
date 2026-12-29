@@ -1,6 +1,4 @@
 import {
-  ArrowRight,
-  ArrowUpRight,
   Building2,
   Compass,
   LayoutGrid,
@@ -33,7 +31,7 @@ const ECOSYSTEM_SPANS: Record<EcosystemKey, string> = {
   spotlight: 'lg:col-span-2',
 };
 
-/** 15 — The Adorzia ecosystem. */
+/** 15: The Adorzia ecosystem. */
 export function EcosystemSection() {
   return (
     <section
@@ -78,10 +76,6 @@ export function EcosystemSection() {
                 <div className="mt-6">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="font-display text-2xl">{item.name}</h3>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-4 shrink-0 text-stone-400 transition group-hover:text-[#800020]"
-                    />
                   </div>
                   <p className="mt-2 text-sm leading-6 text-stone-500">
                     {item.description}
@@ -96,7 +90,7 @@ export function EcosystemSection() {
   );
 }
 
-/** 16 — Join the Adorzia community. */
+/** 16: Join the Adorzia community. */
 export function CommunitySection() {
   return (
     <section className="section-space" aria-labelledby="community-heading">
@@ -138,7 +132,6 @@ export function CommunitySection() {
               </p>
               <a href={path.ctaHref} className="cta-light mt-8">
                 {path.ctaLabel}
-                <ArrowUpRight aria-hidden="true" className="size-4" />
               </a>
             </div>
           </article>
@@ -148,7 +141,7 @@ export function CommunitySection() {
   );
 }
 
-/** 17 — Newsletter. */
+/** 17: Newsletter. */
 export function NewsletterSection() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -198,7 +191,6 @@ export function NewsletterSection() {
               />
               <button type="submit" className="cta-light shrink-0">
                 Subscribe
-                <ArrowRight aria-hidden="true" className="size-4" />
               </button>
             </div>
             <p
@@ -207,7 +199,7 @@ export function NewsletterSection() {
               className="mt-3 min-h-5 text-xs text-[#e2c992]"
             >
               {subscribed
-                ? 'Thank you — the future of fashion is on its way to your inbox.'
+                ? 'Thank you. The future of fashion is on its way to your inbox.'
                 : ''}
             </p>
           </form>

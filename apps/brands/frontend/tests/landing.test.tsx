@@ -31,6 +31,6 @@ describe(`${DOMAIN.service} frontend scaffold`, () => {
   it('formats uptime and timestamps for the status card', () => {
     expect(formatUptime(90)).toBe('1m 30s');
     expect(formatUptime(3660)).toBe('1h 1m');
-    expect(formatDateTime('not-a-date')).toBe('—');
+    expect(formatDateTime('not-a-date')).toBe('Not available');
   });
 });

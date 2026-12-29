@@ -12,7 +12,6 @@ import {
   Plus,
   Search,
   Shirt,
-  Sparkles,
   Upload,
   UserPlus,
   type LucideIcon,
@@ -85,7 +84,7 @@ export const MOCK_MESSAGES: MessagePreview[] = [
     initials: 'LF',
     role: 'Brand Director · Maison Lumière',
     preview:
-      'The silk drape on Look 04 is stunning — could we refine the hem before Friday?',
+      'The silk drape on Look 04 is stunning. Could we refine the hem before Friday?',
     time: '2m',
     unread: true,
   },
@@ -115,7 +114,7 @@ export const MOCK_MESSAGES: MessagePreview[] = [
     initials: 'MJ',
     role: 'Editorial Photographer',
     preview:
-      'Moodboard for the lookbook shoot is uploaded — let me know your thoughts.',
+      'Moodboard for the lookbook shoot is uploaded. Let me know your thoughts.',
     time: '3h',
     unread: false,
   },
@@ -284,7 +283,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
   {
     id: 'design-velvet-noir',
     group: 'Recent designs',
-    label: 'Velvet Noir — Look 04',
+    label: 'Velvet Noir · Look 04',
     description: 'Evening gown · Edited 2 hours ago',
     icon: Shirt,
     href: '#design-velvet-noir',
@@ -308,7 +307,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
   {
     id: 'collection-atelier-noir',
     group: 'Collections',
-    label: 'Atelier Noir — SS27',
+    label: 'Atelier Noir · SS27',
     description: '12 looks · In review',
     icon: Layers,
     href: '#collection-atelier-noir',
@@ -318,7 +317,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     group: 'Collections',
     label: 'Atelier Capsule 04',
     description: '6 looks · Draft',
-    icon: Sparkles,
+    icon: Shirt,
     href: '#collection-capsule',
   },
   {
