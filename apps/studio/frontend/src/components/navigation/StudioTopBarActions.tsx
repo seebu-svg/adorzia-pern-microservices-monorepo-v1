@@ -11,7 +11,9 @@ export interface StudioTopBarActionsProps {
 }
 
 /** Right-hand Studio top-navigation actions rendered into the shared shell. */
-export function StudioTopBarActions({ onOpenSearch }: StudioTopBarActionsProps) {
+export function StudioTopBarActions({
+  onOpenSearch,
+}: StudioTopBarActionsProps) {
   return (
     <>
       <button

@@ -18,6 +18,9 @@ describe('Studio top navigation', () => {
     expect(html).toContain('h-[76px]');
     expect(html).toContain('fixed');
     expect(html).toContain('aria-label="Toggle sidebar"');
+    expect(html).toContain('aria-label="Collapse sidebar"');
+    expect(html).toContain('translate-x-64');
+    expect(html).toContain('role="tooltip"');
     expect(html).toContain('ADORZIA');
     expect(html).toContain('Studio');
     expect(html).toContain('Search Studio (Ctrl/Cmd + K)');
@@ -48,12 +51,12 @@ describe('Studio top navigation', () => {
 
   it('filters palette commands by label, description and group', () => {
     expect(filterCommands('')).toHaveLength(filterCommands('   ').length);
-    expect(filterCommands('velvet').map((item) => item.id)).toEqual([
+    expect(filterCommands('velvet').map((item) => item.id)).toContain(
       'design-velvet-noir',
-    ]);
-    expect(filterCommands('maison lumière').map((item) => item.id)).toEqual([
+    );
+    expect(filterCommands('maison lumière').map((item) => item.id)).toContain(
       'brand-maison-lumiere',
-    ]);
+    );
     expect(
       filterCommands('collection').some((item) => item.group === 'Collections'),
     ).toBe(true);

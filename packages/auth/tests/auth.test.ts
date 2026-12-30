@@ -71,6 +71,7 @@ describe('token verification', () => {
       email: 'designer@adorzia.localhost',
       name: 'Dev Designer',
       roles: ['designer', 'user'],
+      clientId: 'discovery-frontend',
     });
   });
 

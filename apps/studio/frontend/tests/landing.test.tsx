@@ -11,8 +11,9 @@ describe(`${DOMAIN.service} frontend scaffold`, () => {
     const html = renderToStaticMarkup(<App />);
     expect(html).toContain(DOMAIN.name);
     expect(html).toContain(DOMAIN.tagline);
-    expect(html).toContain('Local development');
-    expect(html).toContain(`${DOMAIN.title} API status`);
+    expect(html).toContain('Welcome back, Amara');
+    expect(html).toContain('Designer Rank');
+    expect(html).not.toContain('API status');
   });
 
   it('validates public environment configuration with defaults', () => {

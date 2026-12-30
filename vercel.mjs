@@ -68,6 +68,8 @@ for (const app of APPS) {
     framework: 'vite',
     buildCommand: `cd ../.. && pnpm --filter @adorzia/${app}-frontend... build`,
     outputDirectory: 'dist',
+    // History-API SPA fallback: deep links and refreshes resolve to index.html.
+    trailingSlash: false,
     rewrites: [{ source: '/(.*)', destination: '/index.html' }],
   };
 }

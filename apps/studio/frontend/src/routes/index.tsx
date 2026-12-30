@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import {
   Link,
   PageShell,
@@ -6,145 +6,155 @@ import {
   matchRoute,
   resolveAppPath,
   useAppPath,
+  useNavigate,
   type ContentLayout,
 } from '@adorzia/ui';
 
-import { HELP_LINKS } from '../components/navigation/data';
 import { STUDIO_NAVIGATION } from '../components/navigation/sidebarNav';
-import {
-  STUDIO_EARNINGS,
-  STUDIO_INSIGHTS,
-  STUDIO_LIBRARY_ASSETS,
-  STUDIO_OPPORTUNITIES,
-  STUDIO_PORTFOLIO,
-  STUDIO_PROFILE,
-  STUDIO_PROJECTS,
-  STUDIO_SETTINGS,
-  STUDIO_STYLEBOXES,
-  STUDIO_TEAM,
-  type StudioCardItem,
-} from '../data/mock';
 import { StudioLayout } from '../layouts/StudioLayout';
 import { DashboardPage } from '../pages/DashboardPage';
-import { MePage } from '../pages/MePage';
+import { DesignLibraryPage } from '../pages/DesignLibraryPage';
+import { EarningsPage } from '../pages/EarningsPage';
+import { HelpSupportPage } from '../pages/HelpSupportPage';
+import { JobPortalPage } from '../pages/JobPortalPage';
+import { LoginPage } from '../pages/LoginPage';
+import { MeWorkspacePage } from '../pages/MeWorkspacePage';
+import { NotificationsPage } from '../pages/NotificationsPage';
+import { OpportunitiesPage } from '../pages/OpportunitiesPage';
+import { PortfolioCollectionsPage } from '../pages/PortfolioCollectionsPage';
 import { PortfolioDetailPage } from '../pages/PortfolioDetailPage';
 import { PortfolioEditorPage } from '../pages/PortfolioEditorPage';
+import { PortfolioInsightsPage } from '../pages/PortfolioInsightsPage';
 import { PortfolioManagementPage } from '../pages/PortfolioManagementPage';
-import { StudioSectionPage } from '../pages/StudioSectionPage';
-
-const HELP_ITEMS: readonly StudioCardItem[] = HELP_LINKS.map((link) => ({
-  id: link.id,
-  title: link.label,
-  subtitle: 'Support resource',
-  description: link.description,
-  meta: [
-    { label: 'Destination', value: link.href },
-    { label: 'Channel', value: 'Help & Support' },
-  ],
-  tags: ['Support'],
-  span: 'sm',
-}));
+import { ProfilePage } from '../pages/ProfilePage';
+import { ProjectsPage } from '../pages/ProjectsPage';
+import { PublicationsPage } from '../pages/PublicationsPage';
+import { RankingsPage } from '../pages/RankingsPage';
+import { SettingsPage } from '../pages/SettingsPage';
+import { StyleBoxesPage } from '../pages/StyleBoxesPage';
+import { TeamPage } from '../pages/TeamPage';
 
 interface StudioRoute {
   path: string;
   title: string;
   description: string;
   layout: ContentLayout;
-  items?: readonly StudioCardItem[];
-  actionLabel?: string;
-  drawerHref?: string;
-  drawerFooterLabel?: string;
-  render?: () => ReactNode;
+  render: () => ReactNode;
 }
 
-/** Studio route table: each module renders a bento scaffold inside StudioLayout. */
-const STUDIO_ROUTES: readonly StudioRoute[] = [
+/** Studio route table: the twelve main workspace modules plus supporting routes. */
+export const STUDIO_ROUTES: readonly StudioRoute[] = [
   {
     path: '/dashboard',
     title: 'Dashboard',
-    description: 'Creative workspace overview.',
+    description: 'Personal workspace overview.',
     layout: 'wide',
     render: () => <DashboardPage />,
   },
   {
     path: '/profile',
     title: 'Profile',
-    description: 'Designer identity, verification, level and availability.',
-    layout: 'centered',
-    items: STUDIO_PROFILE,
-    actionLabel: 'Edit profile',
+    description: 'Public-facing professional identity.',
+    layout: 'wide',
+    render: () => <ProfilePage />,
   },
   {
-    path: '/portfolio',
-    title: 'Portfolio',
-    description: 'Curated public portfolio pieces and collections.',
+    path: '/portfolio/designs',
+    title: 'All Designs',
+    description: 'Every design, sketch and draft in your portfolio.',
     layout: 'wide',
-    items: STUDIO_PORTFOLIO,
-    actionLabel: 'Add portfolio piece',
+    render: () => <PortfolioManagementPage />,
+  },
+  {
+    path: '/portfolio/collections',
+    title: 'Collections',
+    description: 'Grouped collections, moodboards and published work.',
+    layout: 'wide',
+    render: () => <PortfolioCollectionsPage />,
+  },
+  {
+    path: '/portfolio/insights',
+    title: 'Portfolio Insights',
+    description: 'Performance, reach and creative breakdown.',
+    layout: 'wide',
+    render: () => <PortfolioInsightsPage />,
   },
   {
     path: '/team',
     title: 'Team',
-    description: 'Collaborators and studio partners on active projects.',
+    description: 'Creative teams and collaboration.',
     layout: 'wide',
-    items: STUDIO_TEAM,
-    actionLabel: 'Invite collaborator',
+    render: () => <TeamPage />,
   },
   {
     path: '/creative/styleboxes',
     title: 'StyleBoxes',
-    description:
-      'Modular collection storyboards for looks, fabrics and reviews.',
+    description: 'Standardized design briefs.',
     layout: 'wide',
-    items: STUDIO_STYLEBOXES,
-    actionLabel: 'New StyleBox',
-  },
-  {
-    path: '/creative/design-library',
-    title: 'Design Library',
-    description: 'Sketches, fabric swatches and collection assets.',
-    layout: 'wide',
-    items: STUDIO_LIBRARY_ASSETS,
-    actionLabel: 'Upload asset',
+    render: () => <StyleBoxesPage />,
   },
   {
     path: '/creative/projects',
     title: 'Projects',
     description: 'Brand collaborations and production milestones in flight.',
     layout: 'wide',
-    items: STUDIO_PROJECTS,
-    actionLabel: 'New project',
+    render: () => <ProjectsPage />,
+  },
+  {
+    path: '/creative/design-library',
+    title: 'Design Library',
+    description: 'Sketches, fabric swatches and collection assets.',
+    layout: 'wide',
+    render: () => <DesignLibraryPage />,
+  },
+  {
+    path: '/publications',
+    title: 'Publications',
+    description: 'Design publication and approval.',
+    layout: 'wide',
+    render: () => <PublicationsPage />,
   },
   {
     path: '/opportunities',
     title: 'Opportunities',
-    description: 'Professional opportunities matched to studio disciplines.',
+    description: 'Commercial creative opportunities.',
     layout: 'wide',
-    items: STUDIO_OPPORTUNITIES,
-    actionLabel: 'Browse briefs',
+    render: () => <OpportunitiesPage />,
+  },
+  {
+    path: '/jobs',
+    title: 'Job Portal',
+    description: 'Fashion industry employment.',
+    layout: 'wide',
+    render: () => <JobPortalPage />,
   },
   {
     path: '/earnings',
     title: 'Earnings',
-    description: 'Available balance, pending payouts and payment history.',
-    layout: 'centered',
-    items: STUDIO_EARNINGS,
-    actionLabel: 'Request payout',
+    description: 'Financial performance.',
+    layout: 'wide',
+    render: () => <EarningsPage />,
   },
   {
-    path: '/insights',
-    title: 'Insights',
-    description: 'Portfolio reach, saves and response performance.',
+    path: '/rankings',
+    title: 'Rankings',
+    description: 'Designer progression and recognition.',
     layout: 'wide',
-    items: STUDIO_INSIGHTS,
+    render: () => <RankingsPage />,
+  },
+  {
+    path: '/notifications',
+    title: 'Notifications',
+    description: 'Platform and activity updates.',
+    layout: 'wide',
+    render: () => <NotificationsPage />,
   },
   {
     path: '/settings',
     title: 'Settings',
-    description: 'Account, workspace preferences, notifications and payouts.',
+    description: 'Account and workspace management.',
     layout: 'centered',
-    items: STUDIO_SETTINGS,
-    actionLabel: 'Save changes',
+    render: () => <SettingsPage />,
   },
   {
     path: '/help-support',
@@ -152,23 +162,56 @@ const STUDIO_ROUTES: readonly StudioRoute[] = [
     description:
       'Guides, shortcuts and direct support for the Studio workspace.',
     layout: 'centered',
-    items: HELP_ITEMS,
+    render: () => <HelpSupportPage />,
   },
 ];
 
-function renderStudioRoute(route: StudioRoute): ReactNode {
-  if (route.render) return route.render();
-  return (
-    <StudioSectionPage
-      title={route.title}
-      description={route.description}
-      layout={route.layout}
-      items={route.items ?? []}
-      actionLabel={route.actionLabel}
-      drawerHref={route.drawerHref}
-      drawerFooterLabel={route.drawerFooterLabel}
-    />
-  );
+/** Legacy paths that resolve to canonical Studio modules. */
+export const STUDIO_LEGACY_ALIASES: Readonly<Record<string, string>> = {
+  '/profile-portfolio': '/profile',
+  '/portfolio': '/portfolio/designs',
+  '/me/profile': '/profile',
+  '/me/profile/edit': '/profile/edit',
+  '/me/achievements': '/profile',
+  '/me/design-credits': '/profile/credits',
+  '/me/portfolio': '/portfolio/designs',
+  '/insights': '/rankings',
+};
+
+const STUDIO_PREFIX_ALIASES: readonly { from: string; to: string }[] = [
+  { from: '/me/design-credits', to: '/profile/credits' },
+  { from: '/me/portfolio', to: '/portfolio/designs' },
+  { from: '/me/profile', to: '/profile' },
+  { from: '/profile-portfolio', to: '/profile' },
+];
+
+const PORTFOLIO_CANONICAL_SECTIONS = new Set([
+  'designs',
+  'collections',
+  'insights',
+]);
+
+/** Maps legacy alias paths onto their canonical Studio route. */
+export function canonicalizeStudioPath(path: string): string {
+  const normalized = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  const exact = STUDIO_LEGACY_ALIASES[normalized];
+  if (exact) return exact;
+
+  for (const { from, to } of STUDIO_PREFIX_ALIASES) {
+    if (normalized === from) return to;
+    if (normalized.startsWith(`${from}/`)) {
+      return `${to}${normalized.slice(from.length)}`;
+    }
+  }
+
+  if (normalized.startsWith('/portfolio/')) {
+    const section = normalized.slice('/portfolio/'.length).split('/')[0];
+    if (section && !PORTFOLIO_CANONICAL_SECTIONS.has(section)) {
+      return `/portfolio/designs${normalized.slice('/portfolio'.length)}`;
+    }
+  }
+
+  return normalized;
 }
 
 function StudioNotFoundPage() {
@@ -197,18 +240,22 @@ function decodePathSegment(segment: string): string {
 }
 
 /**
- * Resolves the nested Me → Portfolio routes:
- * /me/portfolio, /me/portfolio/new, /me/portfolio/:id and /me/portfolio/:id/edit.
+ * Resolves the Portfolio → All Designs routes:
+ * /portfolio/designs, /portfolio/designs/new, /portfolio/designs/:id and
+ * /portfolio/designs/:id/edit.
  */
 function renderPortfolioRoute(path: string): ReactNode | null {
-  if (path === '/me/portfolio') return <PortfolioManagementPage />;
-  if (path === '/me/portfolio/new' || path === '/me/portfolio/create') {
+  if (path === '/portfolio/designs') return <PortfolioManagementPage />;
+  if (
+    path === '/portfolio/designs/new' ||
+    path === '/portfolio/designs/create'
+  ) {
     return <PortfolioEditorPage />;
   }
-  if (!path.startsWith('/me/portfolio/')) return null;
+  if (!path.startsWith('/portfolio/designs/')) return null;
 
   const segments = path
-    .slice('/me/portfolio/'.length)
+    .slice('/portfolio/designs/'.length)
     .split('/')
     .filter(Boolean);
   const [first, second] = segments;
@@ -222,30 +269,69 @@ function renderPortfolioRoute(path: string): ReactNode | null {
 
 /** Route entry point for the Studio workspace. */
 export function AppRoutes() {
-  const currentPath = resolveAppPath(
-    useAppPath(),
-    STUDIO_NAVIGATION.defaultPath,
-  );
+  const rawPath = resolveAppPath(useAppPath(), STUDIO_NAVIGATION.defaultPath);
+  const currentPath = canonicalizeStudioPath(rawPath);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (rawPath !== currentPath) {
+      navigate(currentPath, { replace: true });
+    }
+  }, [currentPath, navigate, rawPath]);
+
   const route = matchRoute(STUDIO_ROUTES, currentPath);
 
-  if (
-    currentPath === '/me/portfolio' ||
-    currentPath.startsWith('/me/portfolio/')
-  ) {
-    return <StudioLayout>{renderPortfolioRoute(currentPath)}</StudioLayout>;
+  if (currentPath === '/login') {
+    return <LoginPage />;
   }
 
-  if (currentPath === '/me' || currentPath.startsWith('/me/')) {
+  if (
+    currentPath === '/portfolio/designs' ||
+    currentPath.startsWith('/portfolio/designs/')
+  ) {
     return (
       <StudioLayout>
-        <MePage path={currentPath} />
+        {renderPortfolioRoute(currentPath) ?? <StudioNotFoundPage />}
+      </StudioLayout>
+    );
+  }
+
+  if (currentPath === '/portfolio/collections') {
+    return (
+      <StudioLayout>
+        <PortfolioCollectionsPage />
+      </StudioLayout>
+    );
+  }
+
+  if (currentPath === '/portfolio/insights') {
+    return (
+      <StudioLayout>
+        <PortfolioInsightsPage />
+      </StudioLayout>
+    );
+  }
+
+  if (currentPath === '/profile' || currentPath.startsWith('/profile/')) {
+    return (
+      <StudioLayout>
+        <ProfilePage path={currentPath} />
+      </StudioLayout>
+    );
+  }
+
+  if (currentPath === '/me') {
+    return (
+      <StudioLayout>
+        <MeWorkspacePage />
       </StudioLayout>
     );
   }
 
   return (
     <StudioLayout>
-      {route ? renderStudioRoute(route) : <StudioNotFoundPage />}
+      {route ? route.render() : <StudioNotFoundPage />}
     </StudioLayout>
   );
 }

@@ -38,6 +38,9 @@ const VEIL_PALETTE: PortfolioPalette = ['#231f2d', '#5e5470', '#d9c08c'];
 const SLIP_PALETTE: PortfolioPalette = ['#1c2430', '#3b536b', '#c7b299'];
 const KORA_PALETTE: PortfolioPalette = ['#33241d', '#7a5540', '#e3c8a0'];
 const TAILOR_PALETTE: PortfolioPalette = ['#1c2526', '#3f5551', '#d0bf98'];
+const INDIGO_PALETTE: PortfolioPalette = ['#101a2e', '#253a5e', '#c7b299'];
+const JACQUARD_PALETTE: PortfolioPalette = ['#1d2420', '#3c5347', '#d4c49a'];
+const BRASS_PALETTE: PortfolioPalette = ['#2b2118', '#6b4c2a', '#d7b56d'];
 
 /** Seeded portfolio projects used by the Studio prototype until the API connects. */
 export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
@@ -47,6 +50,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Velvet Noir',
     tagline: 'Eveningwear capsule · 12 looks',
     categoryId: 'eveningwear',
+    discipline: 'fashion',
     description:
       'Signature eveningwear capsule pairing sculpted velvet with liquid satin finishing, built around twelve interchangeable after-dark silhouettes.',
     processStatement:
@@ -138,6 +142,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Ivory Silk Gown',
     tagline: 'Hand-finished bridal capsule',
     categoryId: 'bridal',
+    discipline: 'fashion',
     description:
       'A hand-finished bridal gown in silk duchesse with a detachable cathedral train and covered button closure down the spine.',
     processStatement:
@@ -215,6 +220,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Noir Opera Coat',
     tagline: 'Eveningwear outerwear · bonded wool crepe',
     categoryId: 'eveningwear',
+    discipline: 'fashion',
     description:
       'Floor-sweeping opera coat in bonded wool crepe with a satin-lined hood, built for winter galas and outdoor evening events.',
     processStatement:
@@ -285,6 +291,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Sculpted Tailored Blazer',
     tagline: 'Resort tailoring · soft shoulder line',
     categoryId: 'tailoring',
+    discipline: 'fashion',
     description:
       'Structured resort blazer with a soft shoulder line, half-canvas construction and an elongated single-button closure.',
     processStatement:
@@ -348,6 +355,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Atelier Noir · SS27',
     tagline: 'Runway collection storyboard · 12 looks',
     categoryId: 'couture',
+    discipline: 'fashion',
     description:
       'Runway collection storyboard shaping twelve eveningwear looks with sculpted velvet, liquid satin and antique brass finishing.',
     processStatement:
@@ -411,6 +419,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Resort Tailoring 27',
     tagline: 'Maison Lumière capsule · 6 interchange looks',
     categoryId: 'resort',
+    discipline: 'fashion',
     description:
       'Six-look resort capsule for Maison Lumière built around interchange tailoring, lightweight layers and woven leather finishing.',
     processStatement:
@@ -481,6 +490,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Bridal Lookbook 26',
     tagline: 'Editorial bridal lookbook · 8 looks',
     categoryId: 'bridal',
+    discipline: 'fashion',
     description:
       'Published bridal lookbook collecting eight gowns, two veils and editorial campaign imagery from the Bridal 26 season.',
     processStatement:
@@ -537,6 +547,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Hand-Embroidered Veil',
     tagline: 'Ceremonial veil with goldwork detailing',
     categoryId: 'accessories',
+    discipline: 'textile',
     description:
       'Cathedral-length tulle veil with hand-embroidered goldwork motifs, currently reserved for a private client commission.',
     processStatement:
@@ -593,6 +604,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Kora Bridal Separates',
     tagline: 'Hand-embroidered bridal separates · early brief',
     categoryId: 'bridal',
+    discipline: 'fashion',
     description:
       'Early brief exploring hand-embroidered bridal separates for Kora Atelier, focused on a corseted column skirt and sheer overshirt.',
     processStatement:
@@ -635,6 +647,7 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Liquid Satin Slip Dress',
     tagline: 'Bias-cut slip in liquid satin',
     categoryId: 'eveningwear',
+    discipline: 'fashion',
     description:
       'Bias-cut slip dress in liquid satin with a cowl back and adjustable straps, designed as an understated evening layering piece.',
     processStatement:
@@ -684,5 +697,190 @@ export const INITIAL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     saves: 96,
     createdAt: '2026-05-10T08:00:00.000Z',
     updatedAt: '2026-12-10T11:50:00.000Z',
+  },
+  {
+    id: 'portfolio-adire-indigo-textiles',
+    slug: 'adire-indigo-textiles',
+    title: 'Adire Indigo Textiles',
+    tagline: 'Hand-dyed indigo textile study · 6 panels',
+    categoryId: 'couture',
+    discipline: 'textile',
+    description:
+      'Six hand-dyed indigo panels adapting traditional adire resist techniques into a contemporary surface collection for resort tailoring.',
+    processStatement:
+      'Each panel is tied and stitched by hand, then dipped through five indigo vats to build depth from pale sky to midnight blue.',
+    client: 'Maison Okafor',
+    role: 'Textile Designer',
+    season: 'SS27',
+    year: '2027',
+    tags: ['Textile', 'Indigo', 'Surface pattern'],
+    materials: ['Cotton adire', 'Natural indigo dye', 'Batik wax'],
+    visibility: 'public',
+    featured: false,
+    media: [
+      media(
+        'media-indigo-1',
+        'image',
+        'Adire Indigo · Panel 02',
+        'Hand-dyed indigo panel with resist stitch pattern.',
+        INDIGO_PALETTE,
+        true,
+      ),
+      media(
+        'media-indigo-2',
+        'sketch',
+        'Resist pattern map',
+        'Placement map for the stitched resist motifs.',
+        ['#14203a', '#2d456c', '#cbb894'],
+      ),
+      media(
+        'media-indigo-3',
+        'image',
+        'Indigo vat swatches',
+        'Five-dip depth study from pale to midnight indigo.',
+        ['#0d1628', '#22345a', '#b9a67f'],
+      ),
+    ],
+    process: [
+      stage(
+        'indigo-stage-1',
+        'Research',
+        'Adire motif archive',
+        'Studied traditional Yoruba adire patterns and resist techniques.',
+        'Weeks 1–2 · Oct 2026',
+      ),
+      stage(
+        'indigo-stage-2',
+        'Material sourcing',
+        'Natural indigo vat preparation',
+        'Built and balanced the indigo vats for repeatable dip depth.',
+        'Week 3 · Oct 2026',
+      ),
+      stage(
+        'indigo-stage-3',
+        'Finishing',
+        'Six-panel surface series',
+        'Finished six panels with varied resist density and hand-rolled hems.',
+        'Weeks 4–6 · Nov 2026',
+      ),
+    ],
+    views: 486,
+    saves: 112,
+    createdAt: '2026-10-02T09:00:00.000Z',
+    updatedAt: '2026-12-16T10:00:00.000Z',
+  },
+  {
+    id: 'portfolio-botanical-jacquard',
+    slug: 'botanical-jacquard',
+    title: 'Botanical Jacquard Study',
+    tagline: 'Woven botanical jacquard · early swatch development',
+    categoryId: 'couture',
+    discipline: 'textile',
+    description:
+      'Early jacquard swatch study translating pressed botanical silhouettes into a tonal silk-wool weave for the SS27 couture capsule.',
+    processStatement:
+      'Still in development: the weave structure is being tested to hold botanical detail without losing drape.',
+    client: 'Atelier Privé',
+    role: 'Textile Designer',
+    season: 'SS27',
+    year: '2027',
+    tags: ['Textile', 'Jacquard', 'Weave'],
+    materials: ['Silk-wool blend', 'Mercerised cotton', 'Tonal jacquard thread'],
+    visibility: 'draft',
+    featured: false,
+    media: [
+      media(
+        'media-jacquard-1',
+        'sketch',
+        'Botanical jacquard draft',
+        'Draft weave pattern with pressed leaf silhouettes.',
+        JACQUARD_PALETTE,
+        true,
+      ),
+      media(
+        'media-jacquard-2',
+        'image',
+        'Jacquard loom swatch',
+        'Tonal silk-wool jacquard swatch from the first loom run.',
+        ['#232e28', '#4a6455', '#dccda6'],
+      ),
+    ],
+    process: [
+      stage(
+        'jacquard-stage-1',
+        'Concept',
+        'Botanical motif development',
+        'Collected pressed botanical references and simplified them into repeat motifs.',
+        'Weeks 1–2 · Nov 2026',
+      ),
+      stage(
+        'jacquard-stage-2',
+        'Prototyping',
+        'Loom trial swatches',
+        'Tested weave density and drape on the first loom run.',
+        'Week 3 · Dec 2026',
+      ),
+    ],
+    views: 0,
+    saves: 0,
+    createdAt: '2026-11-20T09:30:00.000Z',
+    updatedAt: '2026-12-08T14:20:00.000Z',
+  },
+  {
+    id: 'portfolio-gilded-brass-cuff',
+    slug: 'gilded-brass-cuff',
+    title: 'Gilded Brass Cuff',
+    tagline: 'Hand-forged brass cuff · eveningwear accessory',
+    categoryId: 'accessories',
+    discipline: 'jewelry',
+    description:
+      'Hand-forged brass cuff with a brushed gilded finish and asymmetrical opening, designed to finish the Velvet Noir eveningwear looks.',
+    processStatement:
+      'The cuff is raised from a single brass sheet, hammered for texture, then finished with a warm brushed gilt and hand-polished edges.',
+    client: 'Maison Okafor',
+    role: 'Jewelry Designer',
+    season: 'AW26',
+    year: '2026',
+    tags: ['Jewelry', 'Brass', 'Eveningwear'],
+    materials: ['Brass sheet', '24k gold leaf', 'Protective wax finish'],
+    visibility: 'public',
+    featured: false,
+    media: [
+      media(
+        'media-cuff-1',
+        'image',
+        'Gilded Brass Cuff · Studio',
+        'Hand-forged brass cuff with brushed gilded finish.',
+        BRASS_PALETTE,
+        true,
+      ),
+      media(
+        'media-cuff-2',
+        'sketch',
+        'Cuff forming plan',
+        'Forming and hammering plan for the asymmetric opening.',
+        ['#33271b', '#7b5a34', '#e0c07c'],
+      ),
+    ],
+    process: [
+      stage(
+        'cuff-stage-1',
+        'Sketching',
+        'Cuff proportion studies',
+        'Sketched an asymmetric opening to complement the Velvet Noir cuffs and necklines.',
+        'Weeks 1–2 · Oct 2026',
+      ),
+      stage(
+        'cuff-stage-2',
+        'Construction',
+        'Hand-forging and gilding',
+        'Raised the cuff from brass sheet, hammered the surface and applied gold leaf.',
+        'Weeks 3–5 · Nov 2026',
+      ),
+    ],
+    views: 274,
+    saves: 68,
+    createdAt: '2026-10-18T10:00:00.000Z',
+    updatedAt: '2026-12-14T13:10:00.000Z',
   },
 ];

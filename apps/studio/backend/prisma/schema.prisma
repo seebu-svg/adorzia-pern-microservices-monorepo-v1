@@ -7,3 +7,967 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum ProfileVisibility {
+  private
+  unlisted
+  public
+}
+
+enum VerificationStatus {
+  unverified
+  pending
+  verified
+  suspended
+  expired
+}
+
+enum MembershipRole {
+  owner
+  manager
+  editor
+  viewer
+}
+
+enum MediaStatus {
+  uploading
+  scanning
+  ready
+  quarantined
+}
+
+enum DesignDiscipline {
+  fashion
+  textile
+  jewelry
+}
+
+enum ContentVisibility {
+  private
+  draft
+  public
+}
+
+enum CollectionVisibility {
+  private
+  public
+}
+
+enum PublicationKind {
+  lookbook
+  editorial
+  campaign
+  collection
+}
+
+enum PublicationStatus {
+  draft
+  submitted
+  in_review
+  changes_requested
+  approved
+  scheduled
+  published
+  rejected
+  withdrawn
+  unpublished
+  taken_down
+  archived
+}
+
+enum GateType {
+  editorial
+  administrative
+  brand
+}
+
+enum GateState {
+  not_requested
+  pending
+  approved
+  changes_requested
+  rejected
+}
+
+enum DesignPassportStatus {
+  draft
+  pending_verification
+  verified
+  active
+  suspended
+  revoked
+  expired
+}
+
+enum CreditStatus {
+  draft
+  submitted
+  awaiting_brand_confirmation
+  brand_confirmed
+  under_review
+  verified
+  disputed
+  rejected
+  withdrawn
+}
+
+enum StyleBoxDifficulty {
+  easy
+  medium
+  hard
+  insane
+}
+
+enum StyleBoxStatus {
+  draft
+  open
+  closing
+  closed
+  archived
+}
+
+enum SubmissionStatus {
+  draft
+  in_progress
+  submitted
+  under_review
+  evaluated
+  withdrawn
+}
+
+enum Placement {
+  winner
+  finalist
+  shortlisted
+  not_placed
+}
+
+enum CreditSourceType {
+  stylebox
+  adjustment
+  correction
+  revocation
+}
+
+enum AchievementKind {
+  rank
+  curator
+  finalist
+  spotlight
+  certification
+  credit
+  milestone
+}
+
+enum AchievementIssuerType {
+  studio
+  spotlight
+  admin
+  external
+}
+
+enum AchievementVisibility {
+  private
+  public
+}
+
+enum AchievementStatus {
+  active
+  revoked
+}
+
+enum OutboxStatus {
+  pending
+  published
+  failed
+}
+
+// ---------------------------------------------------------------------------
+// Profiles & media
+// ---------------------------------------------------------------------------
+
+model DesignerProfile {
+  id                 String             @id @default(uuid()) @db.Uuid
+  userSubject        String             @unique @map("user_subject")
+  publicSlug         String             @unique @map("public_slug")
+  displayName        String             @map("display_name")
+  headline           String?
+  bio                Json?
+  quote              String?
+  studioName         String?            @map("studio_name")
+  city               String?
+  country            String?
+  specialisations    Json?
+  skills             Json?
+  education          Json?
+  experience         Json?
+  socialLinks        Json?              @map("social_links")
+  avatarAssetId      String?            @map("avatar_asset_id") @db.Uuid
+  coverAssetId       String?            @map("cover_asset_id") @db.Uuid
+  availability       String?
+  profileVisibility  ProfileVisibility  @default(private) @map("profile_visibility")
+  verificationStatus VerificationStatus @default(unverified) @map("verification_status")
+  verifiedAt         DateTime?          @map("verified_at") @db.Timestamptz(6)
+  nextReviewAt       DateTime?          @map("next_review_at") @db.Timestamptz(6)
+  publicRankOptIn    Boolean            @default(false) @map("public_rank_opt_in")
+  publishedAt        DateTime?          @map("published_at") @db.Timestamptz(6)
+  deletedAt          DateTime?          @map("deleted_at") @db.Timestamptz(6)
+  createdAt          DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime           @updatedAt @db.Timestamptz(6)
+
+  memberships       StudioMembership[]
+  mediaAssets       MediaAsset[]
+  designs           Design[]
+  collections       Collection[]
+  publications      Publication[]
+  designerPassport  DesignerPassport?
+  designPassports   DesignPassport[]
+  credits           CreativeCredit[]
+  styleSubmissions  StyleBoxSubmission[]
+  styleboxResults   StyleBoxResult[]
+  styleCreditLedger StyleCreditLedger[]
+  rankState         DesignerRankState?
+  rankHistory       RankHistory[]
+  achievements      DesignerAchievement[]
+
+  @@map("designer_profiles")
+}
+
+model StudioMembership {
+  id          String         @id @default(uuid()) @db.Uuid
+  profileId   String         @map("profile_id") @db.Uuid
+  userSubject String         @map("user_subject")
+  role        MembershipRole @default(viewer)
+  status      String         @default("active")
+  invitedBy   String?        @map("invited_by")
+  createdAt   DateTime       @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime       @updatedAt @db.Timestamptz(6)
+
+  profile DesignerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, userSubject])
+  @@map("studio_memberships")
+}
+
+model MediaAsset {
+  id               String      @id @default(uuid()) @db.Uuid
+  ownerProfileId   String      @map("owner_profile_id") @db.Uuid
+  s3Key            String      @unique @map("s3_key")
+  mime             String
+  bytes            Int
+  checksum         String?
+  status           MediaStatus @default(uploading)
+  publicVariantKey String?     @map("public_variant_key")
+  publicUrl        String?     @map("public_url")
+  altText          String?     @map("alt_text")
+  createdAt        DateTime    @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime    @updatedAt @db.Timestamptz(6)
+
+  ownerProfile DesignerProfile @relation(fields: [ownerProfileId], references: [id], onDelete: Cascade)
+  designMedia  DesignMedia[]
+
+  @@map("media_assets")
+}
+
+// ---------------------------------------------------------------------------
+// Portfolio
+// ---------------------------------------------------------------------------
+
+model Design {
+  id               String           @id @default(uuid()) @db.Uuid
+  profileId        String           @map("profile_id") @db.Uuid
+  slug             String
+  title            String
+  tagline          String?
+  description      String?
+  processStatement String?          @map("process_statement")
+  category         String?
+  discipline       DesignDiscipline @default(fashion)
+  client           String?
+  role             String?
+  season           String?
+  year             Int?
+  tags             String[]         @default([])
+  materials        String[]         @default([])
+  visibility       ContentVisibility @default(private)
+  featured         Boolean          @default(false)
+  archivedAt       DateTime?        @map("archived_at") @db.Timestamptz(6)
+  archiveReason    String?          @map("archive_reason")
+  contentVersion   Int              @default(1) @map("content_version")
+  createdAt        DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @db.Timestamptz(6)
+  deletedAt        DateTime?        @map("deleted_at") @db.Timestamptz(6)
+
+  profile            DesignerProfile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  media              DesignMedia[]
+  processStages      DesignProcessStage[]
+  collectionDesigns  CollectionDesign[]
+  publicationDesigns PublicationDesign[]
+  passports          DesignPassport[]
+
+  @@unique([profileId, slug])
+  @@index([profileId, visibility])
+  @@map("designs")
+}
+
+model DesignMedia {
+  id           String  @id @default(uuid()) @db.Uuid
+  designId     String  @map("design_id") @db.Uuid
+  mediaAssetId String? @map("media_asset_id") @db.Uuid
+  kind         String  @default("image")
+  caption      String?
+  altText      String? @map("alt_text")
+  position     Int     @default(0)
+  isCover      Boolean @default(false) @map("is_cover")
+
+  design Design      @relation(fields: [designId], references: [id], onDelete: Cascade)
+  asset  MediaAsset? @relation(fields: [mediaAssetId], references: [id], onDelete: SetNull)
+
+  @@index([designId])
+  @@map("design_media")
+}
+
+model DesignProcessStage {
+  id          String @id @default(uuid()) @db.Uuid
+  designId    String @map("design_id") @db.Uuid
+  phase       String
+  title       String
+  description String?
+  period      String?
+  position    Int    @default(0)
+
+  design Design @relation(fields: [designId], references: [id], onDelete: Cascade)
+
+  @@index([designId])
+  @@map("design_process_stages")
+}
+
+model Collection {
+  id           String               @id @default(uuid()) @db.Uuid
+  profileId    String               @map("profile_id") @db.Uuid
+  slug         String
+  name         String
+  description  String?
+  season       String?
+  year         Int?
+  visibility   CollectionVisibility @default(private)
+  coverDesignId String?             @map("cover_design_id") @db.Uuid
+  publishedAt  DateTime?            @map("published_at") @db.Timestamptz(6)
+  contentVersion Int                @default(1) @map("content_version")
+  createdAt    DateTime             @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime             @updatedAt @db.Timestamptz(6)
+  deletedAt    DateTime?            @map("deleted_at") @db.Timestamptz(6)
+
+  profile           DesignerProfile    @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  collectionDesigns CollectionDesign[]
+  publications      Publication[]
+
+  @@unique([profileId, slug])
+  @@map("collections")
+}
+
+model CollectionDesign {
+  collectionId String @map("collection_id") @db.Uuid
+  designId     String @map("design_id") @db.Uuid
+  position     Int    @default(0)
+
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  design     Design     @relation(fields: [designId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, designId])
+  @@map("collection_designs")
+}
+
+// ---------------------------------------------------------------------------
+// Publications
+// ---------------------------------------------------------------------------
+
+model Publication {
+  id               String            @id @default(uuid()) @db.Uuid
+  profileId        String            @map("profile_id") @db.Uuid
+  slug             String
+  title            String
+  kind             PublicationKind   @default(lookbook)
+  collectionId     String?           @map("collection_id") @db.Uuid
+  brandOrgId       String?           @map("brand_org_id")
+  description      String?
+  tags             String[]          @default([])
+  coverMediaId     String?           @map("cover_media_id") @db.Uuid
+  status           PublicationStatus @default(draft)
+  currentRevision  Int               @default(1) @map("current_revision")
+  submittedAt      DateTime?         @map("submitted_at") @db.Timestamptz(6)
+  approvedAt       DateTime?         @map("approved_at") @db.Timestamptz(6)
+  scheduledFor     DateTime?         @map("scheduled_for") @db.Timestamptz(6)
+  publishedAt      DateTime?         @map("published_at") @db.Timestamptz(6)
+  unpublishedAt    DateTime?         @map("unpublished_at") @db.Timestamptz(6)
+  contentVersion   Int               @default(1) @map("content_version")
+  createdAt        DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @db.Timestamptz(6)
+  deletedAt        DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  profile      DesignerProfile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  collection   Collection?            @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  revisions    PublicationRevision[]
+  designs      PublicationDesign[]
+  attributions PublicationAttribution[]
+  gates        PublicationGate[]
+  feedback     PublicationFeedback[]
+  transitions  PublicationTransition[]
+
+  @@unique([profileId, slug])
+  @@index([status, scheduledFor])
+  @@map("publications")
+}
+
+model PublicationRevision {
+  id               String   @id @default(uuid()) @db.Uuid
+  publicationId    String   @map("publication_id") @db.Uuid
+  revisionNo       Int      @map("revision_no")
+  snapshot         Json
+  createdBySubject String   @map("created_by_subject")
+  createdAt        DateTime @default(now()) @db.Timestamptz(6)
+
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@unique([publicationId, revisionNo])
+  @@map("publication_revisions")
+}
+
+model PublicationDesign {
+  publicationId String @map("publication_id") @db.Uuid
+  designId      String @map("design_id") @db.Uuid
+  position      Int    @default(0)
+
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  design      Design      @relation(fields: [designId], references: [id], onDelete: Cascade)
+
+  @@id([publicationId, designId])
+  @@map("publication_designs")
+}
+
+model PublicationAttribution {
+  id                  String  @id @default(uuid()) @db.Uuid
+  publicationId       String  @map("publication_id") @db.Uuid
+  name                String
+  role                String
+  creditLabel         String? @map("credit_label")
+  publicCredit        Boolean @default(false) @map("public_credit")
+  contributorProfileId String? @map("contributor_profile_id") @db.Uuid
+  position            Int     @default(0)
+
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@index([publicationId])
+  @@map("publication_attributions")
+}
+
+model PublicationGate {
+  id               String    @id @default(uuid()) @db.Uuid
+  publicationId    String    @map("publication_id") @db.Uuid
+  gate             GateType
+  required         Boolean   @default(true)
+  state            GateState @default(not_requested)
+  sourceService    String?   @map("source_service")
+  externalRef      String?   @map("external_ref")
+  decidedAt        DateTime? @map("decided_at") @db.Timestamptz(6)
+  decidedBySubject String?   @map("decided_by_subject")
+  note             String?
+
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@unique([publicationId, gate])
+  @@map("publication_gates")
+}
+
+model PublicationFeedback {
+  id              String   @id @default(uuid()) @db.Uuid
+  publicationId   String   @map("publication_id") @db.Uuid
+  gate            GateType
+  reviewerDisplay String?  @map("reviewer_display")
+  reviewerRole    String?  @map("reviewer_role")
+  decision        String
+  note            String?
+  createdAt       DateTime @default(now()) @db.Timestamptz(6)
+
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@index([publicationId])
+  @@map("publication_feedback")
+}
+
+model PublicationTransition {
+  id            String            @id @default(uuid()) @db.Uuid
+  publicationId String            @map("publication_id") @db.Uuid
+  fromStatus    PublicationStatus? @map("from_status")
+  toStatus      PublicationStatus @map("to_status")
+  actorType     String            @map("actor_type")
+  actorSubject  String?           @map("actor_subject")
+  reason        String?
+  occurredAt    DateTime          @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@index([publicationId])
+  @@map("publication_transitions")
+}
+
+// ---------------------------------------------------------------------------
+// Digital Design Passports
+// ---------------------------------------------------------------------------
+
+model DesignerPassport {
+  id             String               @id @default(uuid()) @db.Uuid
+  profileId      String               @unique @map("profile_id") @db.Uuid
+  passportCode   String               @unique @map("passport_code")
+  status         DesignPassportStatus @default(draft)
+  summary        String?
+  issuedAt       DateTime?            @map("issued_at") @db.Timestamptz(6)
+  verifiedAt     DateTime?            @map("verified_at") @db.Timestamptz(6)
+  nextReviewAt   DateTime?            @map("next_review_at") @db.Timestamptz(6)
+  revokedAt      DateTime?            @map("revoked_at") @db.Timestamptz(6)
+  revokeReason   String?              @map("revoke_reason")
+  contentVersion Int                  @default(1) @map("content_version")
+  createdAt      DateTime             @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime             @updatedAt @db.Timestamptz(6)
+
+  profile DesignerProfile              @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  checks  DesignerVerificationCheck[]
+
+  @@map("designer_passports")
+}
+
+model DesignerVerificationCheck {
+  id                String    @id @default(uuid()) @db.Uuid
+  designerPassportId String   @map("designer_passport_id") @db.Uuid
+  checkKey          String    @map("check_key")
+  label             String
+  verified          Boolean   @default(false)
+  verifiedAt        DateTime? @map("verified_at") @db.Timestamptz(6)
+  expiresAt         DateTime? @map("expires_at") @db.Timestamptz(6)
+
+  designerPassport DesignerPassport @relation(fields: [designerPassportId], references: [id], onDelete: Cascade)
+
+  @@unique([designerPassportId, checkKey])
+  @@map("designer_verification_checks")
+}
+
+model DesignPassport {
+  id             String               @id @default(uuid()) @db.Uuid
+  passportCode   String               @unique @map("passport_code")
+  designId       String               @map("design_id") @db.Uuid
+  publicationId  String?              @map("publication_id") @db.Uuid
+  collectionId   String?              @map("collection_id") @db.Uuid
+  profileId      String               @map("profile_id") @db.Uuid
+  edition        String?
+  status         DesignPassportStatus @default(draft)
+  issuedAt       DateTime?            @map("issued_at") @db.Timestamptz(6)
+  verifiedAt     DateTime?            @map("verified_at") @db.Timestamptz(6)
+  nextReviewAt   DateTime?            @map("next_review_at") @db.Timestamptz(6)
+  revokedAt      DateTime?            @map("revoked_at") @db.Timestamptz(6)
+  revokeReason   String?              @map("revoke_reason")
+  verifySlug     String               @unique @map("verify_slug")
+  qrPayload      String?              @map("qr_payload")
+  contentVersion Int                  @default(1) @map("content_version")
+  createdAt      DateTime             @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime             @updatedAt @db.Timestamptz(6)
+
+  design       Design       @relation(fields: [designId], references: [id], onDelete: Cascade)
+  profile      DesignerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  attestations PassportAttestation[]
+  contributors PassportContributor[]
+  materials    PassportMaterial[]
+  techniques   PassportTechnique[]
+  checks       PassportVerificationCheck[]
+  events       PassportEvent[]
+
+  @@index([profileId])
+  @@map("design_passports")
+}
+
+model PassportAttestation {
+  id             String   @id @default(uuid()) @db.Uuid
+  passportId     String   @map("passport_id") @db.Uuid
+  payloadVersion Int      @map("payload_version")
+  payloadHash    String   @map("payload_hash")
+  signature      String
+  keyId          String   @map("key_id")
+  algorithm      String
+  issuedAt       DateTime @default(now()) @map("issued_at") @db.Timestamptz(6)
+
+  passport DesignPassport @relation(fields: [passportId], references: [id], onDelete: Cascade)
+
+  @@unique([passportId, payloadVersion])
+  @@map("passport_attestations")
+}
+
+model PassportContributor {
+  id         String  @id @default(uuid()) @db.Uuid
+  passportId String  @map("passport_id") @db.Uuid
+  profileId  String? @map("profile_id") @db.Uuid
+  name       String
+  role       String
+  craft      String?
+  publicCredit Boolean @default(true) @map("public_credit")
+  verified   Boolean @default(false)
+  position   Int     @default(0)
+
+  passport DesignPassport @relation(fields: [passportId], references: [id], onDelete: Cascade)
+
+  @@index([passportId])
+  @@map("passport_contributors")
+}
+
+model PassportMaterial {
+  id         String @id @default(uuid()) @db.Uuid
+  passportId String @map("passport_id") @db.Uuid
+  name       String
+  role       String?
+  note       String?
+  position   Int    @default(0)
+
+  passport DesignPassport @relation(fields: [passportId], references: [id], onDelete: Cascade)
+
+  @@index([passportId])
+  @@map("passport_materials")
+}
+
+model PassportTechnique {
+  id          String @id @default(uuid()) @db.Uuid
+  passportId  String @map("passport_id") @db.Uuid
+  name        String
+  hours       Int?
+  description String?
+  position    Int    @default(0)
+
+  passport DesignPassport @relation(fields: [passportId], references: [id], onDelete: Cascade)
+
+  @@index([passportId])
+  @@map("passport_techniques")
+}
+
+model PassportVerificationCheck {
+  id         String    @id @default(uuid()) @db.Uuid
+  passportId String    @map("passport_id") @db.Uuid
+  checkKey   String    @map("check_key")
+  label      String
+  verified   Boolean   @default(false)
+  verifiedAt DateTime? @map("verified_at") @db.Timestamptz(6)
+  verifiedBy String?   @map("verified_by")
+
+  passport DesignPassport @relation(fields: [passportId], references: [id], onDelete: Cascade)
+
+  @@unique([passportId, checkKey])
+  @@map("passport_verification_checks")
+}
+
+model PassportEvent {
+  id          String    @id @default(uuid()) @db.Uuid
+  passportId  String    @map("passport_id") @db.Uuid
+  eventType   String    @map("event_type")
+  stage       String?
+  title       String
+  description String?
+  effectiveAt DateTime? @map("effective_at") @db.Timestamptz(6)
+  public      Boolean   @default(true)
+  recordedBy  String?   @map("recorded_by")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  passport DesignPassport @relation(fields: [passportId], references: [id], onDelete: Cascade)
+
+  @@index([passportId])
+  @@map("passport_events")
+}
+
+// ---------------------------------------------------------------------------
+// Verified creative contributions (credits)
+// ---------------------------------------------------------------------------
+
+model CreativeCredit {
+  id                  String       @id @default(uuid()) @db.Uuid
+  creditCode          String       @unique @map("credit_code")
+  profileId           String       @map("profile_id") @db.Uuid
+  brandId             String?      @map("brand_id")
+  brandName           String?      @map("brand_name")
+  title               String
+  category            String?
+  roles               Json?
+  summary             String?
+  contribution        String?
+  responsibilities    Json?
+  collaborators       Json?
+  season              String?
+  year                Int?
+  releaseDate         DateTime?    @map("release_date") @db.Timestamptz(6)
+  issuingOrganization String?      @map("issuing_organization")
+  designId            String?      @map("design_id") @db.Uuid
+  publicationId       String?      @map("publication_id") @db.Uuid
+  collectionId        String?      @map("collection_id") @db.Uuid
+  passportId          String?      @map("passport_id") @db.Uuid
+  status              CreditStatus @default(draft)
+  submittedAt         DateTime?    @map("submitted_at") @db.Timestamptz(6)
+  brandConfirmedAt    DateTime?    @map("brand_confirmed_at") @db.Timestamptz(6)
+  verifiedAt          DateTime?    @map("verified_at") @db.Timestamptz(6)
+  disputeReason       String?      @map("dispute_reason")
+  createdAt           DateTime     @default(now()) @db.Timestamptz(6)
+  updatedAt           DateTime     @updatedAt @db.Timestamptz(6)
+
+  profile DesignerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  events  CreditEvent[]
+
+  @@index([profileId, status])
+  @@map("creative_credits")
+}
+
+model CreditEvent {
+  id          String        @id @default(uuid()) @db.Uuid
+  creditId    String        @map("credit_id") @db.Uuid
+  fromStatus  CreditStatus? @map("from_status")
+  toStatus    CreditStatus  @map("to_status")
+  actorType   String        @map("actor_type")
+  actorSubject String?      @map("actor_subject")
+  note        String?
+  occurredAt  DateTime      @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  credit CreativeCredit @relation(fields: [creditId], references: [id], onDelete: Cascade)
+
+  @@index([creditId])
+  @@map("credit_events")
+}
+
+// ---------------------------------------------------------------------------
+// StyleBoxes, Style Credits & Rankings
+// ---------------------------------------------------------------------------
+
+model StyleBox {
+  id                String            @id @default(uuid()) @db.Uuid
+  slug              String            @unique
+  title             String
+  category          String?
+  difficulty        StyleBoxDifficulty @default(easy)
+  brief             String
+  referenceMaterial Json?             @map("reference_material")
+  evaluationCriteria Json?            @map("evaluation_criteria")
+  passingScore      Int               @default(70) @map("passing_score")
+  creditsAwarded    Int               @default(100) @map("credits_awarded")
+  status            StyleBoxStatus    @default(draft)
+  opensAt           DateTime?         @map("opens_at") @db.Timestamptz(6)
+  closesAt          DateTime?         @map("closes_at") @db.Timestamptz(6)
+  createdAt         DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(6)
+
+  submissions StyleBoxSubmission[]
+  results     StyleBoxResult[]
+
+  @@map("styleboxes")
+}
+
+model StyleBoxSubmission {
+  id          String           @id @default(uuid()) @db.Uuid
+  styleboxId  String           @map("stylebox_id") @db.Uuid
+  profileId   String           @map("profile_id") @db.Uuid
+  title       String?
+  status      SubmissionStatus @default(draft)
+  attemptNo   Int              @default(1) @map("attempt_no")
+  content     Json?
+  submittedAt DateTime?        @map("submitted_at") @db.Timestamptz(6)
+  evaluatedAt DateTime?        @map("evaluated_at") @db.Timestamptz(6)
+  createdAt   DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(6)
+
+  stylebox StyleBox         @relation(fields: [styleboxId], references: [id], onDelete: Cascade)
+  profile  DesignerProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  result   StyleBoxResult?
+
+  @@unique([styleboxId, profileId, attemptNo])
+  @@map("stylebox_submissions")
+}
+
+model StyleBoxResult {
+  id             String    @id @default(uuid()) @db.Uuid
+  submissionId   String    @unique @map("submission_id") @db.Uuid
+  styleboxId     String    @map("stylebox_id") @db.Uuid
+  profileId      String    @map("profile_id") @db.Uuid
+  score          Float
+  passed         Boolean
+  placement      Placement @default(not_placed)
+  creditsAwarded Int       @default(0) @map("credits_awarded")
+  reviewerSubject String?  @map("reviewer_subject")
+  feedback       String?
+  evaluatedAt    DateTime  @default(now()) @map("evaluated_at") @db.Timestamptz(6)
+
+  submission StyleBoxSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  stylebox   StyleBox           @relation(fields: [styleboxId], references: [id], onDelete: Cascade)
+  profile    DesignerProfile    @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([styleboxId])
+  @@map("stylebox_results")
+}
+
+model StyleCreditLedger {
+  id         String           @id @default(uuid()) @db.Uuid
+  profileId  String           @map("profile_id") @db.Uuid
+  delta      Int
+  sourceType CreditSourceType @map("source_type")
+  sourceId   String           @map("source_id")
+  reason     String?
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  profile DesignerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceType, sourceId])
+  @@index([profileId])
+  @@map("style_credit_ledger")
+}
+
+model RankDefinition {
+  id              String   @id @default(uuid()) @db.Uuid
+  title           String
+  ordinal         Int      @unique
+  minStyleCredits Int      @map("min_style_credits")
+  qualification   Json?
+  active          Boolean  @default(true)
+  effectiveFrom   DateTime @default(now()) @map("effective_from") @db.Timestamptz(6)
+
+  rankStates DesignerRankState[]
+  history    RankHistory[]
+
+  @@map("rank_definitions")
+}
+
+model DesignerRankState {
+  profileId               String   @id @map("profile_id") @db.Uuid
+  rankId                  String?  @map("rank_id") @db.Uuid
+  totalStyleCredits       Int      @default(0) @map("total_style_credits")
+  approvedStyleboxes      Int      @default(0) @map("approved_styleboxes")
+  hardOrInsaneCompletions Int      @default(0) @map("hard_or_insane_completions")
+  insaneCompletions       Int      @default(0) @map("insane_completions")
+  approvedCounts          Json?    @map("approved_counts")
+  failedAttempts          Int      @default(0) @map("failed_attempts")
+  achievedAt              DateTime @default(now()) @map("achieved_at") @db.Timestamptz(6)
+  computedAt              DateTime @default(now()) @map("computed_at") @db.Timestamptz(6)
+  version                 Int      @default(1)
+
+  profile DesignerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  rank    RankDefinition? @relation(fields: [rankId], references: [id], onDelete: SetNull)
+
+  @@map("designer_rank_state")
+}
+
+model RankHistory {
+  id             String   @id @default(uuid()) @db.Uuid
+  profileId      String   @map("profile_id") @db.Uuid
+  rankId         String   @map("rank_id") @db.Uuid
+  achievedAt     DateTime @default(now()) @map("achieved_at") @db.Timestamptz(6)
+  triggerResultId String? @map("trigger_result_id") @db.Uuid
+
+  profile DesignerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  rank    RankDefinition @relation(fields: [rankId], references: [id], onDelete: Cascade)
+
+  @@index([profileId])
+  @@map("rank_history")
+}
+
+// ---------------------------------------------------------------------------
+// Achievements
+// ---------------------------------------------------------------------------
+
+model AchievementDefinition {
+  id              String                @id @default(uuid()) @db.Uuid
+  code            String                @unique
+  title           String
+  description     String?
+  kind            AchievementKind
+  issuerType      AchievementIssuerType @default(studio) @map("issuer_type")
+  criteria        Json?
+  publicByDefault Boolean               @default(false) @map("public_by_default")
+  active          Boolean               @default(true)
+
+  achievements DesignerAchievement[]
+
+  @@map("achievement_definitions")
+}
+
+model DesignerAchievement {
+  id              String                @id @default(uuid()) @db.Uuid
+  profileId       String                @map("profile_id") @db.Uuid
+  definitionId    String?               @map("definition_id") @db.Uuid
+  title           String
+  issuer          String
+  kind            AchievementKind
+  detail          String?
+  awardedAt       DateTime              @default(now()) @map("awarded_at") @db.Timestamptz(6)
+  visibility      AchievementVisibility @default(private)
+  status          AchievementStatus     @default(active)
+  sourceService   String                @map("source_service")
+  sourceEventId   String                @map("source_event_id")
+  createdAt       DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  profile    DesignerProfile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  definition AchievementDefinition? @relation(fields: [definitionId], references: [id], onDelete: SetNull)
+
+  @@unique([sourceService, sourceEventId])
+  @@index([profileId, status, visibility])
+  @@map("designer_achievements")
+}
+
+// ---------------------------------------------------------------------------
+// Transactional outbox / inbox & public catalog change tracking
+// ---------------------------------------------------------------------------
+
+model OutboxEvent {
+  id               String       @id @default(uuid()) @db.Uuid
+  aggregateType    String       @map("aggregate_type")
+  aggregateId      String       @map("aggregate_id")
+  aggregateVersion Int          @default(1) @map("aggregate_version")
+  eventType        String       @map("event_type")
+  eventVersion     Int          @default(1) @map("event_version")
+  payload          Json
+  correlationId    String       @map("correlation_id")
+  occurredAt       DateTime     @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  status           OutboxStatus @default(pending)
+  attempts         Int          @default(0)
+  nextAttemptAt    DateTime     @default(now()) @map("next_attempt_at") @db.Timestamptz(6)
+  publishedAt      DateTime?    @map("published_at") @db.Timestamptz(6)
+
+  @@index([status, nextAttemptAt])
+  @@map("outbox_events")
+}
+
+model InboxEvent {
+  consumer    String
+  eventId     String    @map("event_id")
+  processedAt DateTime  @default(now()) @map("processed_at") @db.Timestamptz(6)
+  result      Json?
+
+  @@id([consumer, eventId])
+  @@map("inbox_events")
+}
+
+model CatalogChange {
+  id            String   @id @default(uuid()) @db.Uuid
+  seq           Int      @unique @default(autoincrement())
+  entityType    String   @map("entity_type")
+  entityId      String   @map("entity_id")
+  state         String
+  sourceVersion Int      @map("source_version")
+  occurredAt    DateTime @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  @@index([seq])
+  @@map("catalog_changes")
+}
+
+model IdempotencyRecord {
+  key          String   @map("idempotency_key")
+  scope        String
+  requestHash  String   @map("request_hash")
+  statusCode   Int      @map("status_code")
+  response     Json
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([key, scope])
+  @@map("idempotency_records")
+}

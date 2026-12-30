@@ -1,4 +1,3 @@
-import { getCreationProfile } from '../data/creationProfiles';
 import {
   CreationCollectionInfoSection,
   CreationNotFound,
@@ -20,6 +19,7 @@ import {
 import { CreationPassportSection } from '../features/collections/components/profile/CreationProfilePassportSections';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
+import { useLiveCreationProfile } from '../services/catalog/useLiveCatalog';
 
 /** Public Individual Fashion Creation page: /collections/:collectionSlug/:creationSlug. */
 export function CreationProfilePage({
@@ -29,7 +29,7 @@ export function CreationProfilePage({
   collectionSlug: string;
   creationSlug: string;
 }) {
-  const profile = getCreationProfile(collectionSlug, creationSlug);
+  const profile = useLiveCreationProfile(collectionSlug, creationSlug);
 
   useDocumentTitle(
     profile ? `${profile.name} · Adorzia` : 'Creation not found · Adorzia',

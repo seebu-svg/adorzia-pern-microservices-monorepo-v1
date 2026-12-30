@@ -6,14 +6,14 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
-import { cn } from '@adorzia/ui';
+import { cn, Link } from '@adorzia/ui';
 
-import { NavigationDropdown } from './NavigationDropdown';
 import {
-  MOCK_NOTIFICATIONS,
-  UNREAD_NOTIFICATION_COUNT,
-  type NotificationKind,
-} from './data';
+  countUnread,
+  useNotificationsStore,
+} from '../../stores/useNotificationsStore';
+import { NavigationDropdown } from './NavigationDropdown';
+import type { NotificationKind } from './data';
 import { NAV_ICON_BUTTON } from './styles';
 
 const KIND_ICONS: Record<NotificationKind, { icon: LucideIcon; tone: string }> =
@@ -26,6 +26,9 @@ const KIND_ICONS: Record<NotificationKind, { icon: LucideIcon; tone: string }> =
 
 /** Notifications dropdown with unread indicator and activity feed. */
 export function NotificationsMenu() {
+  const notifications = useNotificationsStore((state) => state.notifications);
+  const unreadCount = countUnread(notifications);
+
   return (
     <NavigationDropdown
       label="Notifications"
@@ -36,7 +39,7 @@ export function NotificationsMenu() {
           id={triggerId}
           type="button"
           onClick={toggle}
-          aria-label={`Notifications (${UNREAD_NOTIFICATION_COUNT} unread)`}
+          aria-label={`Notifications (${unreadCount} unread)`}
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
@@ -46,9 +49,9 @@ export function NotificationsMenu() {
           )}
         >
           <Bell aria-hidden="true" className="size-[18px]" />
-          {UNREAD_NOTIFICATION_COUNT > 0 ? (
+          {unreadCount > 0 ? (
             <span className="absolute right-1.5 top-1.5 flex size-4 items-center justify-center rounded-full bg-primary text-[9px] font-semibold text-primary-foreground ring-2 ring-topbar">
-              {UNREAD_NOTIFICATION_COUNT}
+              {unreadCount}
             </span>
           ) : null}
         </button>
@@ -62,7 +65,7 @@ export function NotificationsMenu() {
                 Notifications
               </h2>
               <p className="text-[11px] text-muted-foreground">
-                {UNREAD_NOTIFICATION_COUNT} new updates
+                {unreadCount} new updates
               </p>
             </div>
             <span className="rounded-full border border-accent/40 bg-accent/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-text">
@@ -74,12 +77,12 @@ export function NotificationsMenu() {
             className="flex flex-col gap-0.5"
             aria-label="Recent notifications"
           >
-            {MOCK_NOTIFICATIONS.map((notification) => {
+            {notifications.map((notification) => {
               const { icon: Icon, tone } = KIND_ICONS[notification.kind];
               return (
                 <li key={notification.id}>
-                  <a
-                    href="#notifications"
+                  <Link
+                    to="/notifications"
                     onClick={close}
                     className={cn(
                       'flex gap-3 rounded-button p-2.5 transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -114,20 +117,20 @@ export function NotificationsMenu() {
                         <span className="sr-only">Unread</span>
                       </span>
                     ) : null}
-                  </a>
+                  </Link>
                 </li>
               );
             })}
           </ul>
 
           <div className="mt-1 border-t border-border pt-1">
-            <a
-              href="#notifications"
+            <Link
+              to="/notifications"
               onClick={close}
               className="flex items-center justify-between rounded-button px-3 py-2 text-xs font-medium text-link transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               View all notifications
-            </a>
+            </Link>
           </div>
         </div>
       )}

@@ -17,6 +17,8 @@ import { checkRabbitMq } from '../infrastructure/messaging/rabbitmq.js';
 import { checkStorage } from '../infrastructure/storage/s3.js';
 import { renderMetrics } from '../middleware/metrics.js';
 import { authRouter } from '../modules/auth/presentation/auth.routes.js';
+import { creditConfirmationRouter } from '../modules/brandConfirmations/presentation/creditConfirmation.routes.js';
+import { publicationSignoffRouter } from '../modules/brandSignoffs/presentation/publicationSignoff.routes.js';
 import { fail, ok } from '../utils/http.js';
 import { buildOpenApiDocument } from '../utils/openapi.js';
 
@@ -184,6 +186,8 @@ export function createRoutes(): Router {
   // Versioned API surface.
   router.get(`${SERVICE.apiPrefix}/info`, infoHandler);
   router.use(`${SERVICE.apiPrefix}/auth`, authRouter);
+  router.use(`${SERVICE.apiPrefix}/credit-confirmations`, creditConfirmationRouter);
+  router.use(`${SERVICE.apiPrefix}/publication-signoffs`, publicationSignoffRouter);
 
   // OpenAPI document + Swagger UI.
   const openApiDocument = buildOpenApiDocument(SERVICE);

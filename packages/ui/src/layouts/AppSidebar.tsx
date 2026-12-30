@@ -1,4 +1,4 @@
-import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 import { cn } from '../utils/cn.js';
 import { isPathActive } from './router.js';
@@ -21,7 +21,6 @@ export interface AppSidebarProps {
   collapsed: boolean;
   open: boolean;
   onClose: () => void;
-  onToggleCollapsed: () => void;
   onNavigate?: (to: string) => void;
 }
 
@@ -36,7 +35,6 @@ export function AppSidebar({
   collapsed,
   open,
   onClose,
-  onToggleCollapsed,
   onNavigate,
 }: AppSidebarProps) {
   if (!open) return null;
@@ -72,12 +70,11 @@ export function AppSidebar({
             </span>
             <button
               type="button"
-              onClick={onToggleCollapsed}
-              aria-label="Expand sidebar"
-              title="Expand sidebar"
-              className={SIDEBAR_ACTION_CLASS}
+              onClick={onClose}
+              aria-label="Close sidebar"
+              className={cn(SIDEBAR_ACTION_CLASS, 'lg:hidden')}
             >
-              <PanelLeftOpen
+              <X
                 aria-hidden="true"
                 strokeWidth={1.75}
                 className="size-[18px]"
@@ -94,33 +91,18 @@ export function AppSidebar({
                 {identity.workspaceName}
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-1">
-              <button
-                type="button"
-                onClick={onToggleCollapsed}
-                aria-label="Collapse sidebar"
-                title="Collapse sidebar"
-                className={cn(SIDEBAR_ACTION_CLASS, 'hidden lg:inline-flex')}
-              >
-                <PanelLeftClose
-                  aria-hidden="true"
-                  strokeWidth={1.75}
-                  className="size-[18px]"
-                />
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close sidebar"
-                className={cn(SIDEBAR_ACTION_CLASS, 'lg:hidden')}
-              >
-                <X
-                  aria-hidden="true"
-                  strokeWidth={1.75}
-                  className="size-[18px]"
-                />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close sidebar"
+              className={cn(SIDEBAR_ACTION_CLASS, 'lg:hidden')}
+            >
+              <X
+                aria-hidden="true"
+                strokeWidth={1.75}
+                className="size-[18px]"
+              />
+            </button>
           </div>
         )}
 

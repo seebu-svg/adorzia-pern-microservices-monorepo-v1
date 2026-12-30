@@ -1,21 +1,37 @@
 import {
+  Bell,
+  BookOpen,
   Bookmark,
+  Boxes,
+  BriefcaseBusiness,
   Building2,
   CalendarClock,
+  CircleUserRound,
   Compass,
+  FolderKanban,
   Globe,
   Heart,
+  IdCard,
   Keyboard,
   Layers,
+  LayoutDashboard,
+  Library,
   LifeBuoy,
   Palette,
   Plus,
   Search,
+  Settings,
   Shirt,
+  Trophy,
   Upload,
   UserPlus,
+  UsersRound,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react';
+
+import { CURRENT_DESIGNER_LEVEL } from '../../data/rankings';
+import { STUDIO_SEARCH_INDEX } from './searchIndex';
 
 export type AvailabilityStatus = 'available' | 'busy' | 'away';
 
@@ -57,14 +73,7 @@ export const DESIGNER: DesignerProfile = {
     label: 'Verified designer',
     detail: 'Identity and studio verified',
   },
-  level: {
-    title: 'Atelier Gold',
-    tier: 'Level 4',
-    points: 2480,
-    nextLevel: 'Platinum',
-    nextLevelPoints: 3000,
-    progress: 83,
-  },
+  level: CURRENT_DESIGNER_LEVEL,
 };
 
 export interface MessagePreview {
@@ -191,40 +200,44 @@ export const HELP_LINKS: HelpLink[] = [
     id: 'help-center',
     label: 'Help center',
     description: 'Guides for collections, reviews and payouts',
-    href: '#help-center',
+    href: '/help-support',
     icon: LifeBuoy,
   },
   {
     id: 'guided-tours',
     label: 'Guided tours',
     description: 'Replay the Studio workspace walkthrough',
-    href: '#guided-tours',
+    href: '/help-support',
     icon: Compass,
   },
   {
     id: 'keyboard-shortcuts',
     label: 'Keyboard shortcuts',
     description: 'Work faster with Studio hotkeys',
-    href: '#keyboard-shortcuts',
+    href: '/help-support',
     icon: Keyboard,
   },
   {
     id: 'contact-support',
     label: 'Contact support',
     description: 'Reach the Adorzia designer support team',
-    href: '#contact-support',
+    href: '/help-support',
     icon: Heart,
   },
 ];
 
 export type CommandGroup =
   | 'Quick actions'
+  | 'Workspace'
+  | 'Workspace records'
   | 'Recent designs'
   | 'Collections'
   | 'Brands';
 
 export const COMMAND_GROUPS: CommandGroup[] = [
   'Quick actions',
+  'Workspace',
+  'Workspace records',
   'Recent designs',
   'Collections',
   'Brands',
@@ -239,14 +252,14 @@ export interface CommandItem {
   href: string;
 }
 
-export const COMMAND_ITEMS: CommandItem[] = [
+export const STATIC_COMMAND_ITEMS: CommandItem[] = [
   {
     id: 'new-design',
     group: 'Quick actions',
     label: 'New design draft',
     description: 'Start a fresh garment concept in the studio',
     icon: Plus,
-    href: '#new-design',
+    href: '/portfolio/designs/new',
   },
   {
     id: 'upload-lookbook',
@@ -254,7 +267,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Upload lookbook',
     description: 'Add sketches, fabric notes or campaign imagery',
     icon: Upload,
-    href: '#upload-lookbook',
+    href: '/creative/design-library',
   },
   {
     id: 'invite-collaborator',
@@ -262,7 +275,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Invite a collaborator',
     description: 'Bring a pattern maker or stylist into a project',
     icon: UserPlus,
-    href: '#invite-collaborator',
+    href: '/team',
   },
   {
     id: 'schedule-review',
@@ -270,15 +283,176 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Schedule a review',
     description: 'Book a collection review with a brand partner',
     icon: CalendarClock,
-    href: '#schedule-review',
+    href: '/creative/projects',
   },
   {
     id: 'search-studio',
     group: 'Quick actions',
     label: 'Search the workspace',
-    description: 'Find designs, assets, brands and team members',
+    description:
+      'Open the dashboard and search designs, assets, brands and team',
     icon: Search,
-    href: '#search-studio',
+    href: '/dashboard',
+  },
+  {
+    id: 'page-dashboard',
+    group: 'Workspace',
+    label: 'Dashboard',
+    description: 'Personal workspace overview',
+    icon: LayoutDashboard,
+    href: '/dashboard',
+  },
+  {
+    id: 'page-me',
+    group: 'Workspace',
+    label: 'Me',
+    description: 'Personal creative workspace',
+    icon: CircleUserRound,
+    href: '/me',
+  },
+  {
+    id: 'page-profile',
+    group: 'Workspace',
+    label: 'Profile',
+    description: 'Public-facing professional identity, skills and availability',
+    icon: IdCard,
+    href: '/profile',
+  },
+  {
+    id: 'page-portfolio',
+    group: 'Workspace',
+    label: 'Portfolio',
+    description: 'Creative showcase of designs, sketches and collections',
+    icon: Layers,
+    href: '/portfolio/designs',
+  },
+  {
+    id: 'page-portfolio-designs',
+    group: 'Workspace',
+    label: 'All Designs',
+    description: 'Portfolio project catalogue, featured work and visibility',
+    icon: Shirt,
+    href: '/portfolio/designs',
+  },
+  {
+    id: 'page-portfolio-collections',
+    group: 'Workspace',
+    label: 'Collections',
+    description: 'Published collections, moodboards and concepts',
+    icon: Bookmark,
+    href: '/portfolio/collections',
+  },
+  {
+    id: 'page-portfolio-insights',
+    group: 'Workspace',
+    label: 'Portfolio Insights',
+    description: 'Portfolio performance, top designs and discipline mix',
+    icon: Trophy,
+    href: '/portfolio/insights',
+  },
+  {
+    id: 'page-profile-credits',
+    group: 'Workspace',
+    label: 'Design Credits',
+    description: 'Verified creative contributions and career record',
+    icon: BookOpen,
+    href: '/profile/credits',
+  },
+  {
+    id: 'page-team',
+    group: 'Workspace',
+    label: 'Team',
+    description: 'Creative teams, members and collaboration',
+    icon: UsersRound,
+    href: '/team',
+  },
+  {
+    id: 'page-styleboxes',
+    group: 'Workspace',
+    label: 'StyleBoxes',
+    description: 'Standardized design briefs, submissions and results',
+    icon: Boxes,
+    href: '/creative/styleboxes',
+  },
+  {
+    id: 'page-publications',
+    group: 'Workspace',
+    label: 'Publications',
+    description: 'Design publication and approval',
+    icon: BookOpen,
+    href: '/publications',
+  },
+  {
+    id: 'page-projects',
+    group: 'Workspace',
+    label: 'Projects',
+    description: 'Brand collaborations and production milestones',
+    icon: FolderKanban,
+    href: '/creative/projects',
+  },
+  {
+    id: 'page-design-library',
+    group: 'Workspace',
+    label: 'Design Library',
+    description: 'Sketches, fabric swatches, references and lookbooks',
+    icon: Library,
+    href: '/creative/design-library',
+  },
+  {
+    id: 'page-opportunities',
+    group: 'Workspace',
+    label: 'Opportunities',
+    description: 'Commercial creative opportunities',
+    icon: Compass,
+    href: '/opportunities',
+  },
+  {
+    id: 'page-job-portal',
+    group: 'Workspace',
+    label: 'Job Portal',
+    description: 'Fashion industry employment',
+    icon: BriefcaseBusiness,
+    href: '/jobs',
+  },
+  {
+    id: 'page-earnings',
+    group: 'Workspace',
+    label: 'Earnings',
+    description: 'Financial performance, payouts and history',
+    icon: Wallet,
+    href: '/earnings',
+  },
+  {
+    id: 'page-rankings',
+    group: 'Workspace',
+    label: 'Rankings',
+    description: 'Designer progression and recognition',
+    icon: Trophy,
+    href: '/rankings',
+  },
+  {
+    id: 'page-notifications',
+    group: 'Workspace',
+    label: 'Notifications',
+    description: 'Platform and activity updates',
+    icon: Bell,
+    href: '/notifications',
+  },
+  {
+    id: 'page-settings',
+    group: 'Workspace',
+    label: 'Settings',
+    description: 'Account and workspace management',
+    icon: Settings,
+    href: '/settings',
+  },
+  {
+    id: 'page-help-support',
+    group: 'Workspace',
+    label: 'Help & Support',
+    description: 'Guides, shortcuts, FAQ and support requests',
+    icon: LifeBuoy,
+    href: '/help-support',
   },
   {
     id: 'design-velvet-noir',
@@ -286,7 +460,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Velvet Noir · Look 04',
     description: 'Evening gown · Edited 2 hours ago',
     icon: Shirt,
-    href: '#design-velvet-noir',
+    href: '/portfolio/designs/portfolio-velvet-noir',
   },
   {
     id: 'design-ivory-silk',
@@ -294,7 +468,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Ivory Silk Gown',
     description: 'Bridal capsule · Edited yesterday',
     icon: Shirt,
-    href: '#design-ivory-silk',
+    href: '/portfolio/designs/portfolio-ivory-silk-gown',
   },
   {
     id: 'design-tailored-blazer',
@@ -302,7 +476,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Sculpted Tailored Blazer',
     description: 'Resort tailoring · Edited 3 days ago',
     icon: Palette,
-    href: '#design-tailored-blazer',
+    href: '/portfolio/designs/portfolio-sculpted-tailored-blazer',
   },
   {
     id: 'collection-atelier-noir',
@@ -310,7 +484,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Atelier Noir · SS27',
     description: '12 looks · In review',
     icon: Layers,
-    href: '#collection-atelier-noir',
+    href: '/creative/styleboxes',
   },
   {
     id: 'collection-capsule',
@@ -318,7 +492,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Atelier Capsule 04',
     description: '6 looks · Draft',
     icon: Shirt,
-    href: '#collection-capsule',
+    href: '/creative/styleboxes',
   },
   {
     id: 'collection-bridal',
@@ -326,7 +500,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Bridal Lookbook 26',
     description: '8 looks · Published',
     icon: Bookmark,
-    href: '#collection-bridal',
+    href: '/publications',
   },
   {
     id: 'brand-maison-lumiere',
@@ -334,7 +508,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Maison Lumière',
     description: 'Paris · Active collaboration',
     icon: Building2,
-    href: '#brand-maison-lumiere',
+    href: '/creative/projects',
   },
   {
     id: 'brand-studio-marchetti',
@@ -342,7 +516,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Studio Marchetti',
     description: 'Milan · Verified partner',
     icon: Building2,
-    href: '#brand-studio-marchetti',
+    href: '/creative/projects',
   },
   {
     id: 'brand-kora-atelier',
@@ -350,8 +524,14 @@ export const COMMAND_ITEMS: CommandItem[] = [
     label: 'Kora Atelier',
     description: 'Lagos · New connection',
     icon: Globe,
-    href: '#brand-kora-atelier',
+    href: '/opportunities',
   },
+];
+
+/** Command palette index: workspace pages, quick actions and derived records. */
+export const COMMAND_ITEMS: CommandItem[] = [
+  ...STATIC_COMMAND_ITEMS,
+  ...STUDIO_SEARCH_INDEX,
 ];
 
 export function filterCommands(query: string): CommandItem[] {

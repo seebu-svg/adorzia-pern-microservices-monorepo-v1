@@ -13,7 +13,6 @@ import {
   Badge,
   Button,
   Card,
-  EmptyState,
   Link,
   MetricCard,
   PageShell,
@@ -24,7 +23,9 @@ import {
   cn,
 } from '@adorzia/ui';
 
-import { MeSectionNav } from '../features/portfolio/components/MeSectionNav';
+import { EditorialEmpty, StudioPageBanner } from '../components/editorial';
+import { STUDIO_HEROES, STUDIO_ILLUSTRATIONS } from '../data/studioImagery';
+import { PortfolioSectionNav } from '../features/portfolio/components/PortfolioSectionNav';
 import {
   FeaturedPortfolioCard,
   PortfolioProjectCard,
@@ -32,20 +33,24 @@ import {
 import {
   DEFAULT_PORTFOLIO_FILTERS,
   PORTFOLIO_CATEGORIES,
+  PORTFOLIO_DISCIPLINES,
   PORTFOLIO_SORT_OPTIONS,
   PORTFOLIO_VISIBILITY_OPTIONS,
   filterPortfolioProjects,
   formatPortfolioCount,
   getPortfolioCategoryCounts,
+  getPortfolioDisciplineCounts,
   getPortfolioStats,
   isPortfolioFilterActive,
   sortFeaturedProjects,
   type PortfolioCategoryFilter,
+  type PortfolioDisciplineFilter,
   type PortfolioFilters,
   type PortfolioSortOption,
   type PortfolioVisibilityFilter,
 } from '../features/portfolio/model/portfolio';
 import { usePortfolioStore } from '../features/portfolio/store/usePortfolioStore';
+import { PortfolioVisibilityPanel } from '../features/profile/components/PortfolioWorkPanels';
 
 const VISIBILITY_FILTER_OPTIONS: readonly { value: string; label: string }[] = [
   { value: 'all', label: 'All visibility' },
@@ -77,6 +82,10 @@ export function PortfolioManagementPage() {
     () => getPortfolioCategoryCounts(projects),
     [projects],
   );
+  const disciplineCounts = useMemo(
+    () => getPortfolioDisciplineCounts(projects),
+    [projects],
+  );
   const featuredProjects = useMemo(
     () => sortFeaturedProjects(projects),
     [projects],
@@ -99,6 +108,18 @@ export function PortfolioManagementPage() {
     [categoryCounts],
   );
 
+  const disciplineTabs = useMemo(
+    () => [
+      { id: 'all', label: 'All', badge: disciplineCounts.all },
+      ...PORTFOLIO_DISCIPLINES.map((discipline) => ({
+        id: discipline.id,
+        label: discipline.label,
+        badge: disciplineCounts[discipline.id],
+      })),
+    ],
+    [disciplineCounts],
+  );
+
   function updateFilters(patch: Partial<PortfolioFilters>) {
     setFilters((current) => ({ ...current, ...patch }));
   }
@@ -119,38 +140,51 @@ export function PortfolioManagementPage() {
       : (PORTFOLIO_CATEGORIES.find(
           (category) => category.id === filters.categoryId,
         )?.label ?? null);
+  const disciplineLabel =
+    filters.discipline === 'all'
+      ? null
+      : (PORTFOLIO_DISCIPLINES.find(
+          (discipline) => discipline.id === filters.discipline,
+        )?.label ?? null);
   const sortLabel =
     PORTFOLIO_SORT_OPTIONS.find((option) => option.value === filters.sort)
       ?.label ?? 'Recently updated';
 
   return (
-    <PageShell
-      title="Portfolio"
-      description="Shape your creative identity: curate standout projects, organise them by discipline and keep your feature selection sharp."
-      layout="wide"
-      meta={<Badge variant="gold">{stats.total} projects</Badge>}
-      breadcrumbs={[{ label: 'Me', to: '/me' }, { label: 'Portfolio' }]}
-      actions={
-        <>
-          <Link
-            to="/insights"
-            className={buttonVariants({ variant: 'secondary', size: 'sm' })}
-          >
-            <ChartLine aria-hidden="true" className="size-3.5" />
-            Portfolio insights
-          </Link>
-          <Link
-            to="/me/portfolio/new"
-            className={buttonVariants({ variant: 'primary', size: 'sm' })}
-          >
-            <Plus aria-hidden="true" className="size-3.5" />
-            New project
-          </Link>
-        </>
-      }
-    >
+    <PageShell title="All Designs" layout="wide" hideHeader>
       <div className="flex flex-col gap-5">
-        <MeSectionNav active="portfolio" />
+        <StudioPageBanner
+          image={STUDIO_HEROES.portfolio.src}
+          imageAlt={STUDIO_HEROES.portfolio.alt}
+          breadcrumbs={[
+            { label: 'Workspace', to: '/dashboard' },
+            { label: 'Portfolio', to: '/portfolio/designs' },
+            { label: 'All Designs' },
+          ]}
+          eyebrow="Portfolio · Creative showcase"
+          title="All Designs"
+          description="Every design, sketch and draft in your portfolio. Choose public or private visibility to control what brands, editors and visitors can see."
+          meta={<Badge variant="gold">{stats.total} designs</Badge>}
+          actions={
+            <>
+              <Link
+                to="/portfolio/insights"
+                className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+              >
+                <ChartLine aria-hidden="true" className="size-3.5" />
+                Portfolio insights
+              </Link>
+              <Link
+                to="/portfolio/designs/new"
+                className={buttonVariants({ variant: 'primary', size: 'sm' })}
+              >
+                <Plus aria-hidden="true" className="size-3.5" />
+                New project
+              </Link>
+            </>
+          }
+        />
+        <PortfolioSectionNav active="designs" />
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <MetricCard
@@ -193,11 +227,11 @@ export function PortfolioManagementPage() {
             }
           />
           {featuredProjects.length === 0 ? (
-            <EmptyState
+            <EditorialEmpty
               compact
+              illustration={STUDIO_ILLUSTRATIONS.emptyPortfolio}
               title="No featured work yet"
               description="Feature a standout project below and it will appear here first."
-              icon={<Star className="size-4" />}
             />
           ) : (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -294,14 +328,34 @@ export function PortfolioManagementPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border pt-3">
-            <Tabs
-              ariaLabel="Filter projects by category"
-              value={filters.categoryId}
-              onChange={(value) =>
-                updateFilters({ categoryId: value as PortfolioCategoryFilter })
-              }
-              items={categoryTabs}
-            />
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Discipline
+              </p>
+              <Tabs
+                ariaLabel="Filter projects by discipline"
+                value={filters.discipline}
+                onChange={(value) =>
+                  updateFilters({
+                    discipline: value as PortfolioDisciplineFilter,
+                  })
+                }
+                items={disciplineTabs}
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Style category
+              </p>
+              <Tabs
+                ariaLabel="Filter projects by category"
+                value={filters.categoryId}
+                onChange={(value) =>
+                  updateFilters({ categoryId: value as PortfolioCategoryFilter })
+                }
+                items={categoryTabs}
+              />
+            </div>
 
             {filtersActive ? (
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
@@ -309,6 +363,7 @@ export function PortfolioManagementPage() {
                   Active filters:{' '}
                   <span className="font-medium text-foreground">
                     {[
+                      disciplineLabel,
                       categoryLabel,
                       filters.visibility !== 'all' ? visibilityLabel : null,
                       filters.featuredOnly ? 'Featured only' : null,
@@ -345,7 +400,7 @@ export function PortfolioManagementPage() {
             description={`Showing ${filteredProjects.length} of ${stats.total} projects. Open a project to preview it or edit its story, media and process.`}
             actions={
               <Link
-                to="/me/portfolio/new"
+                to="/portfolio/designs/new"
                 className={buttonVariants({ variant: 'secondary', size: 'sm' })}
               >
                 <Plus aria-hidden="true" className="size-3.5" />
@@ -354,10 +409,10 @@ export function PortfolioManagementPage() {
             }
           />
           {filteredProjects.length === 0 ? (
-            <EmptyState
+            <EditorialEmpty
+              illustration={STUDIO_ILLUSTRATIONS.emptyPortfolio}
               title="No projects match this view"
               description="Try a different search or clear the filters to see the rest of your portfolio."
-              icon={<Search className="size-4" />}
               action={
                 filtersActive ? (
                   <Button
@@ -370,7 +425,7 @@ export function PortfolioManagementPage() {
                   </Button>
                 ) : (
                   <Link
-                    to="/me/portfolio/new"
+                    to="/portfolio/designs/new"
                     className={buttonVariants({
                       variant: 'primary',
                       size: 'sm',
@@ -384,16 +439,29 @@ export function PortfolioManagementPage() {
             />
           ) : (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {filteredProjects.map((project) => (
+              {filteredProjects.map((project, index) => (
                 <PortfolioProjectCard
                   key={project.id}
                   project={project}
+                  aspectClassName="aspect-[4/5]"
                   onToggleFeatured={toggleFeatured}
                   onDelete={deleteProject}
+                  revealDelay={Math.min(index, 6) * 40}
                 />
               ))}
             </div>
           )}
+        </section>
+
+        <section aria-labelledby="portfolio-visibility-heading" className="space-y-3">
+          <SectionHeader
+            eyebrow="Visibility"
+            title={<span id="portfolio-visibility-heading">Visibility controls</span>}
+            description="Decide per design whether it is public, a draft or private. Changes take effect across your portfolio immediately."
+          />
+          <div className="grid gap-4 lg:grid-cols-12">
+            <PortfolioVisibilityPanel />
+          </div>
         </section>
       </div>
     </PageShell>

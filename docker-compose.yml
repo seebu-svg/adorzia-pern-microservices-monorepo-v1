@@ -85,7 +85,9 @@ services:
       KC_DB_PASSWORD: ${KC_DB_PASSWORD:-local_identity_only_change_me}
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-kcadmin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-local_dev_only_change_me}
-      KC_HOSTNAME: http://auth.adorzia.localhost
+      # Local host-run development talks to Keycloak directly on localhost:8080.
+      # Production/staging overrides KEYCLOAK_HOSTNAME with the NGINX/TLS auth host (e.g. http://auth.adorzia.localhost).
+      KC_HOSTNAME: ${KEYCLOAK_HOSTNAME:-http://localhost:8080}
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
     ports: ["8080:8080"]

@@ -3,9 +3,11 @@ import { Badge, cn, type BadgeProps } from '@adorzia/ui';
 
 import {
   getPortfolioCategory,
+  getPortfolioDiscipline,
   PORTFOLIO_MEDIA_KIND_LABELS,
   PORTFOLIO_VISIBILITY_LABELS,
   type PortfolioCategoryId,
+  type PortfolioDiscipline,
   type PortfolioMediaKind,
   type PortfolioVisibility,
 } from '../model/portfolio';
@@ -27,11 +29,35 @@ const VISIBILITY_BADGE_VARIANT: Record<PortfolioVisibility, BadgeVariant> = {
   private: 'muted',
 };
 
+const DISCIPLINE_BADGE_VARIANT: Record<PortfolioDiscipline, BadgeVariant> = {
+  fashion: 'gold',
+  textile: 'info',
+  jewelry: 'success',
+};
+
 const VISIBILITY_ICON: Record<PortfolioVisibility, LucideIcon> = {
   public: Eye,
   draft: PencilLine,
   private: Lock,
 };
+
+export function PortfolioDisciplineBadge({
+  discipline,
+  className,
+}: {
+  discipline: PortfolioDiscipline;
+  className?: string;
+}) {
+  const option = getPortfolioDiscipline(discipline);
+  return (
+    <Badge
+      variant={DISCIPLINE_BADGE_VARIANT[discipline]}
+      className={cn('backdrop-blur-sm', className)}
+    >
+      {option.label}
+    </Badge>
+  );
+}
 
 export function PortfolioCategoryBadge({
   categoryId,

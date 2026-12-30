@@ -84,7 +84,9 @@ export function AppShell({
           <AppTopBar
             identity={identity}
             sidebarOpen={sidebar.open}
+            sidebarCollapsed={sidebar.collapsed}
             onToggleSidebar={sidebar.toggleOpen}
+            onToggleSidebarCollapsed={sidebar.toggleCollapsed}
             center={topbarCenter}
             actions={topbarActions}
           />
@@ -95,14 +97,12 @@ export function AppShell({
             collapsed={sidebar.collapsed}
             open={sidebar.open}
             onClose={() => setOpen(false)}
-            onToggleCollapsed={sidebar.toggleCollapsed}
             onNavigate={handleSidebarNavigate}
           />
           <div
             className={cn(
               'flex h-screen flex-col pt-[76px] transition-[padding] duration-200 ease-out motion-reduce:transition-none',
-              sidebar.open &&
-                (sidebar.collapsed ? 'lg:pl-[72px]' : 'lg:pl-64'),
+              sidebar.open && (sidebar.collapsed ? 'lg:pl-[72px]' : 'lg:pl-64'),
             )}
           >
             <main

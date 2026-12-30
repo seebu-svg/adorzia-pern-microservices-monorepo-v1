@@ -30,6 +30,7 @@ export interface KeycloakAccessTokenClaims extends JWTPayload {
   preferred_username?: string;
   email?: string;
   name?: string;
+  brand_org_id?: string;
   realm_access?: { roles?: string[] };
   resource_access?: Record<string, { roles?: string[] }>;
 }
@@ -93,6 +94,8 @@ export function toAuthenticatedUser(
   if (payload.preferred_username) user.username = payload.preferred_username;
   if (payload.email) user.email = payload.email;
   if (payload.name) user.name = payload.name;
+  if (payload.azp) user.clientId = payload.azp;
+  if (payload.brand_org_id) user.brandOrgId = payload.brand_org_id;
   return user;
 }
 
@@ -165,3 +168,5 @@ export function hasAllRoles(
 ): boolean {
   return requiredRoles.every((role) => user.roles.includes(role));
 }
+
+export * from './service.js';

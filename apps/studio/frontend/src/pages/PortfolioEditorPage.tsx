@@ -9,7 +9,7 @@ import {
   useNavigate,
 } from '@adorzia/ui';
 
-import { MeSectionNav } from '../features/portfolio/components/MeSectionNav';
+import { PortfolioSectionNav } from '../features/portfolio/components/PortfolioSectionNav';
 import { PortfolioVisibilityBadge } from '../features/portfolio/components/PortfolioBadges';
 import {
   PortfolioBasicsSection,
@@ -42,8 +42,8 @@ import {
 import { usePortfolioStore } from '../features/portfolio/store/usePortfolioStore';
 
 const EDITOR_BREADCRUMB = [
-  { label: 'Me', to: '/me' },
-  { label: 'Portfolio', to: '/me/portfolio' },
+  { label: 'Workspace', to: '/dashboard' },
+  { label: 'Portfolio', to: '/portfolio/designs' },
 ] as const;
 
 function EditorNotFound({ projectId }: { projectId: string }) {
@@ -55,7 +55,7 @@ function EditorNotFound({ projectId }: { projectId: string }) {
       breadcrumbs={[...EDITOR_BREADCRUMB, { label: 'Project not found' }]}
       actions={
         <Link
-          to="/me/portfolio"
+          to="/portfolio/designs"
           className={buttonVariants({ variant: 'secondary', size: 'sm' })}
         >
           Back to portfolio
@@ -63,14 +63,14 @@ function EditorNotFound({ projectId }: { projectId: string }) {
       }
     >
       <div className="flex flex-col gap-5">
-        <MeSectionNav active="portfolio" />
+        <PortfolioSectionNav active="designs" />
         <EmptyState
           title="We couldn't find that project"
           description={`No portfolio project matches “${projectId}”. It may have been removed or renamed.`}
           icon={<Search className="size-4" />}
           action={
             <Link
-              to="/me/portfolio"
+              to="/portfolio/designs"
               className={buttonVariants({ variant: 'primary', size: 'sm' })}
             >
               Back to portfolio
@@ -118,6 +118,7 @@ function PortfolioEditorForm({
       const next = { ...current };
       if ('title' in patch) delete next.title;
       if ('categoryId' in patch) delete next.categoryId;
+      if ('discipline' in patch) delete next.discipline;
       if ('tagline' in patch) delete next.tagline;
       if ('description' in patch) delete next.description;
       if ('processStatement' in patch) delete next.processStatement;
@@ -283,7 +284,7 @@ function PortfolioEditorForm({
       existingIds,
     });
     saveProject(project);
-    navigate('/me/portfolio');
+    navigate('/portfolio/designs');
   }
 
   const primaryLabel = existing
@@ -313,7 +314,7 @@ function PortfolioEditorForm({
       actions={
         <>
           <Link
-            to="/me/portfolio"
+            to="/portfolio/designs"
             className={buttonVariants({ variant: 'secondary', size: 'sm' })}
           >
             Back to portfolio
@@ -330,7 +331,7 @@ function PortfolioEditorForm({
       }
     >
       <div className="flex flex-col gap-5">
-        <MeSectionNav active="portfolio" />
+        <PortfolioSectionNav active="designs" />
 
         <form
           id="portfolio-editor-form"
@@ -398,7 +399,7 @@ function PortfolioEditorForm({
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-card p-4 shadow-card">
               <Link
-                to="/me/portfolio"
+                to="/portfolio/designs"
                 className={buttonVariants({ variant: 'ghost', size: 'sm' })}
               >
                 Cancel

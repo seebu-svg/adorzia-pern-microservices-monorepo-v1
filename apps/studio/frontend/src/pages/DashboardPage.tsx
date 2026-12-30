@@ -1,30 +1,32 @@
-import { Palette, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import {
-  Badge,
-  Button,
   DashboardCard,
   DashboardGrid,
   DashboardLoadingLayout,
-  EmptyState,
-  ErrorState,
-  Link,
+  DataStateBoundary,
   PageShell,
   SelectField,
   buttonVariants,
   type DashboardDataState,
 } from '@adorzia/ui';
 
+import { EditorialEmpty } from '../components/editorial';
 import { DESIGNER } from '../components/navigation/data';
 import { STUDIO_DASHBOARD_SKELETON_SPANS } from '../data/dashboard';
+import { STUDIO_ILLUSTRATIONS } from '../data/studioImagery';
 import {
-  ContinueWorkingPanel,
-  DesignerProgressPanel,
+  ActivityHeatmapPanel,
+  CreativePerformancePanel,
+  DesignerRankPanel,
   FeaturedStyleBoxPanel,
-  RecentPortfolioPanel,
-  RecommendedOpportunitiesPanel,
+  PortfolioHighlightsPanel,
+  ProfessionalOpportunitiesPanel,
+  RecentActivityPanel,
+  RecommendedStyleBoxesPanel,
   StudioMetricsRow,
-  StudioWelcomePanel,
+  StudioWelcomeBanner,
+  StyleCreditGrowthPanel,
   UpcomingDeadlinesPanel,
 } from '../features/dashboard/components/StudioWorkspacePanels';
 
@@ -36,20 +38,19 @@ const STATE_OPTIONS: readonly { value: DashboardDataState; label: string }[] = [
 ];
 
 /**
- * Studio dashboard: modular creative workspace with StyleBox production,
- * designer identity, active projects, earnings and career opportunities.
+ * Studio dashboard: premium Bento Grid workspace unifying designer rank,
+ * StyleBox progression, portfolio performance and career opportunities.
  */
 export function DashboardPage() {
   const [dataState, setDataState] = useState<DashboardDataState>('ready');
 
   return (
-    <PageShell
-      title="Dashboard"
-      description={`Creative workspace overview for ${DESIGNER.studio}.`}
-      layout="wide"
-      meta={<Badge variant="gold">{DESIGNER.level.title}</Badge>}
-      actions={
-        <div className="flex flex-wrap items-end gap-2">
+    <PageShell title="Dashboard" layout="wide" hideHeader>
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs text-muted-foreground">
+            {DESIGNER.studio} · {DESIGNER.level.title}
+          </p>
           <SelectField
             label="Dashboard state"
             hideLabel
@@ -58,63 +59,81 @@ export function DashboardPage() {
             onChange={(value) => setDataState(value as DashboardDataState)}
             options={STATE_OPTIONS}
           />
-          <Link
-            to="/creative/styleboxes"
-            className={buttonVariants({ variant: 'primary', size: 'sm' })}
-          >
-            Open StyleBoxes
-          </Link>
         </div>
-      }
-    >
-      {dataState === 'loading' ? (
-        <DashboardLoadingLayout
-          spans={STUDIO_DASHBOARD_SKELETON_SPANS}
-          label="Loading Studio dashboard"
-        />
-      ) : dataState === 'empty' ? (
-        <DashboardGrid>
-          <DashboardCard span={12}>
-            <EmptyState
-              title="No workspace activity yet"
-              description="StyleBoxes, projects and portfolio updates will appear here as soon as the studio starts creating."
-              icon={<Palette className="size-4" />}
-              action={
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setDataState('ready')}
-                >
-                  <RefreshCw aria-hidden="true" className="size-3.5" />
-                  Restore sample workspace
-                </Button>
-              }
+        <DataStateBoundary
+          state={dataState}
+          loading={
+            <DashboardLoadingLayout
+              spans={STUDIO_DASHBOARD_SKELETON_SPANS}
+              label="Loading Studio dashboard"
             />
-          </DashboardCard>
-        </DashboardGrid>
-      ) : dataState === 'error' ? (
-        <DashboardGrid>
-          <DashboardCard span={12}>
-            <ErrorState
-              title="Studio dashboard unavailable"
-              description="We could not load your creative workspace. Retry to restore the sample view."
-              onRetry={() => setDataState('ready')}
-            />
-          </DashboardCard>
-        </DashboardGrid>
-      ) : (
-        <DashboardGrid>
-          <StudioWelcomePanel />
-          <FeaturedStyleBoxPanel />
-          <DesignerProgressPanel />
-          <StudioMetricsRow />
-          <ContinueWorkingPanel />
-          <UpcomingDeadlinesPanel />
-          <RecommendedOpportunitiesPanel />
-          <RecentPortfolioPanel />
-        </DashboardGrid>
-      )}
+          }
+          empty={
+            <DashboardGrid>
+              <DashboardCard span={12}>
+                <EditorialEmpty
+                  illustration={STUDIO_ILLUSTRATIONS.emptyStylebox}
+                  title="No workspace activity yet"
+                  description="StyleBoxes, projects and portfolio updates will appear here as soon as the studio starts creating."
+                  action={
+                    <button
+                      type="button"
+                      className={buttonVariants({
+                        variant: 'secondary',
+                        size: 'sm',
+                      })}
+                      onClick={() => setDataState('ready')}
+                    >
+                      <RefreshCw aria-hidden="true" className="size-3.5" />
+                      Restore sample workspace
+                    </button>
+                  }
+                />
+              </DashboardCard>
+            </DashboardGrid>
+          }
+          error={
+            <DashboardGrid>
+              <DashboardCard span={12}>
+                <EditorialEmpty
+                  illustration={STUDIO_ILLUSTRATIONS.errorThread}
+                  title="Studio dashboard unavailable"
+                  description="We could not load your creative workspace. Retry to restore the sample view."
+                  tone="error"
+                  action={
+                    <button
+                      type="button"
+                      className={buttonVariants({
+                        variant: 'secondary',
+                        size: 'sm',
+                      })}
+                      onClick={() => setDataState('ready')}
+                    >
+                      <RefreshCw aria-hidden="true" className="size-3.5" />
+                      Retry
+                    </button>
+                  }
+                />
+              </DashboardCard>
+            </DashboardGrid>
+          }
+        >
+          <DashboardGrid>
+            <StudioWelcomeBanner />
+            <DesignerRankPanel />
+            <StudioMetricsRow />
+            <FeaturedStyleBoxPanel />
+            <StyleCreditGrowthPanel />
+            <CreativePerformancePanel />
+            <ActivityHeatmapPanel />
+            <PortfolioHighlightsPanel />
+            <UpcomingDeadlinesPanel />
+            <RecommendedStyleBoxesPanel />
+            <RecentActivityPanel />
+            <ProfessionalOpportunitiesPanel />
+          </DashboardGrid>
+        </DataStateBoundary>
+      </div>
     </PageShell>
   );
 }

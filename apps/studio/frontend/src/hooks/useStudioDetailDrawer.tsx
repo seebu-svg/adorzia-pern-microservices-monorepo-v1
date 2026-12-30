@@ -8,11 +8,16 @@ import {
 } from '@adorzia/ui';
 
 import type { StudioCardItem } from '../data/mock';
+import { SwatchRibbon } from '../components/editorial';
 
 export interface StudioDetailDrawerOptions {
   /** Route the drawer footer links to, e.g. the full workspace module. */
   href?: string;
   footerLabel?: string;
+  /** Optional editorial cover image shown above the detail list. */
+  coverImage?: { src: string; alt: string };
+  /** Optional palette swatches shown beneath the cover. */
+  swatches?: readonly string[];
 }
 
 /**
@@ -60,6 +65,20 @@ export function useStudioDetailDrawer() {
         width: 'md',
         content: (
           <div className="flex flex-col gap-4">
+            {options.coverImage ? (
+              <div className="group relative aspect-[16/9] overflow-hidden rounded-button border border-border bg-muted">
+                <img
+                  src={options.coverImage.src}
+                  alt={options.coverImage.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="img-zoom absolute inset-0 size-full object-cover"
+                />
+              </div>
+            ) : null}
+            {options.swatches && options.swatches.length > 0 ? (
+              <SwatchRibbon colors={options.swatches} />
+            ) : null}
             <dl className="grid grid-cols-2 gap-3 text-sm">
               {item.meta.map((field) => (
                 <div

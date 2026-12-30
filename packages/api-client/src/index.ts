@@ -218,3 +218,5 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       request<TData>('DELETE', path, undefined, requestOptions),
   };
 }
+
+export * from './pkce.js';

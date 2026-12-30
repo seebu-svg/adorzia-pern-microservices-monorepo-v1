@@ -52,7 +52,7 @@ flowchart TB
   GRAF --> PROM
 ```
 
-NGINX runs in Docker and reaches host-run apps through `host.containers.internal` (mapped by `extra_hosts` to the host gateway for both Podman and Docker). In the fully containerized workflow (`docker-compose.apps.yml`), `infrastructure/nginx/containerized.conf` proxies to compose service DNS names instead.
+NGINX runs in Docker and reaches host-run apps through `host.containers.internal` (mapped by `extra_hosts` to the host gateway for both Podman and Docker). In the fully containerized workflow (`docker-compose.apps.yml`), `infrastructure/nginx/containerized.conf` proxies to compose service DNS names instead. Local host-run development reaches Keycloak directly at `http://localhost:8080` (`KEYCLOAK_HOSTNAME=http://localhost:8080`, matching the backend `KEYCLOAK_ISSUER` and frontend `VITE_KEYCLOAK_URL` defaults) so login does not depend on NGINX, privileged port 80 or `*.localhost` resolution. The `auth.adorzia.localhost` NGINX server block remains the staging/production auth entry point; the rootless Podman NGINX connectivity issue that blocks it locally is tracked in [runbooks.md](runbooks.md#runbook-nginx-gateway-502--auth-hostname-connectivity-rootless-podman).
 
 ## Gateway routing
 
@@ -91,32 +91,39 @@ flowchart LR
 - `src/infrastructure` — lazy Prisma client, Redis client, RabbitMQ connection, S3 client, Pino logger.
 - `src/events` — reusable publisher (confirm channel) and consumer (durable queue, TTL retry, dead-letter, idempotency).
 - `src/jobs` — BullMQ queue/worker factories backed by the shared Redis URL.
-- `src/modules` — domain modules; only the `auth` probe exists today, future modules follow the DDD layout documented in `apps/<domain>/backend/src/modules/README.md`.
+- `src/modules` — domain modules (auth probe, Studio owner content, catalog, verification, moderation, awards, …) following the DDD layout documented in `apps/<domain>/backend/src/modules/README.md`.
 
 ## Frontend internal structure
 
 `src/app` (root component + domain metadata), `src/routes`, `src/pages`, `src/layouts`, `src/features/<feature>` (api + hooks + components), `src/components`, `src/providers` (TanStack Query), `src/stores` (Zustand UI state), `src/services` (API clients), `src/hooks`, `src/utils` (validated public env, formatters), `src/types`, `src/styles` (Tailwind v4 + `@source` of `@adorzia/ui`), `public/`, `tests/`.
 
+### Frontend live API cutover
+
+All frontends share `@adorzia/api-client` (envelope unwrapping, timeouts, `ApiClientError`) and `src/services/auth.ts` (Keycloak Authorization Code + PKCE tokens; bearer headers are attached only when a token exists).
+
+- **Studio** (`apps/studio/frontend/src/services/live/`): `session.ts` (`hasLiveSession` owner-session guard, `idempotencyKey`), `studioApi.ts` (owner endpoints for profile, designs, collections, publications, credits and passports), `studioDtos.ts` (server DTOs) and `studioMappers.ts` (DTO ↔ UI model). `services/repositories/*` prefer the live owner API when a session exists and fall back to fixture seeds when signed out or offline. Private Studio modules (Team, Projects, Design Library, Opportunities, Jobs, Earnings, Notifications, Settings, Help) remain local-only UI.
+- **Discovery** (`apps/discovery/frontend/src/services/catalog/`): `catalogApi.ts` calls the anonymous public catalog API (designers, collections, creations, designs, publications, passports, verify, leaderboard, search), `catalogDtos.ts` defines the response shapes, `catalogMappers.ts` maps DTOs to the existing view models, and `useLiveCatalog.ts` provides hooks that render fixture data synchronously (SSR-safe), fetch live data in the browser, treat live 404/not-found as authoritative, and keep fixtures on transport errors or empty directories.
+
 ## Shared packages
 
-| Package | Responsibility | Consumed by |
-|---|---|---|
-| `@adorzia/types` | Response envelopes, health/readiness/info payload types, service names, realm roles | Backends, frontends, packages |
-| `@adorzia/config` | `.env` file loader, Zod env parsing, CORS origin parsing | Backends, packages |
-| `@adorzia/logger` | Pino logger factory with redaction | Backends, packages |
-| `@adorzia/auth` | JWKS/JWT verification (issuer, audience, expiry), bearer parsing, role helpers | Backends |
-| `@adorzia/validation` | Shared Zod primitives (UUID, email, slug, pagination), `parseWithSchema`, `ValidationError` | Backends, frontends |
-| `@adorzia/api-client` | Fetch-based client with envelope unwrapping, timeouts, request IDs, `ApiClientError` | Frontends |
-| `@adorzia/event-contracts` | Exchange names, event envelope schema/factory/parser, routing keys, queue/DLQ naming | Backends, packages |
-| `@adorzia/ui` | Tailwind-based shadcn-style primitives (`Button`, `Card`, `Badge`, `cn`) | Frontends |
-| `@adorzia/eslint-config` | Shared flat ESLint configs (base/node/react) | Everything |
-| `@adorzia/typescript-config` | Shared tsconfig bases (base/node/react/react-library) | Everything |
+| Package                      | Responsibility                                                                              | Consumed by                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------- |
+| `@adorzia/types`             | Response envelopes, health/readiness/info payload types, service names, realm roles         | Backends, frontends, packages |
+| `@adorzia/config`            | `.env` file loader, Zod env parsing, CORS origin parsing                                    | Backends, packages            |
+| `@adorzia/logger`            | Pino logger factory with redaction                                                          | Backends, packages            |
+| `@adorzia/auth`              | JWKS/JWT verification (issuer, audience, expiry), bearer parsing, role helpers              | Backends                      |
+| `@adorzia/validation`        | Shared Zod primitives (UUID, email, slug, pagination), `parseWithSchema`, `ValidationError` | Backends, frontends           |
+| `@adorzia/api-client`        | Fetch-based client with envelope unwrapping, timeouts, request IDs, `ApiClientError`        | Frontends                     |
+| `@adorzia/event-contracts`   | Exchange names, event envelope schema/factory/parser, routing keys, queue/DLQ naming        | Backends, packages            |
+| `@adorzia/ui`                | Tailwind-based shadcn-style primitives (`Button`, `Card`, `Badge`, `cn`)                    | Frontends                     |
+| `@adorzia/eslint-config`     | Shared flat ESLint configs (base/node/react)                                                | Everything                    |
+| `@adorzia/typescript-config` | Shared tsconfig bases (base/node/react/react-library)                                       | Everything                    |
 
 Dependency rule: packages only depend on other shared packages; apps depend on packages; nothing depends on apps. Workspace packages compile to ESM `dist/` via `tsc` and are built before dependents through Turborepo `^build`.
 
 ## Event flow
 
-Publishing uses the `adorzia.events` topic exchange with routing key = event `type` (for example `<domain>.<entity>.<action>`). Consumers own durable queues bound to patterns such as `studio.#`, retry failures through a per-queue TTL retry queue, and route exhausted messages to `adorzia.events.dlx`. See [event-standards.md](event-standards.md). No business events are defined or published yet.
+Publishing uses the `adorzia.events` topic exchange with routing key = event `type` (for example `<domain>.<entity>.<action>`). All five services publish through transactional outbox rows relayed by an in-process poller; consumers own durable queues bound to patterns such as `studio.#`, record processed event ids in a durable `inbox_events` table, retry failures through a per-queue TTL retry queue, and route exhausted messages to `adorzia.events.dlx`. Discovery projects Studio/Spotlight events into its catalog read model (pulling sanitized snapshots from Studio's service-authenticated `/internal/v1/*` API) and reconciles drift on a timer. See [event-standards.md](event-standards.md) and [runbooks.md](runbooks.md).
 
 ## Deployment units
 

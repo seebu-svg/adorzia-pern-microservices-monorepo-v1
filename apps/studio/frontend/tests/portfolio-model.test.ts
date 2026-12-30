@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_PORTFOLIO_FILTERS,
   DEFAULT_PORTFOLIO_PALETTE,
+  PORTFOLIO_DISCIPLINES,
   buildProjectFromDraft,
   buildProjectId,
   createEmptyPortfolioDraft,
@@ -16,10 +17,13 @@ import {
   getPortfolioCategory,
   getPortfolioCategoryCounts,
   getPortfolioCompleteness,
+  getPortfolioDiscipline,
+  getPortfolioDisciplineCounts,
   getPortfolioStats,
   getProjectMonogram,
   hasDocumentedProcessStage,
   inferMediaKind,
+  isPortfolioDiscipline,
   isPortfolioFilterActive,
   moveListItem,
   nextPortfolioEntryId,
@@ -32,6 +36,7 @@ import {
   type PortfolioMediaItem,
   type PortfolioProject,
 } from '../src/features/portfolio/model/portfolio';
+import { buildPortfolioInsights } from '../src/features/portfolio/model/portfolioInsights';
 
 function makeMedia(
   id: string,
@@ -577,5 +582,137 @@ describe('portfolio formatting', () => {
     expect(getProjectMonogram('Atelier Noir · SS27')).toBe('AN');
     expect(getProjectMonogram('Solo')).toBe('S');
     expect(getProjectMonogram('   ')).toBe('AP');
+  });
+});
+
+describe('portfolio disciplines', () => {
+  it('defaults new drafts to Fashion and validates the discipline choice', () => {
+    const draft = createEmptyPortfolioDraft();
+    expect(draft.discipline).toBe('fashion');
+    expect(validatePortfolioDraft(draft).discipline).toBeUndefined();
+
+    const invalid = validatePortfolioDraft({
+      ...publishableDraft(),
+      discipline: 'sculpture' as PortfolioDraft['discipline'],
+    });
+    expect(invalid.discipline).toBeDefined();
+
+    const textile = buildProjectFromDraft(
+      publishableDraft({ discipline: 'textile' }),
+      { now: '2027-01-02T00:00:00.000Z' },
+    );
+    expect(textile.discipline).toBe('textile');
+  });
+
+  it('lists Fashion, Textile and Jewelry disciplines and resolves labels', () => {
+    expect(PORTFOLIO_DISCIPLINES.map((item) => item.label)).toEqual([
+      'Fashion',
+      'Textile',
+      'Jewelry',
+    ]);
+    expect(isPortfolioDiscipline('textile')).toBe(true);
+    expect(isPortfolioDiscipline('unknown')).toBe(false);
+    expect(getPortfolioDiscipline('jewelry').label).toBe('Jewelry');
+  });
+
+  it('filters projects by discipline and counts each discipline', () => {
+    const fashion = makeProject('Velvet Noir', { discipline: 'fashion' });
+    const textile = makeProject('Indigo Weave', { discipline: 'textile' });
+    const jewelry = makeProject('Gold Cuff', { discipline: 'jewelry' });
+    const projects = [fashion, textile, jewelry];
+
+    expect(
+      filterPortfolioProjects(projects, {
+        ...DEFAULT_PORTFOLIO_FILTERS,
+        discipline: 'textile',
+      }).map((project) => project.id),
+    ).toEqual([textile.id]);
+    expect(
+      isPortfolioFilterActive({
+        ...DEFAULT_PORTFOLIO_FILTERS,
+        discipline: 'jewelry',
+      }),
+    ).toBe(true);
+    expect(getPortfolioDisciplineCounts(projects)).toEqual({
+      all: 3,
+      fashion: 1,
+      textile: 1,
+      jewelry: 1,
+    });
+  });
+});
+
+describe('buildPortfolioInsights', () => {
+  const projects = [
+    makeProject('Velvet Noir', {
+      id: 'portfolio-velvet-noir',
+      discipline: 'fashion',
+      visibility: 'public',
+      featured: true,
+      views: 1000,
+      saves: 120,
+    }),
+    makeProject('Indigo Weave', {
+      id: 'portfolio-indigo-weave',
+      discipline: 'textile',
+      visibility: 'draft',
+      views: 400,
+      saves: 30,
+    }),
+    makeProject('Gold Cuff', {
+      id: 'portfolio-gold-cuff',
+      discipline: 'jewelry',
+      visibility: 'private',
+      views: 100,
+      saves: 5,
+    }),
+  ];
+
+  it('derives totals, visibility and discipline counts from the store', () => {
+    const insights = buildPortfolioInsights(projects);
+    const stats = getPortfolioStats(projects);
+
+    expect(insights.totalDesigns).toBe(stats.total);
+    expect(insights.publishedDesigns).toBe(stats.published);
+    expect(insights.draftDesigns).toBe(stats.drafts);
+    expect(insights.privateDesigns).toBe(stats.privateCount);
+    expect(insights.featuredDesigns).toBe(stats.featured);
+    expect(insights.views).toBe(stats.views);
+    expect(insights.saves).toBe(stats.saves);
+    expect(insights.mockEngagement).toBe(true);
+    expect(insights.disciplines.map((item) => [item.id, item.count])).toEqual([
+      ['fashion', 1],
+      ['textile', 1],
+      ['jewelry', 1],
+    ]);
+    expect(insights.visibility.map((item) => [item.id, item.count])).toEqual([
+      ['public', 1],
+      ['draft', 1],
+      ['private', 1],
+    ]);
+  });
+
+  it('ranks top designs by views and stays deterministic', () => {
+    const first = buildPortfolioInsights(projects);
+    const second = buildPortfolioInsights(projects);
+
+    expect(first).toEqual(second);
+    expect(first.topDesign?.id).toBe('portfolio-velvet-noir');
+    expect(first.topDesigns.map((design) => design.id)).toEqual([
+      'portfolio-velvet-noir',
+      'portfolio-indigo-weave',
+      'portfolio-gold-cuff',
+    ]);
+    expect(first.loves).toBeGreaterThan(0);
+    expect(first.engagementRate).toBeGreaterThan(0);
+  });
+
+  it('handles an empty portfolio without dividing by zero', () => {
+    const insights = buildPortfolioInsights([]);
+    expect(insights.totalDesigns).toBe(0);
+    expect(insights.topDesign).toBeNull();
+    expect(insights.loves).toBe(0);
+    expect(insights.engagementRate).toBe(0);
+    expect(insights.disciplines.every((item) => item.percent === 0)).toBe(true);
   });
 });

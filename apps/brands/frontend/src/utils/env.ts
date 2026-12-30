@@ -10,7 +10,7 @@ export const envSchema = z.object({
     .union([z.url(), z.string().startsWith('/')])
     .default('http://localhost:4002/api/v1'),
   VITE_API_GATEWAY_URL: z.url().default('http://api.adorzia.localhost'),
-  VITE_KEYCLOAK_URL: z.url().default('http://auth.adorzia.localhost'),
+  VITE_KEYCLOAK_URL: z.url().default('http://localhost:8080'),
   VITE_KEYCLOAK_REALM: z.string().min(1).default('adorzia'),
   VITE_KEYCLOAK_CLIENT_ID: z.string().min(1).default('brands-frontend'),
   VITE_DISCOVERY_URL: z.url().default(LOCAL_DEV_APP_URLS.discovery),

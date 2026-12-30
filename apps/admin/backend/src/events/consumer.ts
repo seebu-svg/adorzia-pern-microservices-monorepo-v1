@@ -9,6 +9,7 @@ import type { Channel, ConsumeMessage } from 'amqplib';
 
 import { logger } from '../infrastructure/logger.js';
 import { getRabbitMqConnection } from '../infrastructure/messaging/rabbitmq.js';
+import { recordDeadLetter, setDeadLetterDepth } from '../middleware/metrics.js';
 
 export interface IdempotencyStore {
   has(key: string): Promise<boolean>;
@@ -118,6 +119,16 @@ export async function startEventConsumer(
   }
   await channel.prefetch(options.prefetch ?? 10);
 
+  const sampleDeadLetterDepth = (): void => {
+    void channel
+      .checkQueue(deadLetterQueue)
+      .then((info) => setDeadLetterDepth(options.queueName, info.messageCount))
+      .catch(() => undefined);
+  };
+  sampleDeadLetterDepth();
+  const dlqDepthTimer = setInterval(sampleDeadLetterDepth, 15_000);
+  dlqDepthTimer.unref();
+
   const scheduleRetry = (message: ConsumeMessage, attempt: number): void => {
     channel.publish('', retryQueue, message.content, {
       contentType: message.properties.contentType ?? 'application/json',
@@ -145,6 +156,7 @@ export async function startEventConsumer(
             'discarding malformed event',
           );
           channel.nack(message, false, false);
+          recordDeadLetter(options.queueName);
           return;
         }
 
@@ -176,6 +188,7 @@ export async function startEventConsumer(
             );
           } else {
             channel.nack(message, false, false);
+            recordDeadLetter(options.queueName);
             logger.error(
               {
                 queue: options.queueName,
@@ -195,6 +208,7 @@ export async function startEventConsumer(
 
   return {
     async close() {
+      clearInterval(dlqDepthTimer);
       await channel.cancel(consumerTag).catch(() => undefined);
       await channel.close().catch(() => undefined);
     },

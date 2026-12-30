@@ -71,6 +71,54 @@ export function isPortfolioCategoryId(
   return PORTFOLIO_CATEGORIES.some((category) => category.id === value);
 }
 
+export type PortfolioDiscipline = 'fashion' | 'textile' | 'jewelry';
+
+export interface PortfolioDisciplineOption {
+  id: PortfolioDiscipline;
+  label: string;
+  description: string;
+  tone: DashboardTone;
+}
+
+export const PORTFOLIO_DISCIPLINES: readonly PortfolioDisciplineOption[] = [
+  {
+    id: 'fashion',
+    label: 'Fashion',
+    description: 'Garments, silhouettes and seasonal collections.',
+    tone: 'accent',
+  },
+  {
+    id: 'textile',
+    label: 'Textile',
+    description: 'Prints, weaves, embroidery and surface studies.',
+    tone: 'info',
+  },
+  {
+    id: 'jewelry',
+    label: 'Jewelry',
+    description: 'Adornment, metalwork and gemstone studies.',
+    tone: 'success',
+  },
+];
+
+const FALLBACK_DISCIPLINE: PortfolioDisciplineOption =
+  PORTFOLIO_DISCIPLINES[0]!;
+
+export function getPortfolioDiscipline(
+  id: PortfolioDiscipline,
+): PortfolioDisciplineOption {
+  return (
+    PORTFOLIO_DISCIPLINES.find((discipline) => discipline.id === id) ??
+    FALLBACK_DISCIPLINE
+  );
+}
+
+export function isPortfolioDiscipline(
+  value: string,
+): value is PortfolioDiscipline {
+  return PORTFOLIO_DISCIPLINES.some((discipline) => discipline.id === value);
+}
+
 export type PortfolioVisibility = 'public' | 'draft' | 'private';
 
 export interface PortfolioVisibilityOption {
@@ -192,6 +240,7 @@ export interface PortfolioProject {
   title: string;
   tagline: string;
   categoryId: PortfolioCategoryId;
+  discipline: PortfolioDiscipline;
   description: string;
   processStatement: string;
   client: string;
@@ -214,6 +263,7 @@ export interface PortfolioDraft {
   title: string;
   tagline: string;
   categoryId: PortfolioCategoryId;
+  discipline: PortfolioDiscipline;
   description: string;
   processStatement: string;
   client: string;
@@ -231,6 +281,7 @@ export interface PortfolioDraft {
 export interface PortfolioDraftErrors {
   title?: string;
   categoryId?: string;
+  discipline?: string;
   tagline?: string;
   description?: string;
   processStatement?: string;
@@ -260,6 +311,10 @@ export function validatePortfolioDraft(
 
   if (!isPortfolioCategoryId(draft.categoryId)) {
     errors.categoryId = 'Choose a category.';
+  }
+
+  if (!isPortfolioDiscipline(draft.discipline)) {
+    errors.discipline = 'Choose a discipline.';
   }
 
   if (mode === 'publish') {
@@ -318,6 +373,7 @@ export function getPortfolioCompleteness(
       hint: 'Help brands find the work by discipline.',
       complete:
         isPortfolioCategoryId(draft.categoryId) &&
+        isPortfolioDiscipline(draft.discipline) &&
         draft.season.trim().length > 0 &&
         draft.year.trim().length > 0,
     },
@@ -365,6 +421,7 @@ export function createEmptyPortfolioDraft(): PortfolioDraft {
     title: '',
     tagline: '',
     categoryId: 'eveningwear',
+    discipline: 'fashion',
     description: '',
     processStatement: '',
     client: '',
@@ -385,6 +442,7 @@ export function draftFromProject(project: PortfolioProject): PortfolioDraft {
     title: project.title,
     tagline: project.tagline,
     categoryId: project.categoryId,
+    discipline: project.discipline,
     description: project.description,
     processStatement: project.processStatement,
     client: project.client,
@@ -593,6 +651,7 @@ export function buildProjectFromDraft(
     title,
     tagline: draft.tagline.trim(),
     categoryId: draft.categoryId,
+    discipline: draft.discipline,
     description: draft.description.trim(),
     processStatement: draft.processStatement.trim(),
     client: draft.client.trim(),
@@ -628,12 +687,14 @@ export function buildProjectFromDraft(
 }
 
 export type PortfolioCategoryFilter = 'all' | PortfolioCategoryId;
+export type PortfolioDisciplineFilter = 'all' | PortfolioDiscipline;
 export type PortfolioVisibilityFilter = 'all' | PortfolioVisibility;
 export type PortfolioSortOption = 'recent' | 'views' | 'title' | 'featured';
 
 export interface PortfolioFilters {
   search: string;
   categoryId: PortfolioCategoryFilter;
+  discipline: PortfolioDisciplineFilter;
   visibility: PortfolioVisibilityFilter;
   featuredOnly: boolean;
   sort: PortfolioSortOption;
@@ -642,6 +703,7 @@ export interface PortfolioFilters {
 export const DEFAULT_PORTFOLIO_FILTERS: PortfolioFilters = {
   search: '',
   categoryId: 'all',
+  discipline: 'all',
   visibility: 'all',
   featuredOnly: false,
   sort: 'recent',
@@ -669,6 +731,7 @@ export function isPortfolioFilterActive(filters: PortfolioFilters): boolean {
   return (
     filters.search.trim() !== '' ||
     filters.categoryId !== 'all' ||
+    filters.discipline !== 'all' ||
     filters.visibility !== 'all' ||
     filters.featuredOnly ||
     filters.sort !== DEFAULT_PORTFOLIO_FILTERS.sort
@@ -688,6 +751,12 @@ export function filterPortfolioProjects(
       return false;
     }
     if (
+      filters.discipline !== 'all' &&
+      project.discipline !== filters.discipline
+    ) {
+      return false;
+    }
+    if (
       filters.visibility !== 'all' &&
       project.visibility !== filters.visibility
     ) {
@@ -696,6 +765,7 @@ export function filterPortfolioProjects(
     if (filters.featuredOnly && !project.featured) return false;
     if (!query) return true;
     const category = getPortfolioCategory(project.categoryId).label;
+    const discipline = getPortfolioDiscipline(project.discipline).label;
     const haystack = [
       project.title,
       project.tagline,
@@ -704,6 +774,7 @@ export function filterPortfolioProjects(
       project.role,
       project.season,
       category,
+      discipline,
       ...project.tags,
       ...project.materials,
     ]
@@ -768,6 +839,21 @@ export function getPortfolioStats(
     stats.saves += project.saves;
   }
   return stats;
+}
+
+export function getPortfolioDisciplineCounts(
+  projects: readonly PortfolioProject[],
+): Record<PortfolioDisciplineFilter, number> {
+  const counts: Record<PortfolioDisciplineFilter, number> = {
+    all: projects.length,
+    fashion: 0,
+    textile: 0,
+    jewelry: 0,
+  };
+  for (const project of projects) {
+    counts[project.discipline] += 1;
+  }
+  return counts;
 }
 
 export function getPortfolioCategoryCounts(

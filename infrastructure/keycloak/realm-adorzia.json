@@ -8,12 +8,34 @@
   "bruteForceProtected": false,
   "roles": {
     "realm": [
-      { "name": "user", "description": "Authenticated member of the Adorzia platform" },
-      { "name": "designer", "description": "Designer with studio workspace access" },
-      { "name": "brand", "description": "Brand representative" },
-      { "name": "moderator", "description": "Content moderation access" },
-      { "name": "admin", "description": "Platform administration access" },
-      { "name": "super_admin", "description": "Unrestricted platform governance" }
+      {
+        "name": "user",
+        "description": "Authenticated member of the Adorzia platform"
+      },
+      {
+        "name": "designer",
+        "description": "Designer with studio workspace access"
+      },
+      {
+        "name": "brand",
+        "description": "Brand representative"
+      },
+      {
+        "name": "moderator",
+        "description": "Content moderation access"
+      },
+      {
+        "name": "admin",
+        "description": "Platform administration access"
+      },
+      {
+        "name": "super_admin",
+        "description": "Unrestricted platform governance"
+      },
+      {
+        "name": "editor",
+        "description": "Curates published content in Spotlight"
+      }
     ]
   },
   "clients": [
@@ -29,7 +51,11 @@
         "http://localhost:3000/*",
         "https://adorzia.vercel.app/*"
       ],
-      "webOrigins": ["http://adorzia.localhost", "http://localhost:3000", "https://adorzia.vercel.app"],
+      "webOrigins": [
+        "http://adorzia.localhost",
+        "http://localhost:3000",
+        "https://adorzia.vercel.app"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "+"
@@ -118,6 +144,20 @@
             "access.token.claim": "true",
             "lightweight.claim": "false"
           }
+        },
+        {
+          "name": "brand-org-claim",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-hardcoded-claim-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "brand_org_id",
+            "claim.value": "brand-demo",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
         }
       ]
     },
@@ -192,6 +232,174 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "discovery-service",
+      "name": "discovery service",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "secret": "local_discovery_service_secret",
+      "protocolMappers": [
+        {
+          "name": "discovery-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "discovery-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        },
+        {
+          "name": "discovery-studio-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "studio-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "studio-service",
+      "name": "studio service",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "secret": "local_studio_service_secret",
+      "protocolMappers": [
+        {
+          "name": "studio-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "studio-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "brands-service",
+      "name": "brands service",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "secret": "local_brands_service_secret",
+      "protocolMappers": [
+        {
+          "name": "brands-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "brands-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        },
+        {
+          "name": "brands-studio-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "studio-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "admin-service",
+      "name": "admin service",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "secret": "local_admin_service_secret",
+      "protocolMappers": [
+        {
+          "name": "admin-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "admin-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        },
+        {
+          "name": "admin-studio-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "studio-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "spotlight-service",
+      "name": "spotlight service",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "secret": "local_spotlight_service_secret",
+      "protocolMappers": [
+        {
+          "name": "spotlight-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "spotlight-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        },
+        {
+          "name": "spotlight-studio-internal-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "studio-internal",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "lightweight.claim": "false"
+          }
+        }
+      ]
     }
   ],
   "users": [
@@ -203,9 +411,15 @@
       "lastName": "User",
       "email": "dev-user@adorzia.localhost",
       "credentials": [
-        { "type": "password", "value": "local_dev_only_change_me", "temporary": false }
+        {
+          "type": "password",
+          "value": "local_dev_only_change_me",
+          "temporary": false
+        }
       ],
-      "realmRoles": ["user"]
+      "realmRoles": [
+        "user"
+      ]
     },
     {
       "username": "dev-designer",
@@ -215,9 +429,16 @@
       "lastName": "Designer",
       "email": "dev-designer@adorzia.localhost",
       "credentials": [
-        { "type": "password", "value": "local_dev_only_change_me", "temporary": false }
+        {
+          "type": "password",
+          "value": "local_dev_only_change_me",
+          "temporary": false
+        }
       ],
-      "realmRoles": ["user", "designer"]
+      "realmRoles": [
+        "user",
+        "designer"
+      ]
     },
     {
       "username": "dev-brand",
@@ -227,9 +448,21 @@
       "lastName": "Brand",
       "email": "dev-brand@adorzia.localhost",
       "credentials": [
-        { "type": "password", "value": "local_dev_only_change_me", "temporary": false }
+        {
+          "type": "password",
+          "value": "local_dev_only_change_me",
+          "temporary": false
+        }
       ],
-      "realmRoles": ["user", "brand"]
+      "realmRoles": [
+        "user",
+        "brand"
+      ],
+      "attributes": {
+        "brand_org_id": [
+          "brand-demo"
+        ]
+      }
     },
     {
       "username": "dev-moderator",
@@ -239,9 +472,16 @@
       "lastName": "Moderator",
       "email": "dev-moderator@adorzia.localhost",
       "credentials": [
-        { "type": "password", "value": "local_dev_only_change_me", "temporary": false }
+        {
+          "type": "password",
+          "value": "local_dev_only_change_me",
+          "temporary": false
+        }
       ],
-      "realmRoles": ["user", "moderator"]
+      "realmRoles": [
+        "user",
+        "moderator"
+      ]
     },
     {
       "username": "dev-admin",
@@ -251,9 +491,16 @@
       "lastName": "Admin",
       "email": "dev-admin@adorzia.localhost",
       "credentials": [
-        { "type": "password", "value": "local_dev_only_change_me", "temporary": false }
+        {
+          "type": "password",
+          "value": "local_dev_only_change_me",
+          "temporary": false
+        }
       ],
-      "realmRoles": ["user", "admin"]
+      "realmRoles": [
+        "user",
+        "admin"
+      ]
     },
     {
       "username": "dev-superadmin",
@@ -263,9 +510,16 @@
       "lastName": "Superadmin",
       "email": "dev-superadmin@adorzia.localhost",
       "credentials": [
-        { "type": "password", "value": "local_dev_only_change_me", "temporary": false }
+        {
+          "type": "password",
+          "value": "local_dev_only_change_me",
+          "temporary": false
+        }
       ],
-      "realmRoles": ["user", "super_admin"]
+      "realmRoles": [
+        "user",
+        "super_admin"
+      ]
     }
   ]
 }

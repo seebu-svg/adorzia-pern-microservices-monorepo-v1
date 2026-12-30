@@ -1,8 +1,10 @@
 import { Bookmark, Clock, Eye, Pencil, Star, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Button, Link, buttonVariants, cn } from '@adorzia/ui';
 
+import { SwatchRibbon } from '../../../components/editorial';
 import {
+  DEFAULT_PORTFOLIO_PALETTE,
   formatPortfolioCount,
   formatPortfolioDate,
   getCoverMedia,
@@ -10,6 +12,7 @@ import {
 } from '../model/portfolio';
 import {
   PortfolioCategoryBadge,
+  PortfolioDisciplineBadge,
   PortfolioFeaturedBadge,
   PortfolioVisibilityBadge,
 } from './PortfolioBadges';
@@ -58,11 +61,12 @@ export function FeaturedPortfolioCard({
   onToggleFeatured,
 }: FeaturedPortfolioCardProps) {
   const cover = getCoverMedia(project.media);
-  const detailHref = `/me/portfolio/${project.id}`;
-  const editHref = `/me/portfolio/${project.id}/edit`;
+  const palette = cover?.palette ?? DEFAULT_PORTFOLIO_PALETTE;
+  const detailHref = `/portfolio/designs/${project.id}`;
+  const editHref = `/portfolio/designs/${project.id}/edit`;
 
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-card border border-accent/30 bg-card shadow-card transition-shadow hover:shadow-md">
+    <article className="group hover-lift reveal-fade flex min-w-0 flex-col overflow-hidden rounded-card border border-accent/30 bg-card shadow-card transition-shadow hover:shadow-md">
       <Link
         to={detailHref}
         aria-label={`Open featured project ${project.title}`}
@@ -76,6 +80,7 @@ export function FeaturedPortfolioCard({
         >
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             <PortfolioFeaturedBadge />
+            <PortfolioDisciplineBadge discipline={project.discipline} />
             <PortfolioCategoryBadge categoryId={project.categoryId} />
           </div>
         </PortfolioCover>
@@ -93,6 +98,8 @@ export function FeaturedPortfolioCard({
             {project.tagline}
           </p>
         </div>
+
+        <SwatchRibbon colors={palette} size="xs" />
 
         <div className="flex flex-wrap gap-1.5">
           {project.tags.slice(0, 3).map((tag) => (
@@ -140,6 +147,8 @@ export interface PortfolioProjectCardProps {
   project: PortfolioProject;
   onToggleFeatured?: (id: string) => void;
   onDelete?: (id: string) => void;
+  aspectClassName?: string;
+  revealDelay?: number;
 }
 
 /** Management card for an individual project with quick actions. */
@@ -147,14 +156,24 @@ export function PortfolioProjectCard({
   project,
   onToggleFeatured,
   onDelete,
+  aspectClassName = 'aspect-[16/10]',
+  revealDelay,
 }: PortfolioProjectCardProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const cover = getCoverMedia(project.media);
-  const detailHref = `/me/portfolio/${project.id}`;
-  const editHref = `/me/portfolio/${project.id}/edit`;
+  const palette = cover?.palette ?? DEFAULT_PORTFOLIO_PALETTE;
+  const detailHref = `/portfolio/designs/${project.id}`;
+  const editHref = `/portfolio/designs/${project.id}/edit`;
+  const style =
+    revealDelay && revealDelay > 0
+      ? ({ '--reveal-delay': `${revealDelay}ms` } as CSSProperties)
+      : undefined;
 
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-card border border-border bg-card shadow-card transition-colors hover:border-accent/40">
+    <article
+      className="group hover-lift reveal-fade flex min-w-0 flex-col overflow-hidden rounded-card border border-border bg-card shadow-card transition-colors hover:border-accent/40"
+      style={style}
+    >
       <Link
         to={detailHref}
         aria-label={`Open project ${project.title}`}
@@ -164,9 +183,10 @@ export function PortfolioProjectCard({
           title={project.title}
           categoryId={project.categoryId}
           media={cover}
-          aspectClassName="aspect-[16/10]"
+          aspectClassName={aspectClassName}
         >
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+            <PortfolioDisciplineBadge discipline={project.discipline} />
             <PortfolioCategoryBadge categoryId={project.categoryId} />
             <PortfolioVisibilityBadge visibility={project.visibility} />
             {project.featured ? <PortfolioFeaturedBadge /> : null}
@@ -196,6 +216,8 @@ export function PortfolioProjectCard({
           {project.role}
           {project.client ? ` · ${project.client}` : ''}
         </p>
+
+        <SwatchRibbon colors={palette} size="xs" />
 
         <div className="flex flex-wrap gap-1.5">
           {project.tags.slice(0, 3).map((tag) => (

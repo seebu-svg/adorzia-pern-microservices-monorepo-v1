@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
   AppSidebar,
-  RouterProvider,
+  BrowserRouter,
   SidebarNavItem,
   SidebarSection,
   SidebarTileNavItem,
@@ -20,7 +20,7 @@ import {
 
 function renderSidebar(activePath = '/dashboard', collapsed = false) {
   return renderToStaticMarkup(
-    <RouterProvider initialPath={activePath}>
+    <BrowserRouter initialPath={activePath}>
       <AppSidebar
         identity={STUDIO_IDENTITY}
         navigation={STUDIO_NAVIGATION}
@@ -28,9 +28,8 @@ function renderSidebar(activePath = '/dashboard', collapsed = false) {
         collapsed={collapsed}
         open
         onClose={() => {}}
-        onToggleCollapsed={() => {}}
       />
-    </RouterProvider>,
+    </BrowserRouter>,
   );
 }
 
@@ -40,22 +39,29 @@ describe('Studio main sidebar navigation', () => {
 
     expect(html).toContain('<aside');
     expect(html).toContain('aria-label="Workspace navigation"');
-    for (const title of ['Overview', 'Create', 'Connect', 'Grow']) {
+    for (const title of ['Workspace', 'Creative', 'Career', 'Account']) {
       expect(html).toContain(title);
     }
     for (const label of [
       'Dashboard',
-      'StyleBoxes',
-      'Projects',
-      'Portfolio',
-      'Opportunities',
-      'Team',
       'Me',
-      'Progression',
+      'Profile',
+      'Portfolio',
+      'Team',
+      'StyleBoxes',
+      'Publications',
+      'Projects',
+      'Design Library',
+      'Opportunities',
+      'Job Portal',
       'Earnings',
+      'Rankings',
+      'Notifications',
+      'Settings',
     ]) {
       expect(html).toContain(label);
     }
+    expect(html).not.toContain('Profile &amp; Portfolio');
     expect(html).toContain('Preferences');
     expect(html).toContain('app-sidebar-scroll');
     expect(html).toContain('overflow-y-auto');
@@ -66,15 +72,21 @@ describe('Studio main sidebar navigation', () => {
 
     expect(html).not.toContain('grid grid-cols-3');
     for (const href of [
-      'href="#/dashboard"',
-      'href="#/creative/styleboxes"',
-      'href="#/creative/projects"',
-      'href="#/me/portfolio"',
-      'href="#/opportunities"',
-      'href="#/team"',
-      'href="#/me"',
-      'href="#/insights"',
-      'href="#/earnings"',
+      'href="/dashboard"',
+      'href="/me"',
+      'href="/profile"',
+      'href="/portfolio"',
+      'href="/team"',
+      'href="/creative/styleboxes"',
+      'href="/creative/projects"',
+      'href="/creative/design-library"',
+      'href="/publications"',
+      'href="/opportunities"',
+      'href="/jobs"',
+      'href="/earnings"',
+      'href="/rankings"',
+      'href="/notifications"',
+      'href="/settings"',
     ]) {
       expect(html).toContain(href);
     }
@@ -86,7 +98,7 @@ describe('Studio main sidebar navigation', () => {
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     expect(html).toContain('bg-nav-active');
     expect(html).toContain('bg-accent');
-    expect(html).toContain('href="#/dashboard"');
+    expect(html).toContain('href="/dashboard"');
   });
 
   it('keeps parent sections active for nested child routes', () => {
@@ -104,39 +116,87 @@ describe('Studio main sidebar navigation', () => {
       STUDIO_NAVIGATION.sections,
       '/creative/styleboxes',
     );
-    expect(resolution.section?.id).toBe('create');
-    expect(buildBreadcrumbs(STUDIO_NAVIGATION.sections, '/creative/styleboxes')).toEqual([
-      { label: 'Create' },
-      { label: 'StyleBoxes' },
-    ]);
+    expect(resolution.section?.id).toBe('creative');
+    expect(
+      buildBreadcrumbs(STUDIO_NAVIGATION.sections, '/creative/styleboxes'),
+    ).toEqual([{ label: 'Creative' }, { label: 'StyleBoxes' }]);
   });
 
   it('keeps Studio navigation configuration and storage key stable', () => {
     expect(STUDIO_SIDEBAR_STORAGE_KEY).toBe('adorzia.studio.sidebar');
     expect(STUDIO_NAVIGATION.defaultPath).toBe('/dashboard');
     expect(STUDIO_IDENTITY.workspaceName).toBe('Maison Okafor');
-    expect(STUDIO_NAVIGATION.sections.map((section) => section.items.length)).toEqual([
-      1, 3, 2, 3,
-    ]);
+    expect(
+      STUDIO_NAVIGATION.sections.map((section) => section.items.length),
+    ).toEqual([5, 4, 4, 2]);
     expect(STUDIO_NAVIGATION.sections.map((section) => section.id)).toEqual([
-      'overview',
-      'create',
-      'connect',
-      'grow',
+      'workspace',
+      'creative',
+      'career',
+      'account',
     ]);
     expect(
       STUDIO_NAVIGATION.sections.every((section) => section.variant === 'list'),
     ).toBe(true);
     expect(STUDIO_NAVIGATION.footer.title).toBe('Preferences');
     expect(STUDIO_NAVIGATION.footer.items.map((item) => item.label)).toEqual([
-      'Settings',
       'Help & Support',
     ]);
+    const labels = STUDIO_NAVIGATION.sections.flatMap((section) =>
+      section.items.map((item) => item.label),
+    );
+    expect(labels).toEqual([
+      'Dashboard',
+      'Me',
+      'Profile',
+      'Portfolio',
+      'Team',
+      'StyleBoxes',
+      'Publications',
+      'Projects',
+      'Design Library',
+      'Opportunities',
+      'Job Portal',
+      'Earnings',
+      'Rankings',
+      'Notifications',
+      'Settings',
+    ]);
+  });
+
+  it('keeps the Portfolio tree active for nested child routes and breadcrumbs', () => {
+    for (const [route, expected, href] of [
+      ['/portfolio/designs', 'All Designs', '/portfolio/designs'],
+      [
+        '/portfolio/designs/portfolio-velvet-noir/edit',
+        'All Designs',
+        '/portfolio/designs',
+      ],
+      ['/portfolio/collections', 'Collections', '/portfolio/collections'],
+      ['/portfolio/insights', 'Portfolio Insights', '/portfolio/insights'],
+    ] as const) {
+      const resolution = resolveNavTrail(STUDIO_NAVIGATION.sections, route);
+      expect(resolution.section?.id).toBe('workspace');
+      expect(resolution.trail.map((item) => item.label)).toEqual([
+        'Portfolio',
+        expected,
+      ]);
+      const crumbs = buildBreadcrumbs(STUDIO_NAVIGATION.sections, route);
+      expect(crumbs.map((crumb) => crumb.label)).toEqual([
+        'Workspace',
+        'Portfolio',
+        expected,
+      ]);
+      const html = renderSidebar(route);
+      expect(html).toContain(expected);
+      expect(html).toContain(`href="${href}"`);
+      expect(html).toContain('aria-current="page"');
+    }
   });
 
   it('supports collapsed mode with icon-only rows, tooltips and hidden headings', () => {
     const html = renderToStaticMarkup(
-      <RouterProvider>
+      <BrowserRouter>
         <div>
           <SidebarSection title="Overview" collapsed>
             <SidebarNavItem
@@ -155,7 +215,7 @@ describe('Studio main sidebar navigation', () => {
             />
           </SidebarSection>
         </div>
-      </RouterProvider>,
+      </BrowserRouter>,
     );
 
     expect(html).toContain('sr-only');
@@ -168,7 +228,7 @@ describe('Studio main sidebar navigation', () => {
 
   it('renders collapsed section dividers and standalone collapsed tiles with tooltips', () => {
     const html = renderToStaticMarkup(
-      <RouterProvider>
+      <BrowserRouter>
         <SidebarSection title="Personal Workspace" collapsed>
           <SidebarTileNavItem
             to="/profile"
@@ -177,7 +237,7 @@ describe('Studio main sidebar navigation', () => {
             collapsed
           />
         </SidebarSection>
-      </RouterProvider>,
+      </BrowserRouter>,
     );
 
     expect(html).toContain('border-t border-border/70');
@@ -191,7 +251,9 @@ describe('Studio main sidebar navigation', () => {
     const html = renderSidebar('/dashboard', true);
 
     expect(html).toContain('w-[72px]');
-    expect(html).toContain('aria-label="Expand sidebar"');
+    expect(html).toContain('adorzia-icon.svg');
     expect(html).toContain('sr-only');
+    expect(html).not.toContain('aria-label="Expand sidebar"');
+    expect(html).not.toContain('aria-label="Collapse sidebar"');
   });
 });

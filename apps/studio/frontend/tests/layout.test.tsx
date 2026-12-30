@@ -14,7 +14,7 @@ describe('Studio workspace layout', () => {
     expect(html).toContain(
       'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12',
     );
-    expect(html).toContain('Atelier Gold');
+    expect(html).toContain('Apprentice');
     expect(html).toContain('StyleBoxes');
     expect(html).not.toContain('local development environment');
     expect(html).not.toContain('Frontend port');
@@ -26,10 +26,10 @@ describe('Studio workspace layout', () => {
       <App initialPath="/creative/styleboxes" />,
     );
 
-    expect(html).toContain('href="#/creative/styleboxes"');
+    expect(html).toContain('href="/creative/styleboxes"');
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('aria-label="Breadcrumb"');
-    expect(html).toContain('Create');
+    expect(html).toContain('Creative');
     expect(html).toContain('New StyleBox');
     expect(html).toContain(`Open details for ${firstStyleBox.title}`);
     expect(html).toContain(firstStyleBox.title);
@@ -41,14 +41,17 @@ describe('Studio workspace layout', () => {
     expect(html).toContain('mx-auto w-full max-w-6xl');
     expect(html).toContain('Save changes');
     expect(html).toContain('aria-label="Workspace navigation"');
-    expect(html).toContain('href="#/settings"');
+    expect(html).toContain('href="/settings"');
   });
 
   it('renders support resources on the Help & Support route', () => {
     const html = renderToStaticMarkup(<App initialPath="/help-support" />);
 
     expect(html).toContain('Help &amp; Support');
-    expect(html).toContain('Support resource');
+    expect(html).toContain('Studio guides');
+    expect(html).toContain('Keyboard shortcuts');
+    expect(html).toContain('Frequently asked questions');
+    expect(html).toContain('Request support');
   });
 
   it('renders a not-found scaffold for unknown routes', () => {
@@ -56,5 +59,12 @@ describe('Studio workspace layout', () => {
 
     expect(html).toContain('Page not found');
     expect(html).toContain('Back to Dashboard');
+  });
+
+  it('renders the Keycloak sign-in entry point at /login', () => {
+    const html = renderToStaticMarkup(<App initialPath="/login" />);
+
+    expect(html).toContain('Sign in to Adorzia Studio');
+    expect(html).toContain('Continue to sign in');
   });
 });

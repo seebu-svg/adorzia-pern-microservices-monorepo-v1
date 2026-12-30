@@ -6,8 +6,8 @@ import { StudioTopBarActions } from '../components/navigation/StudioTopBarAction
 import { UniversalSearch } from '../components/navigation/UniversalSearch';
 import {
   STUDIO_IDENTITY,
-  STUDIO_NAVIGATION,
   STUDIO_SIDEBAR_STORAGE_KEY,
+  useStudioNavigation,
 } from '../components/navigation/sidebarNav';
 
 /**
@@ -15,6 +15,7 @@ import {
  * palette, search trigger and Studio action menus in the fixed top navigation.
  */
 export function StudioLayout({ children }: { children: ReactNode }) {
+  const navigation = useStudioNavigation();
   const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export function StudioLayout({ children }: { children: ReactNode }) {
   return (
     <AppShell
       identity={STUDIO_IDENTITY}
-      navigation={STUDIO_NAVIGATION}
+      navigation={navigation}
       sidebarStorageKey={STUDIO_SIDEBAR_STORAGE_KEY}
       topbarCenter={<UniversalSearch onOpen={() => setCommandOpen(true)} />}
       topbarActions={

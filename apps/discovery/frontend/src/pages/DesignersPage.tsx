@@ -3,7 +3,6 @@ import { useState } from 'react';
 import {
   DEFAULT_DESIGNER_FILTERS,
   DESIGNER_CITIES,
-  DESIGNER_DIRECTORY,
   DESIGNER_SORT_OPTIONS,
   DESIGNER_SPECIALISATIONS,
   filterAndSortDesigners,
@@ -25,6 +24,7 @@ import {
   VerifiedDesignersSection,
 } from '../features/designers/components/DesignerShowcases';
 import { AppShell } from '../layouts/AppShell';
+import { useLiveDesignerDirectory } from '../services/catalog/useLiveCatalog';
 
 function readInitialFilters(): DesignerFilters {
   if (typeof window === 'undefined') return { ...DEFAULT_DESIGNER_FILTERS };
@@ -52,7 +52,8 @@ function readInitialFilters(): DesignerFilters {
 /** Discover Designers page: /designers. */
 export function DesignersPage() {
   const [filters, setFilters] = useState<DesignerFilters>(readInitialFilters);
-  const visibleDesigners = filterAndSortDesigners(DESIGNER_DIRECTORY, filters);
+  const designers = useLiveDesignerDirectory();
+  const visibleDesigners = filterAndSortDesigners(designers, filters);
 
   return (
     <AppShell>
@@ -62,7 +63,7 @@ export function DesignersPage() {
           filters={filters}
           onChange={setFilters}
           visibleCount={visibleDesigners.length}
-          totalCount={DESIGNER_DIRECTORY.length}
+          totalCount={designers.length}
         />
         <FeaturedDesignersShowcase />
         <TrendingDesignersSection />
@@ -73,7 +74,7 @@ export function DesignersPage() {
         <CollaborationReadySection />
         <AllDesignersDirectory
           designers={visibleDesigners}
-          totalCount={DESIGNER_DIRECTORY.length}
+          totalCount={designers.length}
           onReset={() => setFilters({ ...DEFAULT_DESIGNER_FILTERS })}
         />
         <JoinDesignerCta />

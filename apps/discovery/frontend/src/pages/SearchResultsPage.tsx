@@ -18,6 +18,7 @@ import { SearchHero } from '../features/search/components/SearchHero';
 import { SearchResultsSection } from '../features/search/components/SearchResultSections';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
+import { useLiveSearch } from '../services/catalog/useLiveCatalog';
 
 function readInitialFilters(): SearchFilters {
   if (typeof window === 'undefined') return { ...DEFAULT_SEARCH_FILTERS };
@@ -42,8 +43,10 @@ export function SearchResultsPage() {
   useDocumentTitle('Search Results · Adorzia');
 
   const [filters, setFilters] = useState<SearchFilters>(readInitialFilters);
-  const results = filterAndSortSearchResults(SEARCH_INDEX, filters);
-  const counts = countSearchResultsByTab(SEARCH_INDEX, filters);
+  const liveResults = useLiveSearch(filters.query);
+  const searchIndex = liveResults ?? SEARCH_INDEX;
+  const results = filterAndSortSearchResults(searchIndex, filters);
+  const counts = countSearchResultsByTab(searchIndex, filters);
 
   return (
     <AppShell>
@@ -58,13 +61,13 @@ export function SearchResultsPage() {
           filters={filters}
           onChange={setFilters}
           resultCount={results.length}
-          totalCount={SEARCH_INDEX.length}
+          totalCount={searchIndex.length}
         />
         <SearchSortingSection filters={filters} onChange={setFilters} />
         <SearchResultsSection
           filters={filters}
           results={results}
-          totalCount={SEARCH_INDEX.length}
+          totalCount={searchIndex.length}
           onChange={setFilters}
           onReset={() => setFilters({ ...DEFAULT_SEARCH_FILTERS })}
         />

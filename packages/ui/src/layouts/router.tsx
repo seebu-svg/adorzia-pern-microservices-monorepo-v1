@@ -33,6 +33,13 @@ export function toHashPath(path: string): string {
   return `#${normalizePath(path)}`;
 }
 
+/** Converts an app-relative route path into a clean browser pathname. */
+export function toBrowserPath(path: string): string {
+  return normalizePath(path);
+}
+
+export type RouterMode = 'hash' | 'history';
+
 export function isExternalHref(to: string): boolean {
   return (
     /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(to) ||
@@ -62,12 +69,23 @@ export function readHashPath(): string {
   return normalizePath(window.location.hash);
 }
 
+/** Reads the current browser pathname, falling back to the app default route. */
+export function readBrowserPath(defaultPath: string = ROOT_PATH): string {
+  if (typeof window === 'undefined') return normalizePath(defaultPath);
+  const pathname = normalizePath(window.location.pathname);
+  if (pathname === ROOT_PATH && window.location.hash.startsWith('#/')) {
+    return normalizePath(window.location.hash.slice(1));
+  }
+  return pathname === ROOT_PATH ? normalizePath(defaultPath) : pathname;
+}
+
 export interface NavigateOptions {
   replace?: boolean;
 }
 
 export interface RouterValue {
   path: string;
+  mode: RouterMode;
   navigate: (to: string, options?: NavigateOptions) => void;
 }
 
@@ -81,8 +99,22 @@ function setHash(to: string, options?: NavigateOptions): void {
   }
 }
 
+function setBrowserPath(to: string, options?: NavigateOptions): void {
+  if (typeof window === 'undefined') return;
+  const path = toBrowserPath(to);
+  const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (options?.replace) {
+    if (currentUrl !== path) {
+      window.history.replaceState(null, '', path);
+    }
+  } else if (currentUrl !== path) {
+    window.history.pushState(null, '', path);
+  }
+}
+
 const RouterContext = createContext<RouterValue>({
   path: ROOT_PATH,
+  mode: 'hash',
   navigate: (to, options) => setHash(to, options),
 });
 
@@ -90,17 +122,23 @@ export interface RouterProviderProps {
   children: ReactNode;
   /** Explicit path, useful for tests and server rendering. */
   initialPath?: string;
-  /** Route used when the location hash is empty. */
+  /** Route used when the browser location resolves to the root path. */
   defaultPath?: string;
+  /** URL strategy: hash fragments or clean browser history paths. */
+  mode?: RouterMode;
 }
 
 function readInitialPath(
   initialPath: string | undefined,
   defaultPath: string | undefined,
+  mode: RouterMode,
 ): string {
   if (initialPath) return normalizePath(initialPath);
   if (typeof window === 'undefined') {
     return normalizePath(defaultPath ?? ROOT_PATH);
+  }
+  if (mode === 'history') {
+    return readBrowserPath(defaultPath);
   }
   if (!window.location.hash) {
     return normalizePath(defaultPath ?? ROOT_PATH);
@@ -108,20 +146,27 @@ function readInitialPath(
   return readHashPath();
 }
 
-/** Dependency-free hash router shared by the Adorzia workspace apps. */
+/** Dependency-free router shared by the Adorzia workspace apps. */
 export function RouterProvider({
   children,
   initialPath,
   defaultPath,
+  mode = 'hash',
 }: RouterProviderProps) {
   const [path, setPath] = useState(() =>
-    readInitialPath(initialPath, defaultPath),
+    readInitialPath(initialPath, defaultPath, mode),
   );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     function sync() {
-      setPath(readHashPath());
+      setPath(
+        mode === 'history' ? readBrowserPath(defaultPath) : readHashPath(),
+      );
+    }
+    if (mode === 'history') {
+      window.addEventListener('popstate', sync);
+      return () => window.removeEventListener('popstate', sync);
     }
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
@@ -129,29 +174,58 @@ export function RouterProvider({
       window.removeEventListener('hashchange', sync);
       window.removeEventListener('popstate', sync);
     };
-  }, []);
+  }, [defaultPath, mode]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (mode === 'history') {
+      const target = normalizePath(path);
+      const hasLegacyHash = window.location.hash.startsWith('#/');
+      if (window.location.pathname !== target || hasLegacyHash) {
+        window.history.replaceState(null, '', target);
+      }
+      return;
+    }
     if (!window.location.hash && path !== ROOT_PATH) {
       window.history.replaceState(null, '', toHashPath(path));
     }
-  }, [path]);
+  }, [mode, path]);
 
-  const navigate = useCallback((to: string, options?: NavigateOptions) => {
-    const next = normalizePath(to);
-    setPath(next);
-    setHash(next, options);
-  }, []);
+  const navigate = useCallback(
+    (to: string, options?: NavigateOptions) => {
+      const next = normalizePath(to);
+      setPath(next);
+      if (mode === 'history') {
+        setBrowserPath(next, options);
+      } else {
+        setHash(next, options);
+      }
+    },
+    [mode],
+  );
 
   const value = useMemo<RouterValue>(
-    () => ({ path, navigate }),
-    [path, navigate],
+    () => ({ path, mode, navigate }),
+    [path, mode, navigate],
   );
 
   return (
     <RouterContext.Provider value={value}>{children}</RouterContext.Provider>
   );
+}
+
+export type BrowserRouterProps = Omit<RouterProviderProps, 'mode'>;
+
+/** History-based router that renders clean pathname URLs such as `/dashboard`. */
+export function BrowserRouter(props: BrowserRouterProps) {
+  return <RouterProvider {...props} mode="history" />;
+}
+
+export type HashRouterProps = Omit<RouterProviderProps, 'mode'>;
+
+/** Legacy hash-fragment router preserved for apps that still use `#/` URLs. */
+export function HashRouter(props: HashRouterProps) {
+  return <RouterProvider {...props} mode="hash" />;
 }
 
 export function useRouter(): RouterValue {
@@ -172,15 +246,9 @@ export interface LinkProps
   replace?: boolean;
 }
 
-/** Route-aware anchor that renders a hash href and intercepts plain clicks. */
-export function Link({
-  to,
-  replace,
-  onClick,
-  children,
-  ...rest
-}: LinkProps) {
-  const navigate = useNavigate();
+/** Route-aware anchor that renders a clean path or hash href and intercepts plain clicks. */
+export function Link({ to, replace, onClick, children, ...rest }: LinkProps) {
+  const { mode, navigate } = useRouter();
 
   if (isExternalHref(to)) {
     return (
@@ -207,7 +275,11 @@ export function Link({
   }
 
   return (
-    <a href={toHashPath(to)} onClick={handleClick} {...rest}>
+    <a
+      href={mode === 'history' ? toBrowserPath(to) : toHashPath(to)}
+      onClick={handleClick}
+      {...rest}
+    >
       {children}
     </a>
   );
@@ -278,7 +350,9 @@ export function buildBreadcrumbs(
   if (section) crumbs.push({ label: section.title });
   trail.forEach((item, index) => {
     const isLast = index === trail.length - 1;
-    crumbs.push(isLast ? { label: item.label } : { label: item.label, to: item.to });
+    crumbs.push(
+      isLast ? { label: item.label } : { label: item.label, to: item.to },
+    );
   });
   if (crumbs.length === 0 && fallbackLabel) {
     crumbs.push({ label: fallbackLabel });
@@ -296,10 +370,7 @@ export function findActiveNavItem(
 }
 
 /** Maps the root path onto an app's default route. */
-export function resolveAppPath(
-  path: string,
-  defaultPath: string,
-): string {
+export function resolveAppPath(path: string, defaultPath: string): string {
   const normalized = normalizePath(path);
   return normalized === ROOT_PATH ? normalizePath(defaultPath) : normalized;
 }
@@ -318,9 +389,7 @@ export function matchRoute<T extends RouteRecord>(
   currentPath: string,
 ): T | undefined {
   const current = normalizePath(currentPath);
-  const exact = routes.find(
-    (route) => normalizePath(route.path) === current,
-  );
+  const exact = routes.find((route) => normalizePath(route.path) === current);
   if (exact) return exact;
 
   let best: T | undefined;
@@ -336,5 +405,7 @@ export function matchRoute<T extends RouteRecord>(
       bestLength = target.length;
     }
   }
-  return best ?? routes.find((route) => normalizePath(route.path) === ROOT_PATH);
+  return (
+    best ?? routes.find((route) => normalizePath(route.path) === ROOT_PATH)
+  );
 }

@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import {
   AppShell,
   AppSidebar,
+  AppTopBar,
+  BrowserRouter,
   buildBreadcrumbs,
   ContextualDrawer,
   isPathActive,
@@ -20,6 +22,7 @@ import {
   SidebarNavItem,
   SidebarSection,
   SidebarTreeGroup,
+  toBrowserPath,
   toHashPath,
   useAppDrawer,
   writeSidebarCollapsed,
@@ -89,6 +92,7 @@ describe('shared router utilities', () => {
     expect(normalizePath('creative')).toBe('/creative');
     expect(normalizePath('')).toBe('/');
     expect(toHashPath('/creative/styleboxes')).toBe('#/creative/styleboxes');
+    expect(toBrowserPath('creative/styleboxes/')).toBe('/creative/styleboxes');
     expect(resolveAppPath('/', '/dashboard')).toBe('/dashboard');
     expect(resolveAppPath('/profile', '/dashboard')).toBe('/profile');
   });
@@ -160,7 +164,6 @@ describe('shared sidebar navigation', () => {
         collapsed={false}
         open
         onClose={() => {}}
-        onToggleCollapsed={() => {}}
       />,
     );
 
@@ -222,6 +225,25 @@ describe('shared sidebar navigation', () => {
 });
 
 describe('shared application shell', () => {
+  it('renders clean browser-history hrefs with BrowserRouter', () => {
+    const html = renderToStaticMarkup(
+      <BrowserRouter defaultPath="/dashboard">
+        <AppSidebar
+          identity={IDENTITY}
+          navigation={NAVIGATION}
+          activePath="/creative/styleboxes/collection"
+          collapsed={false}
+          open
+          onClose={() => {}}
+        />
+      </BrowserRouter>,
+    );
+
+    expect(html).toContain('href="/creative/styleboxes"');
+    expect(html).toContain('href="/settings"');
+    expect(html).not.toContain('href="#/');
+  });
+
   it('renders fixed top nav, collapsible sidebar, scrollable main and no global footer', () => {
     const html = renderToStaticMarkup(
       <RouterProvider defaultPath="/dashboard">
@@ -236,6 +258,8 @@ describe('shared application shell', () => {
     expect(html).toContain('<header');
     expect(html).toContain('h-[76px]');
     expect(html).toContain('aria-label="Toggle sidebar"');
+    expect(html).toContain('aria-label="Collapse sidebar"');
+    expect(html).toContain('translate-x-64');
     expect(html).toContain('ADORZIA');
     expect(html).toContain('Studio');
     expect(html).toContain('aria-label="Workspace navigation"');
@@ -245,6 +269,40 @@ describe('shared application shell', () => {
     expect(html).toContain('Dashboard');
     expect(html).toContain('Bento content');
     expect(html).not.toContain('local development environment');
+  });
+
+  it('aligns the top-bar collapse handle with the expanded and collapsed sidebar boundary', () => {
+    const expanded = renderToStaticMarkup(
+      <AppTopBar
+        identity={IDENTITY}
+        sidebarOpen
+        onToggleSidebar={() => {}}
+        onToggleSidebarCollapsed={() => {}}
+      />,
+    );
+
+    expect(expanded).toContain('aria-label="Collapse sidebar"');
+    expect(expanded).toContain('translate-x-64');
+    expect(expanded).toContain('transition-transform duration-200 ease-out');
+    expect(expanded).toContain('aria-expanded="true"');
+    expect(expanded).toContain('role="tooltip"');
+    expect(expanded).toContain('aria-describedby="');
+
+    const collapsed = renderToStaticMarkup(
+      <AppTopBar
+        identity={IDENTITY}
+        sidebarOpen
+        sidebarCollapsed
+        onToggleSidebar={() => {}}
+        onToggleSidebarCollapsed={() => {}}
+      />,
+    );
+
+    expect(collapsed).toContain('aria-label="Expand sidebar"');
+    expect(collapsed).toContain('translate-x-[72px]');
+    expect(collapsed).toContain('lg:pl-[100px]');
+    expect(collapsed).toContain('aria-expanded="false"');
+    expect(collapsed).toContain('Expand sidebar');
   });
 
   it('derives contextual breadcrumbs and page actions in the page header', () => {

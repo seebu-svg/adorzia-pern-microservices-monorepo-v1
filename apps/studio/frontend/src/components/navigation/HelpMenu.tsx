@@ -1,5 +1,5 @@
 import { HelpCircle, Keyboard } from 'lucide-react';
-import { cn } from '@adorzia/ui';
+import { Link, cn } from '@adorzia/ui';
 
 import { NavigationDropdown } from './NavigationDropdown';
 import { HELP_LINKS } from './data';
@@ -45,9 +45,9 @@ export function HelpMenu() {
             {HELP_LINKS.map((link) => {
               const Icon = link.icon;
               return (
-                <a
+                <Link
                   key={link.id}
-                  href={link.href}
+                  to={link.href}
                   onClick={close}
                   className="flex items-center gap-3 rounded-button px-2.5 py-2 transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
@@ -62,7 +62,7 @@ export function HelpMenu() {
                       {link.description}
                     </span>
                   </span>
-                </a>
+                </Link>
               );
             })}
           </div>

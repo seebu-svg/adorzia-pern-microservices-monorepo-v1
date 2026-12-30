@@ -1,6 +1,7 @@
 import { Check, Circle, Lightbulb } from 'lucide-react';
 import { Badge, ProgressIndicator, SectionHeader, cn } from '@adorzia/ui';
 
+import { TextureSurface } from '../../../components/editorial';
 import {
   getCoverMedia,
   getPortfolioCategory,
@@ -14,6 +15,13 @@ import {
 } from './PortfolioBadges';
 import { PortfolioCover } from './PortfolioCover';
 
+const EDITOR_SECTION_ANCHORS: readonly { step: string; label: string }[] = [
+  { step: '01', label: 'Project basics' },
+  { step: '02', label: 'Media & gallery' },
+  { step: '03', label: 'Creative process' },
+  { step: '04', label: 'Publishing & visibility' },
+];
+
 /** Live card preview shown beside the editor form. */
 export function PortfolioEditorPreview({ draft }: { draft: PortfolioDraft }) {
   const cover = getCoverMedia(draft.media);
@@ -21,12 +29,23 @@ export function PortfolioEditorPreview({ draft }: { draft: PortfolioDraft }) {
   const title = draft.title.trim() || 'Untitled project';
 
   return (
-    <section className="rounded-card border border-border bg-card p-5 shadow-card">
+    <TextureSurface texture="paper" className="p-5">
       <SectionHeader
         eyebrow="Live preview"
         title="Project card preview"
         description="How this project will appear in your portfolio grid."
       />
+      <nav aria-label="Editor sections" className="mt-3 flex flex-wrap gap-1.5">
+        {EDITOR_SECTION_ANCHORS.map((item) => (
+          <a
+            key={item.step}
+            href={`#portfolio-section-${item.step}`}
+            className="rounded-full border border-border bg-background px-2.5 py-1 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-accent/60 hover:text-foreground"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
       <div className="mt-4 overflow-hidden rounded-card border border-border bg-background/60">
         <div className="relative">
           <PortfolioCover
@@ -81,7 +100,7 @@ export function PortfolioEditorPreview({ draft }: { draft: PortfolioDraft }) {
           </div>
         </div>
       </div>
-    </section>
+    </TextureSurface>
   );
 }
 
@@ -93,8 +112,11 @@ export function PortfolioCompletenessCard({
 }) {
   const completeness = getPortfolioCompleteness(draft);
 
+  const ringRadius = 26;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+
   return (
-    <section className="rounded-card border border-border bg-card p-5 shadow-card">
+    <TextureSurface texture="paper" className="p-5">
       <SectionHeader
         eyebrow="Readiness"
         title="Completeness"
@@ -104,6 +126,50 @@ export function PortfolioCompletenessCard({
           </Badge>
         }
       />
+      <div className="mt-4 flex items-center gap-4">
+        <div className="relative inline-flex size-16 shrink-0 items-center justify-center">
+          <svg
+            viewBox="0 0 64 64"
+            className="size-16 -rotate-90"
+            aria-hidden="true"
+          >
+            <circle
+              cx="32"
+              cy="32"
+              r={ringRadius}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              className="text-border"
+            />
+            <circle
+              cx="32"
+              cy="32"
+              r={ringRadius}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeDasharray={ringCircumference}
+              strokeDashoffset={
+                ringCircumference * (1 - completeness.percent / 100)
+              }
+              className={
+                completeness.readyToPublish
+                  ? 'text-success-text'
+                  : 'text-gold-text'
+              }
+            />
+          </svg>
+          <span className="absolute text-xs font-semibold text-foreground">
+            {completeness.percent}%
+          </span>
+        </div>
+        <p className="min-w-0 flex-1 text-xs leading-relaxed text-muted-foreground">
+          {completeness.completed} of {completeness.total} essentials complete.
+          Complete the remaining items to publish with confidence.
+        </p>
+      </div>
       <ProgressIndicator
         className="mt-4"
         value={completeness.percent}
@@ -145,7 +211,7 @@ export function PortfolioCompletenessCard({
           </li>
         ))}
       </ul>
-    </section>
+    </TextureSurface>
   );
 }
 
@@ -159,7 +225,10 @@ const GUIDANCE_TIPS: readonly string[] = [
 /** Editorial guidance panel shown beside the editor. */
 export function PortfolioGuidanceCard() {
   return (
-    <section className="rounded-card border border-accent/30 bg-accent/5 p-5 shadow-card">
+    <TextureSurface
+      texture="paper"
+      className="border-accent/30 bg-accent/5 p-5"
+    >
       <div className="flex items-center gap-2">
         <span
           aria-hidden="true"
@@ -190,6 +259,6 @@ export function PortfolioGuidanceCard() {
           </li>
         ))}
       </ul>
-    </section>
+    </TextureSurface>
   );
 }

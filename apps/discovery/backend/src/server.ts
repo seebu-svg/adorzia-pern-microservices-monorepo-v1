@@ -3,15 +3,19 @@ import { createServer } from 'node:http';
 import { app } from './app.js';
 import { env } from './config/env.js';
 import { SERVICE } from './config/service.js';
+import { startDiscoveryRuntime, type DiscoveryRuntimeHandle } from './events/runtime.js';
 import { resetPublisherChannel } from './events/index.js';
 import { closeRedis } from './infrastructure/cache/redis.js';
-import { closeDatabase } from './infrastructure/database/client.js';
+import { closeDatabase, getPrismaClient } from './infrastructure/database/client.js';
 import { logger } from './infrastructure/logger.js';
 import { closeRabbitMq } from './infrastructure/messaging/rabbitmq.js';
 
 const server = createServer(app);
 
+let runtime: DiscoveryRuntimeHandle | undefined;
+
 server.listen(env.PORT, '0.0.0.0', () => {
+  runtime = startDiscoveryRuntime(getPrismaClient());
   logger.info(
     { port: env.PORT, environment: env.NODE_ENV, service: SERVICE.name },
     `${SERVICE.name} backend listening`,
@@ -34,6 +38,7 @@ async function shutdown(signal: string, exitCode = 0): Promise<void> {
   server.close((closeError) => {
     void (async () => {
       try {
+        await runtime?.stop();
         resetPublisherChannel();
         await Promise.allSettled([closeDatabase(), closeRedis(), closeRabbitMq()]);
       } catch (error) {

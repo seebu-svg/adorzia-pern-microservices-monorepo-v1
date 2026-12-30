@@ -357,7 +357,7 @@ export const SITE_SEARCH_ITEMS: readonly SiteSearchItem[] = [
   {
     id: 'designer-amara-okafor',
     label: 'Amara Okafor',
-    description: 'Lagos, Nigeria · Atelier Gold',
+    description: 'Lagos, Nigeria · Apprentice Designer',
     href: '/designers/amara-okafor',
     category: 'Designers',
   },

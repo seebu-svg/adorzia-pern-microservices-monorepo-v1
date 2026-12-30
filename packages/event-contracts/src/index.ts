@@ -28,6 +28,8 @@ export const eventEnvelopeSchema = z.object({
   source: serviceNameSchema,
   timestamp: z.iso.datetime(),
   correlationId: z.string().min(1).max(128),
+  /** Optional ordering version of the aggregate carried by this event. */
+  aggregateVersion: z.number().int().min(1).optional(),
   payload: z.record(z.string(), z.unknown()),
 });
 
@@ -44,6 +46,8 @@ export interface EventEnvelope<TPayload = Record<string, unknown>> {
   timestamp: string;
   /** Correlation identifier propagated across HTTP and messaging boundaries. */
   correlationId: string;
+  /** Optional ordering version of the aggregate carried by this event. */
+  aggregateVersion?: number;
   /** Event-specific payload. */
   payload: TPayload;
 }
@@ -56,6 +60,7 @@ export interface CreateEventEnvelopeInput<TPayload> {
   correlationId?: string;
   id?: string;
   timestamp?: string;
+  aggregateVersion?: number;
 }
 
 export function createEventEnvelope<TPayload>(
@@ -68,6 +73,9 @@ export function createEventEnvelope<TPayload>(
     source: input.source,
     timestamp: input.timestamp ?? new Date().toISOString(),
     correlationId: input.correlationId ?? crypto.randomUUID(),
+    ...(input.aggregateVersion !== undefined
+      ? { aggregateVersion: input.aggregateVersion }
+      : {}),
     payload: input.payload,
   };
 }
@@ -101,3 +109,6 @@ export function queueNameFor(service: ServiceName, consumerName: string): string
 export function deadLetterQueueFor(queueName: string): string {
   return `${queueName}.dlq`;
 }
+
+export * from './domain-events.js';
+export * from './passport-attestation.js';

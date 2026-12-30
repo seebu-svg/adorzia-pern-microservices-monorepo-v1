@@ -5,6 +5,8 @@ export type CreditStatus =
   | 'Disputed';
 export interface DesignCredit {
   id: string;
+  /** Server UUID for credit mutations when the record is loaded from the live API. */
+  serverId?: string;
   title: string;
   brand: string;
   category: string;

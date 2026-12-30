@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import {
   BadgeCheck,
   BookOpen,
@@ -25,6 +25,16 @@ import {
   buttonVariants,
   useNavigate,
 } from '@adorzia/ui';
+import { getBrandImagery } from '../../data/studioImagery';
+import {
+  createCredit,
+  disputeCredit,
+  submitCredit,
+  withdrawCredit,
+} from '../../services/live/studioApi';
+import { creditDtoToDesignCredit } from '../../services/live/studioMappers';
+import { hasLiveSession } from '../../services/live/session';
+import { useLiveCreditsRepository } from '../../services/repositories/creditsRepository';
 import {
   CREATIVE_ROLES,
   INITIAL_CREDITS,
@@ -42,6 +52,8 @@ type RequestStatus =
   | 'Withdrawn';
 interface CreditRequest {
   id: string;
+  /** Server UUID assigned after a live credit request is created. */
+  serverId?: string;
   title: string;
   brand: string;
   status: RequestStatus;
@@ -244,6 +256,12 @@ export function DesignCreditsPage({ path }: { path: string }) {
   );
   const [focusCredit, setFocusCredit] = useState<DesignCredit | null>(null);
   const [toast, setToast] = useState('');
+  const liveCredits = useLiveCreditsRepository();
+
+  useEffect(() => {
+    if (liveCredits.data) setCredits(liveCredits.data);
+  }, [liveCredits.data]);
+
   const route = path.replace(/\/$/, '');
   const isRequests = route.includes('/requests');
   const isForm = route.endsWith('/request');
@@ -346,7 +364,57 @@ export function DesignCreditsPage({ path }: { path: string }) {
     };
     setRequests((items) => [item, ...items]);
     notify(saveDraft ? 'Draft saved' : 'Credit request submitted');
-    navigate(`/me/design-credits/requests/${item.id}`);
+    navigate(`/profile/credits/requests/${item.id}`);
+    if (!hasLiveSession()) return;
+    const year = Number.parseInt(item.year, 10);
+    void createCredit({
+      brandName: item.brand,
+      title: item.title,
+      category: item.category || 'Fashion',
+      roles: item.role.length > 0 ? item.role : ['Contributor'],
+      contribution: item.description || null,
+      responsibilities: item.responsibilities
+        ? item.responsibilities
+            .split(/[;\n]/)
+            .map((entry) => entry.trim())
+            .filter(Boolean)
+        : null,
+      collaborators: item.collaborators
+        ? item.collaborators
+            .split(',')
+            .map((name) => ({ name: name.trim() }))
+            .filter((collaborator) => collaborator.name.length > 0)
+        : null,
+      season: item.season || null,
+      year:
+        Number.isFinite(year) && year >= 1900 && year <= 2200 ? year : null,
+      releaseDate: item.releaseDate
+        ? new Date(item.releaseDate).toISOString()
+        : null,
+      issuingOrganization: item.brand || null,
+    })
+      .then((created) =>
+        saveDraft ? created : submitCredit(created.id),
+      )
+      .then((dto) => {
+        setRequests((list) =>
+          list.map((request) =>
+            request.id === item.id
+              ? { ...request, serverId: dto.id }
+              : request,
+          ),
+        );
+        if (saveDraft) return;
+        const mapped = creditDtoToDesignCredit(dto);
+        setCredits((list) =>
+          list.some((credit) => credit.id === mapped.id)
+            ? list.map((credit) =>
+                credit.id === mapped.id ? mapped : credit,
+              )
+            : [mapped, ...list],
+        );
+      })
+      .catch(() => undefined);
   }
   function withdrawRequest(item: CreditRequest) {
     if (
@@ -355,6 +423,9 @@ export function DesignCreditsPage({ path }: { path: string }) {
       )
     )
       return;
+    if (hasLiveSession() && item.serverId) {
+      void withdrawCredit(item.serverId).catch(() => undefined);
+    }
     setRequests((list) =>
       list.map((request) =>
         request.id === item.id
@@ -367,11 +438,30 @@ export function DesignCreditsPage({ path }: { path: string }) {
       ),
     );
     notify('Request withdrawn');
-    navigate('/me/design-credits/requests');
+    navigate('/profile/credits/requests');
   }
   function submitDispute(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!focusCredit) return;
+    const form = new FormData(event.currentTarget);
+    const reason = String(form.get('reason') ?? '').trim();
+    const details = String(form.get('details') ?? '').trim();
+    if (hasLiveSession() && focusCredit.serverId) {
+      void disputeCredit(
+        focusCredit.serverId,
+        reason || 'Attribution concern',
+        details || undefined,
+      )
+        .then((dto) => {
+          const mapped = creditDtoToDesignCredit(dto);
+          setCredits((list) =>
+            list.map((item) =>
+              item.id === focusCredit.id ? mapped : item,
+            ),
+          );
+        })
+        .catch(() => undefined);
+    }
     setCredits((list) =>
       list.map((item) =>
         item.id === focusCredit.id
@@ -396,7 +486,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
       >
         <div className="mx-auto max-w-4xl space-y-4">
           <button
-            onClick={() => navigate('/me/design-credits')}
+            onClick={() => navigate('/profile/credits')}
             className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground"
           >
             Back to credits
@@ -621,7 +711,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
       >
         <div className="mx-auto max-w-4xl space-y-4">
           <button
-            onClick={() => navigate('/me/design-credits/requests')}
+            onClick={() => navigate('/profile/credits/requests')}
             className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground"
           >
             All requests
@@ -732,7 +822,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
         layout="wide"
         actions={
           <button
-            onClick={() => navigate('/me/design-credits/request')}
+            onClick={() => navigate('/profile/credits/request')}
             className={buttonVariants({ variant: 'primary', size: 'sm' })}
           >
             <Plus className="mr-1 size-3.5" /> New request
@@ -788,15 +878,21 @@ export function DesignCreditsPage({ path }: { path: string }) {
                   <button
                     key={item.id}
                     onClick={() =>
-                      navigate(`/me/design-credits/requests/${item.id}`)
+                      navigate(`/profile/credits/requests/${item.id}`)
                     }
                     className={cls(
                       card,
                       'flex w-full items-center gap-3 p-3 text-left transition hover:border-accent/50 sm:p-4',
                     )}
                   >
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted">
-                      <FileText className="size-4" />
+                    <span className="relative block h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-border bg-muted">
+                      <img
+                        src={getBrandImagery(item.id).src}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="img-zoom size-full object-cover"
+                      />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">
@@ -837,7 +933,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
       >
         <div className="space-y-4">
           <button
-            onClick={() => navigate('/me/design-credits')}
+            onClick={() => navigate('/profile/credits')}
             className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground"
           >
             All credits
@@ -845,13 +941,14 @@ export function DesignCreditsPage({ path }: { path: string }) {
           <div className="grid gap-4 xl:grid-cols-[1.25fr_0.75fr]">
             <div className="space-y-4">
               <section className={cls(card, 'overflow-hidden')}>
-                <div className="relative h-64 sm:h-80">
+                <div className="relative isolate h-64 overflow-hidden sm:h-80">
                   <img
-                    src={detail.image}
-                    alt={`${detail.title} fashion collection`}
-                    className="size-full object-cover"
+                    src={getBrandImagery(detail.id).src}
+                    alt={getBrandImagery(detail.id).alt}
+                    decoding="async"
+                    className="img-zoom size-full object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5 pt-14 text-white">
+                  <div className="scrim-bottom absolute inset-x-0 bottom-0 p-5 pt-14 text-white">
                     <p className="text-xs font-medium text-white/80">
                       {detail.brand} · {detail.season} {detail.year}
                     </p>
@@ -1094,13 +1191,13 @@ export function DesignCreditsPage({ path }: { path: string }) {
       actions={
         <div className="flex gap-2">
           <button
-            onClick={() => navigate('/me/design-credits/requests')}
+            onClick={() => navigate('/profile/credits/requests')}
             className="rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted"
           >
             View requests
           </button>
           <button
-            onClick={() => navigate('/me/design-credits/request')}
+            onClick={() => navigate('/profile/credits/request')}
             className={buttonVariants({ variant: 'primary', size: 'sm' })}
           >
             <Plus className="mr-1 size-3.5" /> Request credit
@@ -1299,12 +1396,14 @@ export function DesignCreditsPage({ path }: { path: string }) {
                     className="flex items-center gap-3 rounded-xl border border-border p-2.5"
                   >
                     <img
-                      src={item.image}
+                      src={getBrandImagery(item.id).src}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="size-16 rounded-lg object-cover"
                     />
                     <button
-                      onClick={() => navigate(`/me/design-credits/${item.id}`)}
+                      onClick={() => navigate(`/profile/credits/${item.id}`)}
                       className="min-w-0 flex-1 text-left"
                     >
                       <span className="block truncate text-sm font-semibold">
@@ -1316,7 +1415,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                     </button>
                     <Status value={item.status} />
                     <button
-                      onClick={() => navigate(`/me/design-credits/${item.id}`)}
+                      onClick={() => navigate(`/profile/credits/${item.id}`)}
                       aria-label={`View ${item.title}`}
                       className="rounded-lg p-2 hover:bg-muted"
                     ></button>
@@ -1330,15 +1429,17 @@ export function DesignCreditsPage({ path }: { path: string }) {
                     )}
                   >
                     <button
-                      onClick={() => navigate(`/me/design-credits/${item.id}`)}
+                      onClick={() => navigate(`/profile/credits/${item.id}`)}
                       className="relative block aspect-[4/3] w-full overflow-hidden text-left"
                     >
                       <img
-                        src={item.image}
-                        alt={`${item.title} fashion creation`}
-                        className="size-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                        src={getBrandImagery(item.id).src}
+                        alt={getBrandImagery(item.id).alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="img-zoom size-full object-cover"
                       />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-10 text-white">
+                      <div className="scrim-bottom absolute inset-x-0 bottom-0 p-3 pt-10 text-white">
                         <p className="text-[10px] text-white/75">
                           {item.brand}
                         </p>
@@ -1378,7 +1479,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                         <div className="flex gap-1">
                           <button
                             onClick={() =>
-                              navigate(`/me/design-credits/${item.id}`)
+                              navigate(`/profile/credits/${item.id}`)
                             }
                             aria-label={`View ${item.title}`}
                             className="rounded-md p-1.5 hover:bg-muted"
@@ -1455,7 +1556,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                 </p>
               </div>
               <Link
-                to="/me/design-credits/requests"
+                to="/profile/credits/requests"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-accent"
               >
                 Open requests
@@ -1516,7 +1617,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                   Credit link
                   <input
                     readOnly
-                    value={`${window.location.origin}/me/design-credits/${focusCredit.id}`}
+                    value={`${window.location.origin}/profile/credits/${focusCredit.id}`}
                     className="mt-1.5 h-10 w-full rounded-lg border border-border bg-muted px-3 text-xs"
                   />
                 </label>
@@ -1524,7 +1625,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                   <button
                     onClick={() => {
                       void navigator.clipboard?.writeText(
-                        `${window.location.origin}/me/design-credits/${focusCredit.id}`,
+                        `${window.location.origin}/profile/credits/${focusCredit.id}`,
                       );
                       setDialog(null);
                       notify('Credit link copied');
@@ -1576,6 +1677,7 @@ export function DesignCreditsPage({ path }: { path: string }) {
                 <label className="block text-xs font-medium">
                   Details
                   <textarea
+                    name="details"
                     required
                     minLength={15}
                     rows={3}

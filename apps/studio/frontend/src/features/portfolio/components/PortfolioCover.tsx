@@ -16,6 +16,10 @@ import {
   type PortfolioCategoryId,
   type PortfolioMediaItem,
 } from '../model/portfolio';
+import {
+  getPortfolioImagery,
+  getSketchImagery,
+} from '../../../data/studioImagery';
 
 export const PORTFOLIO_CATEGORY_ICONS: Record<PortfolioCategoryId, LucideIcon> =
   {
@@ -40,9 +44,9 @@ export interface PortfolioCoverProps {
 }
 
 /**
- * Portfolio artwork slot. Real uploaded images render directly; seeded and
- * text-only media fall back to a palette-driven editorial composition so every
- * project has a distinct cover without external image dependencies.
+ * Portfolio artwork slot. Uploaded images render directly, seeded media maps
+ * deterministically to editorial cover photography, and remaining media falls
+ * back to a palette-driven monogram composition.
  */
 export function PortfolioCover({
   title,
@@ -60,26 +64,39 @@ export function PortfolioCover({
     Boolean(media?.previewUrl) &&
     (media?.kind === 'image' || media?.kind === 'sketch');
   const monogram = getProjectMonogram(title);
+  const manifestImage = media?.previewUrl
+    ? null
+    : media?.kind === 'sketch'
+      ? getSketchImagery(media.id)
+      : media && media.kind !== 'image'
+        ? null
+        : getPortfolioImagery(categoryId, media?.id ?? title);
+  const imageSrc = hasImagePreview ? media?.previewUrl : manifestImage?.src;
+  const imageAlt = hasImagePreview
+    ? media?.caption || media?.name || title
+    : (manifestImage?.alt ?? `${title} cover artwork`);
 
   return (
     <div
       className={cn(
-        'relative isolate overflow-hidden bg-muted',
+        'group relative isolate overflow-hidden bg-muted',
         aspectClassName,
         className,
       )}
-      {...(hasImagePreview
+      {...(imageSrc
         ? {}
         : {
             role: 'img',
             'aria-label': `${title} cover artwork`,
           })}
     >
-      {hasImagePreview ? (
+      {imageSrc ? (
         <img
-          src={media?.previewUrl}
-          alt={media?.caption || media?.name || title}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          src={imageSrc}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover img-zoom"
         />
       ) : (
         <div

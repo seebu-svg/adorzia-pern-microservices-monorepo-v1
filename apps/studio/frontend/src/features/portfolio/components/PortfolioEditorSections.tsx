@@ -14,6 +14,7 @@ import { Badge, Button, cn } from '@adorzia/ui';
 
 import {
   PORTFOLIO_CATEGORIES,
+  PORTFOLIO_DISCIPLINES,
   PORTFOLIO_PROCESS_PHASES,
   PORTFOLIO_VISIBILITY_OPTIONS,
   type PortfolioDraft,
@@ -95,7 +96,10 @@ function EditorSection({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-card border border-border bg-card p-5 shadow-card sm:p-6">
+    <section
+      id={`portfolio-section-${step}`}
+      className="scroll-mt-6 rounded-card border border-border bg-card p-5 shadow-card sm:p-6"
+    >
       <div className="mb-4 flex items-start gap-3 border-b border-border pb-4">
         <span
           aria-hidden="true"
@@ -188,7 +192,34 @@ export function PortfolioBasicsSection({
           </PortfolioField>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <PortfolioField
+            label="Discipline"
+            htmlFor="portfolio-discipline"
+            error={errors.discipline}
+          >
+            <select
+              id="portfolio-discipline"
+              value={draft.discipline}
+              onChange={(event) =>
+                onChange({
+                  discipline: event.target
+                    .value as PortfolioDraft['discipline'],
+                })
+              }
+              aria-invalid={Boolean(errors.discipline)}
+              aria-describedby={
+                errors.discipline ? 'portfolio-discipline-error' : undefined
+              }
+              className={PORTFOLIO_INPUT_CLASS}
+            >
+              {PORTFOLIO_DISCIPLINES.map((discipline) => (
+                <option key={discipline.id} value={discipline.id}>
+                  {discipline.label}
+                </option>
+              ))}
+            </select>
+          </PortfolioField>
           <PortfolioField
             label="Category"
             htmlFor="portfolio-category"

@@ -11,19 +11,24 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { hostFromPublicUrl } from '@adorzia/types';
-import { cn } from '@adorzia/ui';
+import { cn, Link } from '@adorzia/ui';
 
 import { ThemeToggle } from '../ThemeToggle';
+import {
+  availabilityMeta,
+  useProfileStore,
+} from '../../stores/useProfileStore';
 import { DesignerAvatar } from './DesignerAvatar';
 import { NavigationDropdown } from './NavigationDropdown';
 import { DESIGNER } from './data';
 import { PANEL_DIVIDER } from './styles';
+import { logout } from '../../services/auth';
 import { appUrls } from '../../utils/env';
 
 const DISCOVERY_HOST = hostFromPublicUrl(appUrls.discovery);
 
 interface MenuLinkProps {
-  href: string;
+  to: string;
   icon: LucideIcon;
   label: string;
   description: string;
@@ -33,7 +38,7 @@ interface MenuLinkProps {
 }
 
 function MenuLink({
-  href,
+  to,
   icon: Icon,
   label,
   description,
@@ -42,8 +47,8 @@ function MenuLink({
   onSelect,
 }: MenuLinkProps) {
   return (
-    <a
-      href={href}
+    <Link
+      to={to}
       onClick={onSelect}
       className="flex items-center gap-3 rounded-button px-2.5 py-2 transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
@@ -60,7 +65,7 @@ function MenuLink({
         </span>
       </span>
       {trailing}
-    </a>
+    </Link>
   );
 }
 
@@ -72,7 +77,9 @@ const AVAILABILITY_DOT_CLASS = {
 
 /** Designer account dropdown: profile, portfolio, progress, verification and appearance. */
 export function AccountMenu() {
-  const { level, verification, availability } = DESIGNER;
+  const { level, verification } = DESIGNER;
+  const availability = useProfileStore((state) => state.availability);
+  const availabilityCopy = availabilityMeta(availability);
 
   return (
     <NavigationDropdown
@@ -84,7 +91,7 @@ export function AccountMenu() {
           id={triggerId}
           type="button"
           onClick={toggle}
-          aria-label={`Account menu for ${DESIGNER.name}, ${DESIGNER.availabilityLabel}`}
+          aria-label={`Account menu for ${DESIGNER.name}, ${availabilityCopy.availabilityLabel}`}
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
@@ -95,7 +102,7 @@ export function AccountMenu() {
         >
           <DesignerAvatar
             initials={DESIGNER.initials}
-            availability={DESIGNER.availability}
+            availability={availability}
           />
           <span className="hidden flex-col items-start leading-tight lg:flex">
             <span className="text-[13px] font-medium text-foreground">
@@ -103,10 +110,13 @@ export function AccountMenu() {
             </span>
             <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <span
-                className="size-1.5 rounded-full bg-success"
+                className={cn(
+                  'size-1.5 rounded-full',
+                  AVAILABILITY_DOT_CLASS[availability],
+                )}
                 aria-hidden="true"
               />
-              Available
+              {availabilityCopy.label}
             </span>
           </span>
           <ChevronDown
@@ -125,7 +135,7 @@ export function AccountMenu() {
             <DesignerAvatar
               initials={DESIGNER.initials}
               size="lg"
-              availability={DESIGNER.availability}
+              availability={availability}
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
@@ -148,7 +158,7 @@ export function AccountMenu() {
                   )}
                   aria-hidden="true"
                 />
-                {DESIGNER.availabilityLabel}
+                {availabilityCopy.availabilityLabel}
               </p>
             </div>
           </div>
@@ -157,21 +167,21 @@ export function AccountMenu() {
 
           <div className="flex flex-col gap-0.5">
             <MenuLink
-              href="#/me/profile"
+              to="/profile"
               icon={UserRound}
               label="Professional profile"
               description={`${DESIGNER.role} · ${DESIGNER.location}`}
               onSelect={close}
             />
             <MenuLink
-              href="#/me/portfolio"
+              to="/portfolio/designs"
               icon={Globe}
               label="Public portfolio"
               description={`${DISCOVERY_HOST}/@${DESIGNER.handle}`}
               onSelect={close}
             />
             <MenuLink
-              href="#/me"
+              to="/profile"
               icon={CalendarClock}
               label="Availability"
               description={`${DESIGNER.openSlots} open commission slots`}
@@ -214,8 +224,9 @@ export function AccountMenu() {
               />
             </div>
             <p className="mt-1.5 text-[11px] text-muted-foreground">
-              {level.tier} · {level.points.toLocaleString()} /{' '}
-              {level.nextLevelPoints.toLocaleString()} pts to {level.nextLevel}
+              {level.tier} · {level.points.toLocaleString('en-US')} /{' '}
+              {level.nextLevelPoints.toLocaleString('en-US')} SC to{' '}
+              {level.nextLevel}
             </p>
           </div>
 
@@ -223,7 +234,7 @@ export function AccountMenu() {
 
           <div className="flex flex-col gap-0.5">
             <MenuLink
-              href="#/me/profile"
+              to="/profile"
               icon={BadgeCheck}
               iconClassName="text-accent"
               label={verification.label}
@@ -236,7 +247,7 @@ export function AccountMenu() {
               onSelect={close}
             />
             <MenuLink
-              href="#/settings"
+              to="/settings"
               icon={Settings}
               label="Account settings"
               description="Security, billing and workspace preferences"
@@ -260,7 +271,10 @@ export function AccountMenu() {
 
           <button
             type="button"
-            onClick={close}
+            onClick={() => {
+              close();
+              logout();
+            }}
             className="flex w-full items-center gap-2.5 rounded-button px-2.5 py-2 text-sm font-medium text-error-text transition-colors hover:bg-error/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <LogOut aria-hidden="true" className="size-4 shrink-0" />

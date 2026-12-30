@@ -1,7 +1,4 @@
-import {
-  getCollectionProfile,
-  getRelatedCollections,
-} from '../data/collectionProfiles';
+import { getRelatedCollections } from '../data/collectionProfiles';
 import {
   CollectionNotFound,
   CollectionOfficialWebsiteSection,
@@ -28,10 +25,11 @@ import {
 } from '../features/collections/components/profile/CollectionProfileWorkSections';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
+import { useLiveCollectionProfile } from '../services/catalog/useLiveCatalog';
 
 /** Public Collection Detail page: /collections/:slug. */
 export function CollectionProfilePage({ slug }: { slug: string }) {
-  const profile = getCollectionProfile(slug);
+  const profile = useLiveCollectionProfile(slug);
 
   useDocumentTitle(
     profile ? `${profile.name} · Adorzia` : 'Collection not found · Adorzia',

@@ -13,7 +13,7 @@ export interface TooltipProps {
   id?: string;
   content: ReactNode;
   children: ReactNode;
-  side?: 'right' | 'top';
+  side?: 'right' | 'top' | 'bottom';
   className?: string;
 }
 
@@ -44,7 +44,9 @@ export function Tooltip({
     setPosition(
       side === 'right'
         ? { left: rect.right + 10, top: rect.top + rect.height / 2 }
-        : { left: rect.left + rect.width / 2, top: rect.top - 8 },
+        : side === 'bottom'
+          ? { left: rect.left + rect.width / 2, top: rect.bottom + 8 }
+          : { left: rect.left + rect.width / 2, top: rect.top - 8 },
     );
   }, [side]);
 
@@ -81,7 +83,9 @@ export function Tooltip({
                 transform:
                   side === 'right'
                     ? 'translateY(-50%)'
-                    : 'translate(-50%, -100%)',
+                    : side === 'bottom'
+                      ? 'translateX(-50%)'
+                      : 'translate(-50%, -100%)',
               }
             : undefined
         }

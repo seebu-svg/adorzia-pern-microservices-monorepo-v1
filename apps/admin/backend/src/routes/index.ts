@@ -16,7 +16,11 @@ import { checkDatabase } from '../infrastructure/database/client.js';
 import { checkRabbitMq } from '../infrastructure/messaging/rabbitmq.js';
 import { checkStorage } from '../infrastructure/storage/s3.js';
 import { renderMetrics } from '../middleware/metrics.js';
+import { auditRouter } from '../modules/audit/presentation/audit.routes.js';
 import { authRouter } from '../modules/auth/presentation/auth.routes.js';
+import { moderationRouter } from '../modules/moderation/presentation/moderation.routes.js';
+import { publicationReviewRouter } from '../modules/reviews/presentation/review.routes.js';
+import { verificationRouter } from '../modules/verification/presentation/verification.routes.js';
 import { fail, ok } from '../utils/http.js';
 import { buildOpenApiDocument } from '../utils/openapi.js';
 
@@ -200,6 +204,10 @@ export function createRoutes(): Router {
   // Versioned API surface.
   router.get(`${SERVICE.apiPrefix}/info`, infoHandler);
   router.use(`${SERVICE.apiPrefix}/auth`, authRouter);
+  router.use(`${SERVICE.apiPrefix}/publication-review-tasks`, publicationReviewRouter);
+  router.use(`${SERVICE.apiPrefix}/verification-cases`, verificationRouter);
+  router.use(`${SERVICE.apiPrefix}/moderation`, moderationRouter);
+  router.use(`${SERVICE.apiPrefix}/audit-log`, auditRouter);
 
   // OpenAPI document + Swagger UI.
   const openApiDocument = buildOpenApiDocument(SERVICE);

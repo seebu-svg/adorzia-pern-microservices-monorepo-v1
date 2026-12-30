@@ -7,3 +7,156 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum OutboxStatus {
+  pending
+  published
+  failed
+}
+
+enum EditorialFeatureState {
+  draft
+  published
+  unpublished
+}
+
+enum AwardGrantStatus {
+  granted
+  revoked
+}
+
+enum PlacementStatus {
+  selected
+  revoked
+}
+
+// ---------------------------------------------------------------------------
+// Editorial features (curated published Studio publications)
+// ---------------------------------------------------------------------------
+
+model EditorialFeature {
+  id               String                @id @default(uuid()) @db.Uuid
+  publicationId    String                @unique @map("publication_id")
+  profileId        String?               @map("profile_id")
+  title            String
+  description      String?
+  state            EditorialFeatureState @default(draft)
+  scheduledFor     DateTime?             @map("scheduled_for") @db.Timestamptz(6)
+  publishedAt      DateTime?             @map("published_at") @db.Timestamptz(6)
+  unpublishedAt    DateTime?             @map("unpublished_at") @db.Timestamptz(6)
+  createdBySubject String                @map("created_by_subject")
+  createdAt        DateTime              @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime              @updatedAt @db.Timestamptz(6)
+
+  @@index([state, scheduledFor])
+  @@map("editorial_features")
+}
+
+// ---------------------------------------------------------------------------
+// Awards & grants
+// ---------------------------------------------------------------------------
+
+model Award {
+  id               String   @id @default(uuid()) @db.Uuid
+  title            String
+  issuer           String   @default("Adorzia Spotlight")
+  category         String?
+  description      String?
+  active           Boolean  @default(true)
+  createdBySubject String   @map("created_by_subject")
+  createdAt        DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime @updatedAt @db.Timestamptz(6)
+
+  grants AwardGrant[]
+
+  @@map("awards")
+}
+
+model AwardGrant {
+  id               String           @id @default(uuid()) @db.Uuid
+  awardId          String           @map("award_id") @db.Uuid
+  profileId        String           @map("profile_id")
+  title            String
+  year             Int
+  issuer           String?
+  note             String?
+  status           AwardGrantStatus @default(granted)
+  grantedBySubject String           @map("granted_by_subject")
+  grantedAt        DateTime         @default(now()) @map("granted_at") @db.Timestamptz(6)
+  revokedAt        DateTime?        @map("revoked_at") @db.Timestamptz(6)
+  revokedBySubject String?          @map("revoked_by_subject")
+  createdAt        DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @db.Timestamptz(6)
+
+  award Award @relation(fields: [awardId], references: [id])
+
+  @@index([awardId])
+  @@index([profileId])
+  @@map("award_grants")
+}
+
+// ---------------------------------------------------------------------------
+// Spotlight placements (Designer of the Month etc.)
+// ---------------------------------------------------------------------------
+
+model SpotlightPlacement {
+  id                String          @id @default(uuid()) @db.Uuid
+  kind              String          @default("designer_of_month")
+  profileId         String          @map("profile_id")
+  month             Int
+  year              Int
+  citation          String
+  status            PlacementStatus @default(selected)
+  selectedBySubject String          @map("selected_by_subject")
+  createdAt         DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime        @updatedAt @db.Timestamptz(6)
+
+  @@unique([kind, month, year])
+  @@index([profileId])
+  @@map("spotlight_placements")
+}
+
+// ---------------------------------------------------------------------------
+// Shared infrastructure
+// ---------------------------------------------------------------------------
+
+model OutboxEvent {
+  id               String       @id @default(uuid()) @db.Uuid
+  aggregateType    String       @map("aggregate_type")
+  aggregateId      String       @map("aggregate_id")
+  aggregateVersion Int          @default(1) @map("aggregate_version")
+  eventType        String       @map("event_type")
+  eventVersion     Int          @default(1) @map("event_version")
+  payload          Json
+  correlationId    String       @map("correlation_id")
+  occurredAt       DateTime     @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  status           OutboxStatus @default(pending)
+  attempts         Int          @default(0)
+  nextAttemptAt    DateTime     @default(now()) @map("next_attempt_at") @db.Timestamptz(6)
+  publishedAt      DateTime?    @map("published_at") @db.Timestamptz(6)
+
+  @@index([status, nextAttemptAt])
+  @@map("outbox_events")
+}
+
+model InboxEvent {
+  consumer    String
+  eventId     String    @map("event_id")
+  processedAt DateTime  @default(now()) @map("processed_at") @db.Timestamptz(6)
+  result      Json?
+
+  @@id([consumer, eventId])
+  @@map("inbox_events")
+}
+
+model IdempotencyRecord {
+  key         String   @map("idempotency_key")
+  scope       String
+  requestHash String   @map("request_hash")
+  statusCode  Int      @map("status_code")
+  response    Json
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([key, scope])
+  @@map("idempotency_records")
+}

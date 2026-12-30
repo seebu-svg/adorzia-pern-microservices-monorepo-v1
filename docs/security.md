@@ -14,6 +14,9 @@ All credentials checked into this repository (`.env.example`, compose defaults, 
 - OIDC Authorization Code + PKCE for SPAs; centralized realm `adorzia` with realm roles `user`, `designer`, `brand`, `moderator`, `admin`, `super_admin`.
 - Backends verify every protected request locally: JWT signature via Keycloak JWKS, issuer, audience (domain-specific, e.g. `discovery-api`), and expiry (`@adorzia/auth`). A valid token for one domain is rejected by the other four backends (401) because audiences differ.
 - Role checks use `requireRoles` / `hasAnyRole` middleware on the server. Frontend visibility is never treated as authorization.
+- **Service-to-service authentication**: internal backend APIs (`/internal/v1/*` on Studio) are not routed by NGINX or the Vercel gateway. They are guarded by `requireServiceAuth`, which requires a Keycloak client-credentials JWT signed for the `<service>-internal` audience (Studio: `studio-internal`) and `azp` in `INTERNAL_ALLOWED_CLIENTS`. Five confidential service clients (`discovery-service`, `studio-service`, `brands-service`, `admin-service`, `spotlight-service`) exist only for this purpose; their local secrets (`local_<service>_service_secret`) are placeholders. Human frontend tokens are rejected on internal routes, and service tokens are rejected on public `/api/v1` routes whose audience differs.
+- `KEYCLOAK_TOKEN_ENDPOINT` lets backends override the issuer-derived token URL. Local host-run backends default to the local issuer (`http://localhost:8080/realms/adorzia`) and also set the token endpoint explicitly; containers use `http://keycloak:8080/...`. Staging/production must point it at the private/internal Keycloak token endpoint when the public auth hostname is not resolvable from backends.
+- **Passport attestations**: Studio signs the canonical public snapshot hash of verified passports with Ed25519 (`PASSPORT_SIGNING_KEY` base64 PKCS#8 DER, `PASSPORT_SIGNING_KEY_ID`). Only the public JWK (x coordinate) is served via `/internal/v1/passport-keys`; Discovery verifies hash and signature live. The checked-in development key is for local use only — production must inject a managed key and keep previous public keys available during rotation. `canonicalJson` renders `Date` values as ISO strings so hashes match across DB and HTTP boundaries.
 - Local browser PKCE smoke testing: use a real browser or curl passphrase grant (dev realm only), inspect `aud` in the JWT with `jq` to confirm domain audiences.
 - Gateway does not terminate authentication (except its own limits); backend enforcement is authoritative. In production, consider NGINX `auth_request` or mTLS only as defence-in-depth, never as the sole control.
 - Never log tokens or secrets; Pino redacts authorization/cookie headers and password-like fields by default (`@adorzia/logger`).
@@ -35,7 +38,24 @@ All credentials checked into this repository (`.env.example`, compose defaults, 
 - Separate database role per service with `REVOKE CONNECT ... FROM PUBLIC` and ownership isolation; Keycloak owns `identity_db` exclusively. Applications connect with least-privilege service users, never the superuser. Locally those service roles carry `CREATEDB` solely so `prisma migrate dev` can create its temporary shadow database; production roles must omit `CREATEDB` and apply migrations with `prisma migrate deploy`.
 - Migrations are reviewed; `pnpm db:reset` is explicitly destructive and requires typing `RESET` (or `--yes` for intentional automation).
 - Object storage uses path-style S3 client with per-environment credentials; the local bucket is created automatically at MinIO startup from `MINIO_DEFAULT_BUCKETS` (no public buckets, no anonymous access).
-- Event consumers are idempotent by event id and dead-letter exhausted messages instead of looping; DLQs must be monitored in production.
+- Event consumers are idempotent by event id and dead-letter exhausted messages instead of looping; DLQs must be monitored in production. Outbox lag, failed rows, DLQ depth and catalog sync lag emit Prometheus metrics with alert rules in `infrastructure/prometheus/alerts.yml` and a provisioned Grafana dashboard; operational procedures (replay, drift repair, realm re-import, attestation failures) are in [runbooks.md](runbooks.md).
+- Publication/passport visibility is enforced server-side by hand-authored public DTOs in Studio's `public-catalog` module; Discovery never proxies owner DTOs or private fields (contract tests in `apps/studio/backend/tests/public-dto-contract.test.ts`).
+
+## Security review — public content platform (Phase 7 hardening)
+
+Scope reviewed: Studio owner APIs (profiles, portfolio, publications, credits, passports, styleboxes/rankings/achievements), Studio `/internal/v1/*` catalog and attestation API, Admin/Brands/Spotlight decision APIs and moderation takedowns, Discovery public catalog/verify/search APIs, the event pipeline (outbox → RabbitMQ → inbox), and the frontend live API cutover.
+
+Verified controls:
+
+- **Ownership and roles**: every Studio owner route requires a valid Keycloak JWT and resolves the caller's profile; `apps/studio/backend/src/modules/shared/profileOwner.ts` permits only the profile owner or active owner/manager memberships. Admin/Brands/Spotlight decision routes use role guards; Discovery public routes are read-only and anonymous by design.
+- **Public data minimization**: public responses come from hand-authored public DTOs in Studio's `public-catalog` module; `apps/studio/backend/tests/public-dto-contract.test.ts` asserts private fields are absent. Hidden drafts and private designs never enter the Discovery projection (also asserted by the e2e lifecycle spec).
+- **Service boundary**: `/internal/v1/*` is not routed by NGINX or the Vercel gateway and requires service credentials (`authenticateService`: `<service>-internal` audience plus `azp` allowlist). Passport verification uses only published Ed25519 public keys; when Studio is unavailable Discovery returns `VERIFICATION_UNAVAILABLE` instead of a false negative.
+- **Public cache integrity**: Discovery hot public responses are cached in Redis under a versioned key prefix that is bumped on every projection change, reconciliation diff, takedown and revoke. Live verification is never cached.
+- **Event pipeline**: transactional outbox rows + consumer `inbox_events` idempotency; duplicate deliveries are acknowledged and skipped; malformed envelopes are dead-lettered immediately; retried failures are bounded and monitored. Lag, failed-row, DLQ and reconciliation metrics have alert rules and dashboards; procedures are in [runbooks.md](runbooks.md).
+- **Input and abuse limits**: gateway `limit_req` (20 r/s, burst 40), 10 MB body cap and security headers; backend 1 MB body limit and CORS allowlist; Zod validation at request boundaries; idempotency keys on owner write routes are scoped to the authenticated subject.
+- **Frontend tokens**: Authorization Code + PKCE with tokens stored in `sessionStorage` (in-memory fallback, never `localStorage`) and bearer headers attached only when a token exists; callback query parameters are stripped after completion. Discovery live requests are anonymous; Studio owner writes require an authenticated session.
+
+Residual follow-ups before production: add a strict CSP/permissions policy at the edge, rate-limit authenticated write APIs per identity, document certificate-signing-key rotation and re-attestation, and keep container/dependency scanning in CI (see the production checklist below).
 
 ## Dependencies and supply chain
 
@@ -46,8 +66,9 @@ All credentials checked into this repository (`.env.example`, compose defaults, 
 ## Production checklist (before any deployment)
 
 1. Replace every local credential with secrets from a manager; rotate Keycloak admin, database, RabbitMQ, MinIO and Grafana credentials.
-2. Use `KC_HOSTNAME` over HTTPS, set `sslRequired`, disable direct access grants, remove dev users, enable brute-force protection and MFA where required.
+2. Use `KC_HOSTNAME` (root `KEYCLOAK_HOSTNAME`) over HTTPS with matching `KEYCLOAK_ISSUER` in backends and `VITE_KEYCLOAK_URL` in frontend builds, set `sslRequired`, disable direct access grants, remove dev users, enable brute-force protection and MFA where required. Resolve the NGINX connectivity issue first (see [runbooks.md](runbooks.md)).
 3. Use managed PostgreSQL per service or isolated instances with equivalent privileges; enable backups and PITR.
 4. Terminate TLS at the edge, enable HSTS, restrict `/metrics` and `/docs`, configure WAF/real rate limits.
-5. Set strong `METRICS_TOKEN` or rely on private networking; centralize logs and alerts.
-6. Review CSP/permissions policy and scan images/dependencies in CI.
+5. Set strong `METRICS_TOKEN` or rely on private networking; centralize logs and alerts; route outbox/DLQ/catalog-sync alerts to an on-call channel.
+6. Provision production `SERVICE_CLIENT_SECRET` values and a managed `PASSPORT_SIGNING_KEY`/`PASSPORT_SIGNING_KEY_ID` (never ship the development key), restrict `/internal/v1/*` to private networking, and plan Ed25519 key rotation with re-attestation.
+7. Review CSP/permissions policy and scan images/dependencies in CI.

@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import {
   COLLECTION_CATEGORIES,
-  COLLECTION_DIRECTORY,
   COLLECTION_SEASONS,
   COLLECTION_SORT_OPTIONS,
   DEFAULT_COLLECTION_FILTERS,
@@ -33,6 +32,7 @@ import {
 import { CollectionsHero } from '../features/collections/components/CollectionsHero';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
+import { useLiveCollectionDirectory } from '../services/catalog/useLiveCatalog';
 
 function readInitialFilters(): CollectionFilters {
   if (typeof window === 'undefined') return { ...DEFAULT_COLLECTION_FILTERS };
@@ -62,10 +62,8 @@ export function CollectionsPage() {
   useDocumentTitle('Discover Collections · Adorzia');
 
   const [filters, setFilters] = useState<CollectionFilters>(readInitialFilters);
-  const visibleCollections = filterAndSortCollections(
-    COLLECTION_DIRECTORY,
-    filters,
-  );
+  const collections = useLiveCollectionDirectory();
+  const visibleCollections = filterAndSortCollections(collections, filters);
 
   return (
     <AppShell>
@@ -75,7 +73,7 @@ export function CollectionsPage() {
           filters={filters}
           onChange={setFilters}
           visibleCount={visibleCollections.length}
-          totalCount={COLLECTION_DIRECTORY.length}
+          totalCount={collections.length}
         />
         <FeaturedCollectionsSection />
         <LatestCollectionsSection />
@@ -92,7 +90,7 @@ export function CollectionsPage() {
         <CollectionArchiveSection />
         <AllCollectionsDirectory
           collections={visibleCollections}
-          totalCount={COLLECTION_DIRECTORY.length}
+          totalCount={collections.length}
           onReset={() => setFilters({ ...DEFAULT_COLLECTION_FILTERS })}
         />
       </div>

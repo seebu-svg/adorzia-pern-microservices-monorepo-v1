@@ -7,3 +7,165 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum OutboxStatus {
+  pending
+  published
+  failed
+}
+
+enum BrandConfirmationStatus {
+  pending
+  confirmed
+  declined
+}
+
+enum BrandConfirmationDecision {
+  confirmed
+  declined
+}
+
+enum PublicationSignoffStatus {
+  pending
+  granted
+  declined
+}
+
+enum PublicationSignoffDecision {
+  granted
+  declined
+}
+
+// ---------------------------------------------------------------------------
+// Credit confirmation requests
+// ---------------------------------------------------------------------------
+
+model CreditConfirmationRequest {
+  id               String                   @id @default(uuid()) @db.Uuid
+  creditId         String                   @unique @map("credit_id")
+  creditCode       String?                  @map("credit_code")
+  profileId        String?                  @map("profile_id")
+  designerName     String?                  @map("designer_name")
+  title            String?
+  brandOrgId       String                   @map("brand_org_id")
+  brandName        String?                  @map("brand_name")
+  summary          String?
+  status           BrandConfirmationStatus  @default(pending)
+  sourceEventId    String?                  @unique @map("source_event_id")
+  decidedAt        DateTime?                @map("decided_at") @db.Timestamptz(6)
+  decidedBySubject String?                  @map("decided_by_subject")
+  createdAt        DateTime                 @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime                 @updatedAt @db.Timestamptz(6)
+
+  confirmations CreditConfirmation[]
+
+  @@index([brandOrgId, status])
+  @@map("credit_confirmation_requests")
+}
+
+model CreditConfirmation {
+  id               String                    @id @default(uuid()) @db.Uuid
+  requestId        String                    @map("request_id") @db.Uuid
+  creditId         String                    @map("credit_id")
+  brandOrgId       String                    @map("brand_org_id")
+  decision         BrandConfirmationDecision
+  note             String?
+  decisionRef      String                    @unique @map("decision_ref")
+  decidedBySubject String                    @map("decided_by_subject")
+  createdAt        DateTime                  @default(now()) @db.Timestamptz(6)
+
+  request CreditConfirmationRequest @relation(fields: [requestId], references: [id])
+
+  @@index([creditId])
+  @@map("credit_confirmations")
+}
+
+// ---------------------------------------------------------------------------
+// Publication brand sign-offs
+// ---------------------------------------------------------------------------
+
+model PublicationSignoffRequest {
+  id               String                    @id @default(uuid()) @db.Uuid
+  publicationId    String                    @map("publication_id")
+  revision         Int
+  brandOrgId       String                    @map("brand_org_id")
+  title            String?
+  slug             String?
+  designerName     String?
+  reviewPackage    Json?                     @map("review_package")
+  status           PublicationSignoffStatus  @default(pending)
+  sourceEventId    String?                   @unique @map("source_event_id")
+  decidedAt        DateTime?                 @map("decided_at") @db.Timestamptz(6)
+  decidedBySubject String?                   @map("decided_by_subject")
+  createdAt        DateTime                  @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime                  @updatedAt @db.Timestamptz(6)
+
+  signoffs PublicationSignoff[]
+
+  @@unique([publicationId, revision])
+  @@index([brandOrgId, status])
+  @@map("publication_signoff_requests")
+}
+
+model PublicationSignoff {
+  id               String                      @id @default(uuid()) @db.Uuid
+  requestId        String                      @map("request_id") @db.Uuid
+  publicationId    String                      @map("publication_id")
+  revision         Int
+  brandOrgId       String                      @map("brand_org_id")
+  decision         PublicationSignoffDecision
+  note             String?
+  decisionRef      String                      @unique @map("decision_ref")
+  decidedBySubject String                      @map("decided_by_subject")
+  createdAt        DateTime                    @default(now()) @db.Timestamptz(6)
+
+  request PublicationSignoffRequest @relation(fields: [requestId], references: [id])
+
+  @@index([publicationId, revision])
+  @@map("publication_signoffs")
+}
+
+// ---------------------------------------------------------------------------
+// Shared infrastructure
+// ---------------------------------------------------------------------------
+
+model OutboxEvent {
+  id               String       @id @default(uuid()) @db.Uuid
+  aggregateType    String       @map("aggregate_type")
+  aggregateId      String       @map("aggregate_id")
+  aggregateVersion Int          @default(1) @map("aggregate_version")
+  eventType        String       @map("event_type")
+  eventVersion     Int          @default(1) @map("event_version")
+  payload          Json
+  correlationId    String       @map("correlation_id")
+  occurredAt       DateTime     @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  status           OutboxStatus @default(pending)
+  attempts         Int          @default(0)
+  nextAttemptAt    DateTime     @default(now()) @map("next_attempt_at") @db.Timestamptz(6)
+  publishedAt      DateTime?    @map("published_at") @db.Timestamptz(6)
+
+  @@index([status, nextAttemptAt])
+  @@map("outbox_events")
+}
+
+model InboxEvent {
+  consumer    String
+  eventId     String    @map("event_id")
+  processedAt DateTime  @default(now()) @map("processed_at") @db.Timestamptz(6)
+  result      Json?
+
+  @@id([consumer, eventId])
+  @@map("inbox_events")
+}
+
+model IdempotencyRecord {
+  key         String   @map("idempotency_key")
+  scope       String
+  requestHash String   @map("request_hash")
+  statusCode  Int      @map("status_code")
+  response    Json
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([key, scope])
+  @@map("idempotency_records")
+}

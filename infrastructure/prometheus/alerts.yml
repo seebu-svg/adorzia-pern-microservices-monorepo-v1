@@ -1,0 +1,92 @@
+groups:
+  - name: adorzia-event-pipeline
+    rules:
+      - alert: AdorziaServiceDown
+        expr: up{job="adorzia-backends"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          component: platform
+        annotations:
+          summary: "Adorzia backend {{ $labels.app }} is down"
+          description: "Prometheus has been unable to scrape {{ $labels.app }} for 2 minutes."
+
+      - alert: OutboxLagHigh
+        expr: outbox_oldest_pending_age_seconds > 120
+        for: 2m
+        labels:
+          severity: warning
+          component: outbox
+        annotations:
+          summary: "Outbox lag high on {{ $labels.service }}"
+          description: "Oldest unpublished outbox event on {{ $labels.service }} is {{ $value | humanizeDuration }} old (threshold 2m)."
+
+      - alert: OutboxEventsFailed
+        expr: outbox_failed_events > 0
+        for: 1m
+        labels:
+          severity: critical
+          component: outbox
+        annotations:
+          summary: "Outbox events exhausted retries on {{ $labels.service }}"
+          description: "{{ $value }} outbox event(s) on {{ $labels.service }} exhausted delivery attempts and need replay (see runbooks/outbox-dlq.md)."
+
+      - alert: OutboxRelayFailures
+        expr: increase(outbox_relay_failures_total[10m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+          component: outbox
+        annotations:
+          summary: "Outbox relay failing on {{ $labels.service }}"
+          description: "{{ $value }} outbox publish failures in the last 10 minutes on {{ $labels.service }}."
+
+      - alert: DeadLetterQueueNotEmpty
+        expr: dlq_depth > 0
+        for: 5m
+        labels:
+          severity: warning
+          component: dlq
+        annotations:
+          summary: "Dead-letter queue non-empty for {{ $labels.queue }}"
+          description: "{{ $labels.service }} reports {{ $value }} message(s) in the dead-letter queue for {{ $labels.queue }}."
+
+      - alert: DeadLetterQueueRouting
+        expr: increase(dlq_messages_total[15m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+          component: dlq
+        annotations:
+          summary: "Events dead-lettered for {{ $labels.queue }}"
+          description: "{{ $value }} event(s) from {{ $labels.service }} were routed to the dead-letter queue for {{ $labels.queue }} in the last 15 minutes."
+
+      - alert: CatalogSyncLagHigh
+        expr: catalog_sync_last_event_age_seconds > 1800
+        for: 10m
+        labels:
+          severity: warning
+          component: discovery
+        annotations:
+          summary: "Discovery catalog sync is lagging"
+          description: "The catalog change-feed cursor has not advanced for {{ $value | humanizeDuration }}."
+
+      - alert: CatalogFullSyncStale
+        expr: catalog_sync_last_full_sync_age_seconds > 7200
+        for: 15m
+        labels:
+          severity: warning
+          component: discovery
+        annotations:
+          summary: "Discovery catalog full sync is stale"
+          description: "The catalog change feed was last fully drained {{ $value | humanizeDuration }} ago."
+
+      - alert: CatalogReconcileFailures
+        expr: increase(catalog_reconcile_failures_total[15m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+          component: discovery
+        annotations:
+          summary: "Catalog reconciliation is failing changes"
+          description: "{{ $value }} catalog change(s) failed reconciliation in the last 15 minutes (see runbooks/catalog-sync.md)."

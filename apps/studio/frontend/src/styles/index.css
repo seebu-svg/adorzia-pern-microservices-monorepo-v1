@@ -16,3 +16,270 @@
     color: var(--foreground);
   }
 }
+
+@keyframes studio-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes studio-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@layer utilities {
+  /* Subtle woven and paper surfaces; opacity tuned for light and dark themes. */
+  .texture-linen {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--foreground) 5%, transparent) 0 1px,
+        transparent 1px 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--foreground) 4%, transparent) 0 1px,
+        transparent 1px 4px
+      );
+  }
+
+  .texture-paper {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--foreground) 5%, transparent) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 6px 6px;
+  }
+
+  .texture-silk {
+    background-image: linear-gradient(
+      115deg,
+      transparent 0%,
+      color-mix(in srgb, var(--accent) 14%, transparent) 44%,
+      transparent 72%
+    );
+  }
+
+  /* Editorial image scrims keep overlay text contrast-safe on photography. */
+  .scrim-bottom {
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, #1c1c1c 82%, transparent) 0%,
+      color-mix(in srgb, #1c1c1c 24%, transparent) 55%,
+      transparent 100%
+    );
+  }
+
+  .scrim-editorial {
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, #1c1c1c 82%, transparent) 0%,
+      color-mix(in srgb, #800020 34%, transparent) 54%,
+      transparent 100%
+    );
+  }
+
+  .scrim-full {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, #1c1c1c 46%, transparent) 0%,
+      color-mix(in srgb, #1c1c1c 58%, transparent) 100%
+    );
+  }
+
+  .img-zoom {
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hover-lift {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .press-scale {
+    transition: transform 120ms ease;
+  }
+
+  .active-indicator {
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .group:hover .img-zoom,
+    .group:focus-within .img-zoom {
+      transform: scale(1.04);
+    }
+
+    .hover-lift:hover,
+    .hover-lift:focus-within {
+      transform: translateY(-2px);
+    }
+
+    .press-scale:active {
+      transform: scale(0.98);
+    }
+
+    .reveal-fade {
+      animation: studio-reveal 240ms ease-out both;
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .img-zoom,
+    .hover-lift,
+    .press-scale,
+    .active-indicator,
+    .reveal-fade {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .reveal-fade {
+      opacity: 1;
+    }
+  }
+}
+
+/* Chart motion utilities: subtle, CSS-only and disabled for reduced motion. */
+@keyframes chart-line-draw {
+  from {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chart-area-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chart-ring-in {
+  from {
+    stroke-dashoffset: var(--gauge-circ, 276.46);
+  }
+  to {
+    stroke-dashoffset: var(--gauge-offset, 0);
+  }
+}
+
+@keyframes chart-bar-grow {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes chart-bar-rise {
+  from {
+    transform: scaleY(0.3);
+    opacity: 0.3;
+    transform-origin: bottom;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+    transform-origin: bottom;
+  }
+}
+
+@keyframes chart-width-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--bar-width, 100%);
+  }
+}
+
+@keyframes chart-cell-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chart-line-in {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 0;
+    animation: chart-line-draw 600ms ease-out both;
+  }
+
+  .chart-area-in {
+    animation: chart-area-fade 420ms ease-out both;
+  }
+
+  .chart-gauge-ring {
+    animation: chart-ring-in 600ms ease-out both;
+  }
+
+  .chart-ring-in {
+    animation: chart-area-fade 360ms ease-out both;
+  }
+
+  .chart-bar-grow {
+    transform-origin: bottom;
+    animation: chart-bar-grow 360ms ease-out both;
+  }
+
+  .chart-bar-rise {
+    animation: chart-bar-rise 360ms ease-out both;
+  }
+
+  .chart-funnel-bar {
+    width: var(--bar-width, 100%);
+    animation: chart-width-grow 420ms ease-out both;
+  }
+
+  .chart-cell {
+    animation: chart-cell-fade 320ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-line-in,
+  .chart-area-in,
+  .chart-gauge-ring,
+  .chart-ring-in,
+  .chart-bar-grow,
+  .chart-bar-rise,
+  .chart-funnel-bar,
+  .chart-cell {
+    animation: none !important;
+  }
+
+  .chart-funnel-bar {
+    width: var(--bar-width, 100%);
+  }
+}

@@ -1,14 +1,15 @@
 import { CornerDownLeft, Search } from 'lucide-react';
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
-  type KeyboardEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
-import { cn } from '@adorzia/ui';
+import { cn, useNavigate } from '@adorzia/ui';
 
-import { COMMAND_GROUPS, filterCommands } from './data';
+import { COMMAND_GROUPS, filterCommands, type CommandItem } from './data';
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -20,23 +21,78 @@ const KEY_HINT_CLASS =
 
 /** Command palette with live filtering and keyboard navigation (Ctrl/Cmd + K). */
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
     setQuery('');
     setActiveIndex(0);
+    const previousFocus =
+      typeof document !== 'undefined'
+        ? (document.activeElement as HTMLElement | null)
+        : null;
     const timer = window.setTimeout(() => inputRef.current?.focus(), 0);
-    return () => window.clearTimeout(timer);
+    function handleEscape(event: globalThis.KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const focusables = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusables.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !dialog.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialog.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', handleEscape);
+      previousFocus?.focus?.();
+    };
   }, [open]);
 
   const filtered = useMemo(() => filterCommands(query), [query]);
   const activePosition =
     filtered.length === 0 ? -1 : Math.min(activeIndex, filtered.length - 1);
 
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+  const selectItem = useCallback(
+    (item: CommandItem) => {
+      navigate(item.href);
+      setQuery('');
+      setActiveIndex(0);
+      onClose();
+    },
+    [navigate, onClose],
+  );
+
+  function handleKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     if (event.key === 'Escape') {
       event.preventDefault();
       onClose();
@@ -65,7 +121,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
     if (event.key === 'Enter') {
       event.preventDefault();
-      if (activePosition >= 0) onClose();
+      const item = activePosition >= 0 ? filtered[activePosition] : undefined;
+      if (item) selectItem(item);
     }
   }
 
@@ -82,9 +139,11 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         onClick={onClose}
       />
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
+        tabIndex={-1}
         onKeyDown={handleKeyDown}
         className="relative z-10 w-full max-w-2xl overflow-hidden rounded-card border border-border bg-card text-foreground shadow-card-hover animate-[palette-enter_160ms_ease-out]"
       >
@@ -101,7 +160,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               setQuery(event.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Search designs, collections, brands and actions…"
+            placeholder="Search designs, collections, brands, pages and actions…"
             aria-label="Search Studio"
             role="combobox"
             aria-expanded="true"
@@ -153,7 +212,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           role="option"
                           aria-selected={isActive}
                           onMouseEnter={() => setActiveIndex(index)}
-                          onClick={onClose}
+                          onClick={() => selectItem(item)}
                           className={cn(
                             'flex w-full items-center gap-3 rounded-button px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                             isActive ? 'bg-background' : 'hover:bg-background',

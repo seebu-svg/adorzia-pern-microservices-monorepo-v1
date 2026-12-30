@@ -6,6 +6,7 @@ export const REALM_ROLES = [
   'moderator',
   'admin',
   'super_admin',
+  'editor',
 ] as const;
 
 export type RealmRole = (typeof REALM_ROLES)[number];
@@ -90,6 +91,10 @@ export interface AuthenticatedUser {
   email?: string;
   name?: string;
   roles: string[];
+  /** OAuth client that signed the token (Keycloak `azp` claim). */
+  clientId?: string;
+  /** Brand organization scope carried by brand user tokens, when configured. */
+  brandOrgId?: string;
 }
 
 export type SortOrder = 'asc' | 'desc';

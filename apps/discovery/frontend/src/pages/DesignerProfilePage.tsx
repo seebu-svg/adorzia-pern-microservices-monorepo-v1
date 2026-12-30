@@ -1,7 +1,4 @@
-import {
-  getDesignerProfile,
-  getSimilarDesigners,
-} from '../data/designerProfiles';
+import { getSimilarDesigners } from '../data/designerProfiles';
 import {
   DesignerNotFound,
   FollowCollaborationSection,
@@ -31,10 +28,11 @@ import {
 } from '../features/designers/components/profile/ProfileWorkSections';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
+import { useLiveDesignerProfile } from '../services/catalog/useLiveCatalog';
 
 /** Public Designer Profile page: /designers/:username. */
 export function DesignerProfilePage({ username }: { username: string }) {
-  const profile = getDesignerProfile(username);
+  const profile = useLiveDesignerProfile(username);
 
   useDocumentTitle(
     profile ? `${profile.name} · Adorzia` : 'Designer not found · Adorzia',

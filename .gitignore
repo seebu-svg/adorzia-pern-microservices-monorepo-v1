@@ -30,3 +30,8 @@ generated/
 
 # Vercel project metadata
 .vercel
+
+# Playwright artifacts
+test-results/
+playwright-report/
+blob-report/

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   EVENT_ENVELOPE_VERSION,
   bindingPatternForService,
+  computeAttestationPayloadHash,
   createEventEnvelope,
   deadLetterQueueFor,
   parseEventEnvelope,
@@ -44,5 +45,23 @@ describe('event contracts', () => {
     expect(bindingPatternForService('studio')).toBe('studio.#');
     expect(queueNameFor('brands', 'studio-events')).toBe('brands.studio-events');
     expect(deadLetterQueueFor('brands.studio-events')).toBe('brands.studio-events.dlq');
+  });
+
+  it('hashes attestation snapshots identically before and after JSON transport', () => {
+    const issuedAt = new Date('2026-01-02T03:04:05.678Z');
+    const snapshot = {
+      issuedAt,
+      checks: [{ verifiedAt: issuedAt }],
+    };
+    const transported = JSON.parse(JSON.stringify(snapshot)) as Record<string, unknown>;
+    const base = {
+      passportCode: 'DDP-2026-ABC123',
+      passportScope: 'design' as const,
+      payloadVersion: 1,
+    };
+
+    expect(computeAttestationPayloadHash({ ...base, snapshot })).toBe(
+      computeAttestationPayloadHash({ ...base, snapshot: transported }),
+    );
   });
 });

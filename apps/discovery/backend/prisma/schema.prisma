@@ -7,3 +7,280 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum OutboxStatus {
+  pending
+  published
+  failed
+}
+
+// ---------------------------------------------------------------------------
+// Shared event infrastructure (outbox / inbox / idempotency)
+// ---------------------------------------------------------------------------
+
+model OutboxEvent {
+  id               String       @id @default(uuid()) @db.Uuid
+  aggregateType    String       @map("aggregate_type")
+  aggregateId      String       @map("aggregate_id")
+  aggregateVersion Int          @default(1) @map("aggregate_version")
+  eventType        String       @map("event_type")
+  eventVersion     Int          @default(1) @map("event_version")
+  payload          Json
+  correlationId    String       @map("correlation_id")
+  occurredAt       DateTime     @default(now()) @map("occurred_at") @db.Timestamptz(6)
+  status           OutboxStatus @default(pending)
+  attempts         Int          @default(0)
+  nextAttemptAt    DateTime     @default(now()) @map("next_attempt_at") @db.Timestamptz(6)
+  publishedAt      DateTime?    @map("published_at") @db.Timestamptz(6)
+
+  @@index([status, nextAttemptAt])
+  @@map("outbox_events")
+}
+
+model InboxEvent {
+  consumer    String   @map("consumer")
+  eventId     String   @map("event_id")
+  processedAt DateTime @default(now()) @map("processed_at") @db.Timestamptz(6)
+  result      String?
+
+  @@id([consumer, eventId])
+  @@map("inbox_events")
+}
+
+model IdempotencyRecord {
+  key          String   @map("idempotency_key")
+  scope        String
+  requestHash  String   @map("request_hash")
+  statusCode   Int      @map("status_code")
+  response     Json
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([key, scope])
+  @@map("idempotency_records")
+}
+
+// ---------------------------------------------------------------------------
+// Public catalog projections (sanitized allowlisted Studio snapshots only)
+// ---------------------------------------------------------------------------
+
+model CatalogDesigner {
+  sourceId           String   @id @map("source_id")
+  slug               String   @unique
+  displayName        String   @map("display_name")
+  verificationStatus String   @map("verification_status")
+  city               String?
+  country            String?
+  avatarUrl          String?  @map("avatar_url")
+  snapshot           Json
+  sourceVersion      Int      @default(1) @map("source_version")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([displayName])
+  @@map("catalog_designers")
+}
+
+model CatalogDesign {
+  sourceId      String   @id @map("source_id")
+  slug          String
+  profileId     String   @map("profile_id")
+  designerSlug  String   @map("designer_slug")
+  title         String
+  snapshot      Json
+  sourceVersion Int      @default(1) @map("source_version")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([profileId])
+  @@index([slug])
+  @@map("catalog_designs")
+}
+
+model CatalogCollection {
+  sourceId      String   @id @map("source_id")
+  slug          String
+  profileId     String   @map("profile_id")
+  designerSlug  String   @map("designer_slug")
+  name          String
+  snapshot      Json
+  sourceVersion Int      @default(1) @map("source_version")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([profileId])
+  @@index([slug])
+  @@map("catalog_collections")
+}
+
+model CatalogPublication {
+  sourceId      String   @id @map("source_id")
+  slug          String
+  profileId     String   @map("profile_id")
+  designerSlug  String   @map("designer_slug")
+  title         String
+  snapshot      Json
+  sourceVersion Int      @default(1) @map("source_version")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([profileId])
+  @@index([slug])
+  @@map("catalog_publications")
+}
+
+model CatalogPassport {
+  sourceId      String   @id @map("source_id")
+  sourceRef     String?  @map("source_ref")
+  passportCode  String   @unique @map("passport_code")
+  verifySlug    String?  @map("verify_slug")
+  scope         String
+  status        String
+  profileId     String?  @map("profile_id")
+  designerSlug  String?  @map("designer_slug")
+  snapshot      Json
+  sourceVersion Int      @default(1) @map("source_version")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([profileId])
+  @@index([verifySlug])
+  @@map("catalog_passports")
+}
+
+model CatalogCredit {
+  sourceId      String   @id @map("source_id")
+  creditCode    String   @unique @map("credit_code")
+  profileId     String   @map("profile_id")
+  designerSlug  String   @map("designer_slug")
+  brandName     String?  @map("brand_name")
+  title         String
+  snapshot      Json
+  sourceVersion Int      @default(1) @map("source_version")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([profileId])
+  @@map("catalog_credits")
+}
+
+model CatalogRank {
+  sourceId         String   @id @map("source_id")
+  profileId        String   @unique @map("profile_id")
+  designerSlug     String   @map("designer_slug")
+  publicRankOptIn  Boolean  @default(false) @map("public_rank_opt_in")
+  totalStyleCredits Int     @default(0) @map("total_style_credits")
+  rankTitle        String?  @map("rank_title")
+  snapshot         Json
+  sourceVersion    Int      @default(1) @map("source_version")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([publicRankOptIn, totalStyleCredits])
+  @@map("catalog_ranks")
+}
+
+model CatalogAchievement {
+  sourceId      String   @id @map("source_id")
+  profileId     String   @map("profile_id")
+  designerSlug  String   @map("designer_slug")
+  title         String
+  issuer        String
+  kind          String
+  snapshot      Json
+  sourceVersion Int      @default(1) @map("source_version")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([profileId])
+  @@map("catalog_achievements")
+}
+
+model CatalogSearchDocument {
+  id         String   @id @default(uuid()) @db.Uuid
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id")
+  slug       String?
+  title      String
+  body       String
+  verified   Boolean  @default(false)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([entityType, entityId])
+  @@index([entityType])
+  @@map("catalog_search_documents")
+}
+
+model CatalogSyncState {
+  name           String    @id
+  cursor         String?
+  lastEventAt    DateTime? @map("last_event_at") @db.Timestamptz(6)
+  lastFullSyncAt DateTime? @map("last_full_sync_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("catalog_sync_state")
+}
+
+// ---------------------------------------------------------------------------
+// Discovery-owned curation and public reports
+// ---------------------------------------------------------------------------
+
+model DiscoveryCuration {
+  id                String   @id @default(uuid()) @db.Uuid
+  entityType        String   @map("entity_type")
+  entityId          String   @map("entity_id")
+  featured          Boolean  @default(false)
+  trending          Boolean  @default(false)
+  editorialNote     String?  @map("editorial_note")
+  updatedBySubject  String?  @map("updated_by_subject")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([entityType, entityId])
+  @@map("discovery_curation")
+}
+
+model AttributionReport {
+  id              String   @id @default(uuid()) @db.Uuid
+  targetType      String   @map("target_type")
+  targetId        String   @map("target_id")
+  reason          String
+  details         String?
+  reporterSubject String   @map("reporter_subject")
+  status          String   @default("submitted")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([targetType, targetId])
+  @@map("attribution_reports")
+}
+
+// ---------------------------------------------------------------------------
+// Spotlight editorial references projected from spotlight.* events
+// ---------------------------------------------------------------------------
+
+model EditorialFeatureProjection {
+  sourceId      String   @id @map("source_id")
+  publicationId String   @map("publication_id")
+  title         String
+  state         String
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([publicationId])
+  @@index([state])
+  @@map("catalog_editorial_features")
+}
+
+model DesignerOfMonthProjection {
+  sourceId  String   @id @map("source_id")
+  profileId String   @map("profile_id")
+  month     Int
+  year      Int
+  citation  String
+  status    String   @default("selected")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([month, year])
+  @@index([profileId])
+  @@map("catalog_designer_of_month")
+}

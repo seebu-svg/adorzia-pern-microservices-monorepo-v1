@@ -17,6 +17,15 @@ import { checkRabbitMq } from '../infrastructure/messaging/rabbitmq.js';
 import { checkStorage } from '../infrastructure/storage/s3.js';
 import { renderMetrics } from '../middleware/metrics.js';
 import { authRouter } from '../modules/auth/presentation/auth.routes.js';
+import { achievementRouter } from '../modules/achievements/presentation/achievement.routes.js';
+import { studioInternalRouter } from '../modules/catalog/presentation/internal.routes.js';
+import { creditRouter } from '../modules/credits/presentation/credit.routes.js';
+import { passportRouter } from '../modules/passports/presentation/passport.routes.js';
+import { portfolioRouter } from '../modules/portfolio/presentation/portfolio.routes.js';
+import { mediaRouter, profileRouter } from '../modules/profiles/presentation/profile.routes.js';
+import { publicationRouter } from '../modules/publications/presentation/publication.routes.js';
+import { rankRouter } from '../modules/rankings/presentation/rank.routes.js';
+import { styleboxRouter, styleboxSubmissionRouter } from '../modules/styleboxes/presentation/stylebox.routes.js';
 import { fail, ok } from '../utils/http.js';
 import { buildOpenApiDocument } from '../utils/openapi.js';
 
@@ -184,6 +193,19 @@ export function createRoutes(): Router {
   // Versioned API surface.
   router.get(`${SERVICE.apiPrefix}/info`, infoHandler);
   router.use(`${SERVICE.apiPrefix}/auth`, authRouter);
+  router.use(`${SERVICE.apiPrefix}/profile`, profileRouter);
+  router.use(`${SERVICE.apiPrefix}/media`, mediaRouter);
+  router.use(`${SERVICE.apiPrefix}/portfolio`, portfolioRouter);
+  router.use(`${SERVICE.apiPrefix}/publications`, publicationRouter);
+  router.use(`${SERVICE.apiPrefix}/credits`, creditRouter);
+  router.use(`${SERVICE.apiPrefix}/passports`, passportRouter);
+  router.use(`${SERVICE.apiPrefix}/styleboxes`, styleboxRouter);
+  router.use(`${SERVICE.apiPrefix}/stylebox-submissions`, styleboxSubmissionRouter);
+  router.use(`${SERVICE.apiPrefix}/rankings`, rankRouter);
+  router.use(`${SERVICE.apiPrefix}/achievements`, achievementRouter);
+
+  // Service-to-service internal API (not exposed by the edge gateway).
+  router.use('/internal/v1', studioInternalRouter);
 
   // OpenAPI document + Swagger UI.
   const openApiDocument = buildOpenApiDocument(SERVICE);

@@ -1,4 +1,3 @@
-import { getPassportProfile } from '../data/passportProfiles';
 import {
   PassportBrandSection,
   PassportCoDesignersSection,
@@ -29,10 +28,11 @@ import {
 } from '../features/passport/components/PassportProfileRecordSections';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AppShell } from '../layouts/AppShell';
+import { useLivePassportProfile } from '../services/catalog/useLiveCatalog';
 
 /** Public Digital Design Passport page: /design-passport/:id. */
 export function DesignPassportPage({ passportId }: { passportId: string }) {
-  const profile = getPassportProfile(passportId);
+  const profile = useLivePassportProfile(passportId);
 
   useDocumentTitle(
     profile

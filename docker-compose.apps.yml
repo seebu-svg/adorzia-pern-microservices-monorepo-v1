@@ -39,9 +39,10 @@ services:
       DATABASE_URL: postgresql://discovery_user:local_discovery_only@postgres:5432/discovery_db?schema=public
       REDIS_URL: redis://redis:6379
       RABBITMQ_URL: amqp://adorzia:${RABBITMQ_PASSWORD:-local_dev_only_change_me}@rabbitmq:5672
-      KEYCLOAK_ISSUER: http://auth.adorzia.localhost/realms/adorzia
+      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER:-http://localhost:8080/realms/adorzia}
       KEYCLOAK_AUDIENCE: discovery-api
       KEYCLOAK_JWKS_URI: http://keycloak:8080/realms/adorzia/protocol/openid-connect/certs
+      KEYCLOAK_TOKEN_ENDPOINT: http://keycloak:8080/realms/adorzia/protocol/openid-connect/token
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
       S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-local_dev_only_change_me}
@@ -79,9 +80,10 @@ services:
       DATABASE_URL: postgresql://studio_user:local_studio_only@postgres:5432/studio_db?schema=public
       REDIS_URL: redis://redis:6379
       RABBITMQ_URL: amqp://adorzia:${RABBITMQ_PASSWORD:-local_dev_only_change_me}@rabbitmq:5672
-      KEYCLOAK_ISSUER: http://auth.adorzia.localhost/realms/adorzia
+      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER:-http://localhost:8080/realms/adorzia}
       KEYCLOAK_AUDIENCE: studio-api
       KEYCLOAK_JWKS_URI: http://keycloak:8080/realms/adorzia/protocol/openid-connect/certs
+      KEYCLOAK_TOKEN_ENDPOINT: http://keycloak:8080/realms/adorzia/protocol/openid-connect/token
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
       S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-local_dev_only_change_me}
@@ -119,9 +121,10 @@ services:
       DATABASE_URL: postgresql://brands_user:local_brands_only@postgres:5432/brands_db?schema=public
       REDIS_URL: redis://redis:6379
       RABBITMQ_URL: amqp://adorzia:${RABBITMQ_PASSWORD:-local_dev_only_change_me}@rabbitmq:5672
-      KEYCLOAK_ISSUER: http://auth.adorzia.localhost/realms/adorzia
+      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER:-http://localhost:8080/realms/adorzia}
       KEYCLOAK_AUDIENCE: brands-api
       KEYCLOAK_JWKS_URI: http://keycloak:8080/realms/adorzia/protocol/openid-connect/certs
+      KEYCLOAK_TOKEN_ENDPOINT: http://keycloak:8080/realms/adorzia/protocol/openid-connect/token
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
       S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-local_dev_only_change_me}
@@ -159,9 +162,10 @@ services:
       DATABASE_URL: postgresql://admin_user:local_admin_only@postgres:5432/admin_db?schema=public
       REDIS_URL: redis://redis:6379
       RABBITMQ_URL: amqp://adorzia:${RABBITMQ_PASSWORD:-local_dev_only_change_me}@rabbitmq:5672
-      KEYCLOAK_ISSUER: http://auth.adorzia.localhost/realms/adorzia
+      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER:-http://localhost:8080/realms/adorzia}
       KEYCLOAK_AUDIENCE: admin-api
       KEYCLOAK_JWKS_URI: http://keycloak:8080/realms/adorzia/protocol/openid-connect/certs
+      KEYCLOAK_TOKEN_ENDPOINT: http://keycloak:8080/realms/adorzia/protocol/openid-connect/token
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
       S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-local_dev_only_change_me}
@@ -199,9 +203,10 @@ services:
       DATABASE_URL: postgresql://spotlight_user:local_spotlight_only@postgres:5432/spotlight_db?schema=public
       REDIS_URL: redis://redis:6379
       RABBITMQ_URL: amqp://adorzia:${RABBITMQ_PASSWORD:-local_dev_only_change_me}@rabbitmq:5672
-      KEYCLOAK_ISSUER: http://auth.adorzia.localhost/realms/adorzia
+      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER:-http://localhost:8080/realms/adorzia}
       KEYCLOAK_AUDIENCE: spotlight-api
       KEYCLOAK_JWKS_URI: http://keycloak:8080/realms/adorzia/protocol/openid-connect/certs
+      KEYCLOAK_TOKEN_ENDPOINT: http://keycloak:8080/realms/adorzia/protocol/openid-connect/token
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
       S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-local_dev_only_change_me}
@@ -236,7 +241,7 @@ services:
       args:
         VITE_API_URL: http://localhost:4000
         VITE_API_GATEWAY_URL: http://api.adorzia.localhost
-        VITE_KEYCLOAK_URL: http://auth.adorzia.localhost
+        VITE_KEYCLOAK_URL: ${KEYCLOAK_HOSTNAME:-http://localhost:8080}
         VITE_KEYCLOAK_REALM: adorzia
         VITE_KEYCLOAK_CLIENT_ID: discovery-frontend
     ports: ["3000:80"]
@@ -250,7 +255,7 @@ services:
       args:
         VITE_API_URL: http://localhost:4001
         VITE_API_GATEWAY_URL: http://api.adorzia.localhost
-        VITE_KEYCLOAK_URL: http://auth.adorzia.localhost
+        VITE_KEYCLOAK_URL: ${KEYCLOAK_HOSTNAME:-http://localhost:8080}
         VITE_KEYCLOAK_REALM: adorzia
         VITE_KEYCLOAK_CLIENT_ID: studio-frontend
     ports: ["3001:80"]
@@ -264,7 +269,7 @@ services:
       args:
         VITE_API_URL: http://localhost:4002
         VITE_API_GATEWAY_URL: http://api.adorzia.localhost
-        VITE_KEYCLOAK_URL: http://auth.adorzia.localhost
+        VITE_KEYCLOAK_URL: ${KEYCLOAK_HOSTNAME:-http://localhost:8080}
         VITE_KEYCLOAK_REALM: adorzia
         VITE_KEYCLOAK_CLIENT_ID: brands-frontend
     ports: ["3002:80"]
@@ -278,7 +283,7 @@ services:
       args:
         VITE_API_URL: http://localhost:4003
         VITE_API_GATEWAY_URL: http://api.adorzia.localhost
-        VITE_KEYCLOAK_URL: http://auth.adorzia.localhost
+        VITE_KEYCLOAK_URL: ${KEYCLOAK_HOSTNAME:-http://localhost:8080}
         VITE_KEYCLOAK_REALM: adorzia
         VITE_KEYCLOAK_CLIENT_ID: admin-frontend
     ports: ["3003:80"]
@@ -292,7 +297,7 @@ services:
       args:
         VITE_API_URL: http://localhost:4004
         VITE_API_GATEWAY_URL: http://api.adorzia.localhost
-        VITE_KEYCLOAK_URL: http://auth.adorzia.localhost
+        VITE_KEYCLOAK_URL: ${KEYCLOAK_HOSTNAME:-http://localhost:8080}
         VITE_KEYCLOAK_REALM: adorzia
         VITE_KEYCLOAK_CLIENT_ID: spotlight-frontend
     ports: ["3004:80"]

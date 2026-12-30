@@ -21,9 +21,21 @@ export const envSchema = z.object({
     .string()
     .min(1)
     .default('amqp://adorzia:local_dev_only_change_me@localhost:5672'),
-  KEYCLOAK_ISSUER: z.url().default('http://auth.adorzia.localhost/realms/adorzia'),
+  KEYCLOAK_ISSUER: z.url().default('http://localhost:8080/realms/adorzia'),
   KEYCLOAK_AUDIENCE: z.string().min(1).default(SERVICE.keycloakAudience),
   KEYCLOAK_JWKS_URI: z.url().optional(),
+  /** Explicit token endpoint override when the issuer hostname is not resolvable locally. */
+  KEYCLOAK_TOKEN_ENDPOINT: z.url().optional(),
+  /** OAuth client used to obtain client-credentials tokens for the Studio internal API. */
+  SERVICE_CLIENT_ID: z.string().min(1).default(`${SERVICE.name}-service`),
+  SERVICE_CLIENT_SECRET: z.string().min(1).default(`local_${SERVICE.name}_service_secret`),
+  /** Base URL of the Studio backend's internal catalog/attestation API. */
+  STUDIO_INTERNAL_URL: z.url().default('http://localhost:4001'),
+  SERVICE_TOKEN_REFRESH_SKEW_SECONDS: z.coerce.number().int().min(0).max(600).default(30),
+  /** TTL for Redis caching of hot public discovery responses. */
+  PUBLIC_CACHE_TTL_SECONDS: z.coerce.number().int().min(0).max(3600).default(30),
+  /** Interval for the incremental catalog reconciliation job. */
+  CATALOG_RECONCILE_INTERVAL_MS: z.coerce.number().int().min(10_000).max(86_400_000).default(900_000),
   S3_ENDPOINT: z.url().default('http://localhost:9000'),
   S3_REGION: z.string().min(1).default('us-east-1'),
   S3_ACCESS_KEY: z.string().min(1).default('minioadmin'),
